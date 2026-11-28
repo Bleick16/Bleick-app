@@ -302,9 +302,13 @@ font-weight: 600;
 }
 
 .category-tabs {
-display: grid;
-grid-template-columns: repeat(4, 1fr);
+display: flex;
+flex-wrap: wrap;
 gap: 6px;
+}
+.category-tabs .cat-tab {
+flex: 1 1 calc(33.333% - 6px);
+min-width: 96px;
 }
 .cat-tab {
 background: var(--bg);
@@ -389,6 +393,16 @@ background: var(--card-hover);
 .chip span {
 color: var(--primary);
 font-weight: 700;
+}
+.chip.frequent {
+border-color: rgba(16, 185, 129, 0.45);
+background: rgba(16, 185, 129, 0.08);
+}
+.chip .chip-freq-tag {
+font-size: 0.67rem;
+font-weight: 800;
+color: var(--primary);
+opacity: 0.9;
 }
 .sun-card {
 background: var(--card);
@@ -1269,6 +1283,21 @@ text-align: right;
 font-size: 0.69rem;
 color: var(--muted);
 }
+.macro-sources {
+margin-top: 5px;
+padding-top: 5px;
+border-top: 1px dashed var(--border);
+font-size: 0.66rem;
+line-height: 1.32;
+color: var(--muted);
+text-align: left;
+word-break: break-word;
+}
+.macro-sources strong {
+font-size: 0.66rem;
+font-weight: 700;
+color: var(--text);
+}
 .vitamins-list {
 display: flex;
 flex-direction: column;
@@ -1797,7 +1826,7 @@ color: var(--primary-contrast);
 <body>
 <div class="app-container">
 <header>
-<h1><img src="./icon-192.png" decoding="async" onerror="this.onerror=null;this.src='data:image/png;base64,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'" alt="Bleick" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);object-fit:cover;"> Bleick <small style="font-size:0.72rem;color:var(--primary);font-weight:700;">v9.9</small></h1>
+<h1><img src="./icon-192.png" decoding="async" onerror="this.onerror=null;this.src='data:image/png;base64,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'" alt="Bleick" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);object-fit:cover;"> Bleick <small style="font-size:0.72rem;color:var(--primary);font-weight:700;">v9.17</small></h1>
 <div class="header-actions">
 <button class="btn-top" id="btnThemeToggle" onclick="toggleTheme()" title="Alternar modo claro/escuro" aria-label="Alternar modo claro e escuro">☀️</button>
 <button class="btn-top btn-drive" id="btnDriveModal" onclick="openDriveModal()" title="Backup no Google Drive"><span class="drive-dot" id="driveDot"></span>☁️</button>
@@ -1842,9 +1871,10 @@ color: var(--primary-contrast);
 <button class="cat-tab" data-cat="frutas" onclick="selectCategory('frutas')">🍎 Frutas</button>
 <button class="cat-tab" data-cat="doces" onclick="selectCategory('doces')">🍫 Doces</button>
 <button class="cat-tab" data-cat="bebidas" onclick="selectCategory('bebidas')">🥤 Bebidas</button>
+<button class="cat-tab" data-cat="suplementos" onclick="selectCategory('suplementos')">💊 Suplementos</button>
 </div>
 <div class="input-group">
-<input type="text" id="foodInput" placeholder="Ex: 350, 2 ovos, picanha 300g, sprite zero..." autocomplete="off">
+<input type="text" id="foodInput" placeholder="Ex: 350, 2 ovos, picanha 300g, Centrum, Vit D 2000UI..." autocomplete="off">
 <button class="btn-add" onclick="handleAdd()">+</button>
 </div>
 <div class="hint" id="catHint">Categoria ativa: <strong>🍽️ Almoço e Jantar</strong>. Digite calorias ou o nome do item, ou toque nos atalhos:</div>
@@ -2116,18 +2146,21 @@ color: var(--primary-contrast);
 <strong id="nutCarbsVal">0,0 g</strong>
 <span id="nutCarbsGoalSub">Meta: 230 g (0%)</span>
 <div class="macro-bar-bg"><div class="macro-bar-fill" id="nutCarbsBar"></div></div>
+<div class="macro-sources" id="nutCarbsSources">Sem fontes hoje</div>
 </div>
 <div class="macro-box">
 <small>🍬 Açúcares (Máx.)</small>
 <strong id="nutSugarsVal">0,0 g</strong>
 <span id="nutSugarsGoalSub">Limite: 45 g (0%)</span>
 <div class="macro-bar-bg"><div class="macro-bar-fill" id="nutSugarsBar"></div></div>
+<div class="macro-sources" id="nutSugarsSources">Sem fontes hoje</div>
 </div>
 <div class="macro-box">
 <small>🧈 Gorduras</small>
 <strong id="nutFatsVal">0,0 g</strong>
 <span id="nutFatsGoalSub">Meta: 70 g (0%)</span>
 <div class="macro-bar-bg"><div class="macro-bar-fill" id="nutFatsBar"></div></div>
+<div class="macro-sources" id="nutFatsSources">Sem fontes hoje</div>
 </div>
 </div>
 <div class="history-card">
@@ -2358,7 +2391,7 @@ color: var(--primary-contrast);
 <div class="drive-status-box">
 <div>Status: <strong id="driveStatusLabel">Não configurado</strong></div>
 <div>Último backup: <strong id="driveLastSyncLabel">Nunca</strong></div>
-<div>Versão atual do app: <strong id="driveAppVersionLabel">v9.9</strong></div>
+<div>Versão atual do app: <strong id="driveAppVersionLabel">v9.17</strong></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:6px;">
 <label for="driveUrlInput" class="hint"><strong>Link do Web App (Google Apps Script):</strong></label>
@@ -2396,7 +2429,8 @@ const CATEGORIES = {
 refeicoes: { label: 'Almoço e Jantar', icon: '🍽️' },
 frutas: { label: 'Frutas', icon: '🍎' },
 doces: { label: 'Doces', icon: '🍫' },
-bebidas: { label: 'Bebidas', icon: '🥤' }
+bebidas: { label: 'Bebidas', icon: '🥤' },
+suplementos: { label: 'Suplementos e Vitaminas', icon: '💊' }
 };
 const FOOD_DB = [
 { cat: 'refeicoes', keys: ['ribeye', 'ancho', 'bife ancho', 'entrecote', 'entrecôte'], name: 'Bife ancho / entrecôte grelhado (150g)', kcal: 345 },
@@ -2988,7 +3022,56 @@ const FOOD_DB = [
 { cat: 'bebidas', keys: ['iogurte zero', 'danone zero'], name: 'Iogurte Zero Açúcar (garrafinha 170g)', kcal: 65 },
 { cat: 'bebidas', keys: ['iogurte', 'danone'], name: 'Iogurte tradicional (garrafinha 170g)', kcal: 135 },
 { cat: 'bebidas', keys: ['cerveja zero', 'cerveja sem alcool', 'heineken zero', 'brahma zero', 'budweiser zero'], name: 'Cerveja Zero Álcool (lata 350ml)', kcal: 55 },
-{ cat: 'bebidas', keys: ['cerveja', 'cerveja lata', 'heineken', 'brahma', 'skol', 'amstel'], name: 'Cerveja pilsen normal (lata 350ml)', kcal: 150 }
+{ cat: 'bebidas', keys: ['cerveja', 'cerveja lata', 'heineken', 'brahma', 'skol', 'amstel'], name: 'Cerveja pilsen normal (lata 350ml)', kcal: 150 },
+{ cat: 'suplementos', keys: ['centrum', 'centrum homem', 'centrum mulher', 'multivitaminico centrum', 'polivitaminico centrum'], name: 'Centrum Multivitamínico (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina K': 25, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['lavitan', 'lavitan a-z', 'lavitan az', 'multivitaminico lavitan', 'polivitaminico lavitan'], name: 'Lavitan A-Z (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['lavitan mais hair', 'lavitan cabelo', 'lavitan biotina'], name: 'Lavitan Mais Hair / Cabelo e Unhas (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5 } },
+{ cat: 'suplementos', keys: ['pharmaton', 'pharmaton complex', 'multivitaminico pharmaton'], name: 'Pharmaton Complex (1 cáps)', kcal: 5, carbs: 0.2, sugars: 0, fats: 0.4, vitamins: { 'Vitamina A': 800, 'Vitamina C': 60, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina B2 (Riboflavina)': 1.6, 'Vitamina B3 (Niacina)': 18, 'Vitamina B5 (Ác. Pantotênico)': 6, 'Vitamina B6': 2, 'Vitamina B9 (Folato)': 200, 'Vitamina B12': 1 } },
+{ cat: 'suplementos', keys: ['growth multivitaminico', 'multivitaminico growth', 'growth vitaminas'], name: 'Growth Supplements Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina K': 65, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['dux multivitaminico', 'multivitaminico dux', 'dux nutrition'], name: 'DUX Nutrition Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 2000, 'Vitamina E': 10, 'Vitamina K': 65, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['integralmedica multivitaminico', 'multivitaminico integralmedica', 'vita pure integralmedica'], name: 'Integralmédica Vita Pure Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['max titanium multivitaminico', 'multivitaminico max titanium', 'multi max'], name: 'Max Titanium Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['vitafor multivitaminico', 'multivitaminico vitafor', 'multi vitafor'], name: 'Vitafor MultiVit (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 2000, 'Vitamina E': 10, 'Vitamina K': 65, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['essential nutrition multivitaminico', 'multivitaminico essential', 'daily essential'], name: 'Essential Nutrition Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 2000, 'Vitamina E': 15, 'Vitamina K': 120, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.7, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['vitergan', 'vitergan zinco', 'vitergan master'], name: 'Vitergan Zinco / Master (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 900, 'Vitamina C': 90, 'Vitamina E': 15 } },
+{ cat: 'suplementos', keys: ['targifor', 'targifor c', 'aspartato de arginina'], name: 'Targifor C Efervescente (1 comp)', kcal: 8, carbs: 1.5, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000 } },
+{ cat: 'suplementos', keys: ['redoxon', 'redoxon 1g', 'redoxon 1000mg', 'redoxon tripla acao'], name: 'Redoxon Vitamina C 1g (1 comp)', kcal: 8, carbs: 1.5, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000, 'Vitamina D (Sol)': 400 } },
+{ cat: 'suplementos', keys: ['cewin', 'cewin 500mg', 'vitamina c 500mg', 'acido ascorbico 500mg'], name: 'Cewin / Vitamina C 500mg (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 500 } },
+{ cat: 'suplementos', keys: ['vitamina c 1000mg', 'vitamina c 1g', 'energetic c'], name: 'Vitamina C 1000mg / 1g (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000 } },
+{ cat: 'suplementos', keys: ['addera d3 1000', 'vitamina d 1000ui', 'vitamina d3 1000ui', 'depura 1000'], name: 'Vitamina D3 1.000 UI (Addera / Depura - 1 cáps)', kcal: 2, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 1000 } },
+{ cat: 'suplementos', keys: ['addera d3 2000', 'vitamina d 2000ui', 'vitamina d3 2000ui', 'depura 2000', 'dosse 2000'], name: 'Vitamina D3 2.000 UI (Addera / Doss / Growth - 1 cáps)', kcal: 2, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 2000 } },
+{ cat: 'suplementos', keys: ['addera d3 5000', 'vitamina d 5000ui', 'vitamina d3 5000ui', 'dosse 5000'], name: 'Vitamina D3 5.000 UI (Addera / Doss - 1 cáps)', kcal: 3, carbs: 0, sugars: 0, fats: 0.3, vitamins: { 'Vitamina D (Sol)': 5000 } },
+{ cat: 'suplementos', keys: ['addera d3 7000', 'vitamina d 7000ui', 'vitamina d3 7000ui', 'dosse 7000'], name: 'Vitamina D3 7.000 UI Semanal (Addera / Doss - 1 cáps)', kcal: 3, carbs: 0, sugars: 0, fats: 0.3, vitamins: { 'Vitamina D (Sol)': 7000 } },
+{ cat: 'suplementos', keys: ['addera d3 10000', 'vitamina d 10000ui', 'vitamina d3 10000ui'], name: 'Vitamina D3 10.000 UI (1 cáps)', kcal: 3, carbs: 0, sugars: 0, fats: 0.3, vitamins: { 'Vitamina D (Sol)': 10000 } },
+{ cat: 'suplementos', keys: ['addera d3 50000', 'vitamina d 50000ui', 'vitamina d3 50000ui'], name: 'Vitamina D3 50.000 UI Dose Única (1 cáps)', kcal: 5, carbs: 0, sugars: 0, fats: 0.5, vitamins: { 'Vitamina D (Sol)': 50000 } },
+{ cat: 'suplementos', keys: ['vitamina d3 k2', 'd3 k2', 'vitamina d com k2', 'vitafor d3 k2'], name: 'Vitamina D3 2.000 UI + K2 MK-7 (1 cáps)', kcal: 2, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 2000, 'Vitamina K': 120 } },
+{ cat: 'suplementos', keys: ['vitamina k2', 'k2 mk7', 'menaquinona'], name: 'Vitamina K2 MK-7 120mcg (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina K': 120 } },
+{ cat: 'suplementos', keys: ['complexo b', 'beneroc', 'complexo b ems', 'complexo b medquimica'], name: 'Complexo B / Beneroc (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B2 (Riboflavina)': 2.6, 'Vitamina B3 (Niacina)': 20, 'Vitamina B5 (Ác. Pantotênico)': 10, 'Vitamina B6': 4, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['citoneurin', 'citoneurin 5000', 'dexalgen'], name: 'Citoneurin 5000 (B1 + B6 + B12 - 1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 100, 'Vitamina B12': 5000 } },
+{ cat: 'suplementos', keys: ['neurobion', 'etanerv'], name: 'Neurobion (B1 + B6 + B12 - 1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 50, 'Vitamina B12': 1000 } },
+{ cat: 'suplementos', keys: ['vitamina b12', 'metilcobalamina', 'cianocobalamina', 'b12 9.9mcg', 'b12 9,9mcg'], name: 'Vitamina B12 Metilcobalamina 9,9mcg (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['vitamina b12 1000', 'metilcobalamina 1000', 'b12 1000mcg'], name: 'Vitamina B12 1.000mcg Sublingual (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B12': 1000 } },
+{ cat: 'suplementos', keys: ['magnesio dimalato', 'magnesio b6', 'triplo magnesio', 'magnesio treonato', 'magnesio quelato'], name: 'Magnésio + Vitamina B6 (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 1.7 } },
+{ cat: 'suplementos', keys: ['acido folico', 'metilfolato', 'vitamina b9', 'dtn-fol', 'endofolin'], name: 'Ácido Fólico / Metilfolato 400mcg (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B9 (Folato)': 400 } },
+{ cat: 'suplementos', keys: ['vitamina e 400', 'vitamina e 400ui', 'ephyna', 'vitamina e'], name: 'Vitamina E 400 UI / 268mg (1 cáps)', kcal: 4, carbs: 0, sugars: 0, fats: 0.4, vitamins: { 'Vitamina E': 268 } },
+{ cat: 'suplementos', keys: ['vitamina a', 'retinol', 'arovit'], name: 'Vitamina A 900mcg / 3.000 UI (1 cáps)', kcal: 2, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina A': 900 } },
+{ cat: 'suplementos', keys: ['omega 3', 'ômega 3', 'omega 3 growth', 'omega 3 vitafor', 'omega 3 essential', 'oleo de peixe'], name: 'Ômega 3 Óleo de Peixe (2 cáps - 2g)', kcal: 18, carbs: 0, sugars: 0, fats: 2.0, vitamins: { 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['omega 3 3 caps', 'omega 3 3g', 'mega dha'], name: 'Ômega 3 Alta Concentração (3 cáps - 3g)', kcal: 27, carbs: 0, sugars: 0, fats: 3.0, vitamins: { 'Vitamina E': 15 } },
+{ cat: 'suplementos', keys: ['curcuma', 'cúrcuma', 'curcumina', 'curcuma vitafor', 'curcuma growth'], name: 'Cúrcuma / Curcumina + Piperina (1 cáps)', kcal: 2, carbs: 0.4, sugars: 0, fats: 0, vitamins: { 'Vitamina E': 5 } },
+{ cat: 'suplementos', keys: ['resveratrol', 'trans-resveratrol', 'trans resveratrol'], name: 'Trans-Resveratrol (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 45, 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['coenzima q10', 'coq10', 'ubiquinol'], name: 'Coenzima Q10 100mg (1 cáps)', kcal: 5, carbs: 0, sugars: 0, fats: 0.5, vitamins: { 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['creatina', 'creatina growth', 'creatina integralmedica', 'creatina max titanium', 'creatina dux'], name: 'Creatina Monohidratada (3g - 1 scoop)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['whey concentrado', 'whey growth', 'whey max titanium', 'whey integralmedica', 'whey dux', 'whey c/ agua', 'whey com agua'], name: 'Whey Protein Concentrado (30g - 1 scoop)', kcal: 120, carbs: 4.5, sugars: 3.0, fats: 1.8, vitamins: { 'Vitamina B2 (Riboflavina)': 0.4, 'Vitamina B12': 0.8 } },
+{ cat: 'bebidas', keys: ['yopro', 'yo pro', 'yopro proteico', 'bebida lactea proteica'], name: 'YoPRO Bebida Proteica (250ml)', kcal: 145, carbs: 10.0, sugars: 9.0, fats: 1.5, vitamins: { 'Vitamina B2 (Riboflavina)': 0.5, 'Vitamina B12': 1.2 } },
+{ cat: 'suplementos', keys: ['whey isolado', 'iso whey', 'whey iso'], name: 'Whey Protein Isolado (30g - 1 scoop)', kcal: 108, carbs: 1.0, sugars: 0.5, fats: 0.5, vitamins: { 'Vitamina B12': 0.7 } },
+{ cat: 'suplementos', keys: ['hipercalorico', 'mass gainer', 'sinister mass', 'nutri whey'], name: 'Hipercalórico / Mass Gainer (120g)', kcal: 455, carbs: 88.0, sugars: 22.0, fats: 3.5, vitamins: { 'Vitamina C': 22, 'Vitamina B3 (Niacina)': 8, 'Vitamina B6': 0.8, 'Vitamina B12': 1.2 } },
+{ cat: 'suplementos', keys: ['pre treino', 'pré treino', 'horus', 'evora', 'haze', 'psychotic'], name: 'Pré-Treino (Hórus / Évora / Haze - 1 dose 5g)', kcal: 12, carbs: 2.5, sugars: 0, fats: 0, vitamins: { 'Vitamina B3 (Niacina)': 16, 'Vitamina B6': 1.3, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['glutamina', 'l-glutamina'], name: 'L-Glutamina (5g - 1 scoop)', kcal: 20, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['melatonina', 'melatonina gotas', 'melatonina comp'], name: 'Melatonina 0,21mg (1 comp / gota)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 1.3 } },
+{ cat: 'suplementos', keys: ['combiron', 'noripurum', 'neutrofer', 'sulfato ferroso'], name: 'Suplemento de Ferro + Ác. Fólico (Combiron / Neutrofer - 1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 2.4, 'Vitamina C': 45 } },
+{ cat: 'suplementos', keys: ['os-cal', 'oscal', 'caltrate', 'calcio d3', 'cálcio d3'], name: 'Cálcio + Vitamina D3 (OS-Cal D / Caltrate - 1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina D (Sol)': 400 } },
+{ cat: 'suplementos', keys: ['benegrip', 'resfenol', 'cimegripe', 'coristina'], name: 'Antigripal com Vitamina C (Benegrip / Cimegripe - 1 dose)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 100 } },
+{ cat: 'suplementos', keys: ['engov', 'epocler', 'xantinon'], name: 'Hepatoprotetor / Ressaca (Epocler / Xantinon - 1 dose)', kcal: 4, carbs: 0.8, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 1.3, 'Vitamina B12': 2.4 } }
 ];
 const QUICK_CHIPS_BY_CAT = {
 refeicoes: [
@@ -3148,6 +3231,32 @@ bebidas: [
 { label: 'Chá Gelado Zero (340ml)', kcal: 0 },
 { label: 'Cerveja Zero (350ml)', kcal: 55 },
 { label: 'Cerveja Lata (350ml)', kcal: 150 }
+],
+suplementos: [
+{ label: 'Centrum Multivitamínico (1 comp)', kcal: 0 },
+{ label: 'Lavitan A-Z (1 comp)', kcal: 0 },
+{ label: 'Growth Multivitamínico (1 cáps)', kcal: 0 },
+{ label: 'DUX Multivitamínico (1 cáps)', kcal: 0 },
+{ label: 'Vitafor MultiVit (1 cáps)', kcal: 0 },
+{ label: 'Essential Multivitamínico (1 cáps)', kcal: 0 },
+{ label: 'Pharmaton Complex (1 cáps)', kcal: 5 },
+{ label: 'Vitamina D3 1.000 UI (1 cáps)', kcal: 2 },
+{ label: 'Vitamina D3 2.000 UI (1 cáps)', kcal: 2 },
+{ label: 'Vitamina D3 5.000 UI (1 cáps)', kcal: 3 },
+{ label: 'Vitamina D3 7.000 UI (1 cáps)', kcal: 3 },
+{ label: 'Vitamina D3 + K2 (1 cáps)', kcal: 2 },
+{ label: 'Redoxon Vitamina C 1g (1 comp)', kcal: 8 },
+{ label: 'Cewin Vitamina C 500mg (1 comp)', kcal: 0 },
+{ label: 'Complexo B / Beneroc (1 comp)', kcal: 0 },
+{ label: 'Citoneurin 5000 (1 comp)', kcal: 0 },
+{ label: 'Vitamina B12 9,9mcg (1 cáps)', kcal: 0 },
+{ label: 'Magnésio + Vitamina B6 (1 cáps)', kcal: 0 },
+{ label: 'Ômega 3 (2 cáps - 2g)', kcal: 18 },
+{ label: 'Cúrcuma / Curcumina (1 cáps)', kcal: 2 },
+{ label: 'Trans-Resveratrol (1 cáps)', kcal: 0 },
+{ label: 'Creatina (3g - 1 scoop)', kcal: 0 },
+{ label: 'Whey Concentrado (30g)', kcal: 120 },
+{ label: 'Cálcio + Vitamina D3 (1 comp)', kcal: 0 }
 ]
 };
 const MONTHS_PT = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
@@ -3301,12 +3410,18 @@ return String(str)
 .replace(/'/g, '&#39;');
 }
 function normalizeText(str) {
-return String(str).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+return String(str)
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g, "")
+.replace(/(\d)\.(?=\d{3}(?:\D|$))/g, "$1")
+.trim();
 }
 const INDEXED_FOOD_DB = FOOD_DB.map((entry, idx) => {
-const um = entry.name.match(/(\d+(?:[.,]\d+)?)\s*(g|ml)\b/i);
+const um = entry.name.match(/(\d+(?:[.,]\d+)?)\s*(g|ml|comp|cáps|caps|gotas?|scoops?|doses?)\b/i);
 const refAmount = um ? parseFloat(um[1].replace(',', '.')) : null;
-const refUnit = um ? um[2].toLowerCase() : null;
+const rawRefU = um ? normalizeText(um[2]) : null;
+const refUnit = rawRefU ? (rawRefU.startsWith('cap') ? 'caps' : (rawRefU.startsWith('comp') ? 'comp' : (rawRefU.startsWith('gota') ? 'gota' : (rawRefU.startsWith('scoop') ? 'scoop' : (rawRefU.startsWith('dose') ? 'dose' : rawRefU))))) : null;
 const baseName = entry.name.replace(/\s*\([^)]*\)\s*$/, '').trim();
 const normKeys = entry.keys.map(k => normalizeText(k));
 const keyRules = normKeys.map(nk => {
@@ -3590,6 +3705,9 @@ state = sanitizeLoadedState(parsed);
 if (!v6) saveState();
 }
 } catch (e) {}
+_nutCache.clear();
+_cachedFreqStats = null;
+_cachedFreqVersion = -1;
 stateVersion++;
 }
 const THEME_STORAGE_KEY = 'bleick_theme_v1';
@@ -3627,7 +3745,7 @@ _lastStatsCacheKey = '';
 applyTheme(next);
 showToast(next === 'light' ? '☀️ Modo claro ativado' : '🌙 Modo escuro ativado');
 }
-const APP_VERSION = '9.9';
+const APP_VERSION = '9.17';
 const DRIVE_CFG_KEY = 'bleick_drive_config_v1';
 const LAST_APP_VER_KEY = 'bleick_last_app_version';
 let driveCfg = {
@@ -3887,6 +4005,11 @@ if (!restoredData || typeof restoredData !== 'object' || typeof restoredData.his
 throw new Error('Nenhum backup válido encontrado no Google Drive.');
 }
 state = sanitizeLoadedState(restoredData);
+_nutCache.clear();
+_cachedFreqStats = null;
+_cachedFreqVersion = -1;
+_cachedTimeline = null;
+_cachedStreak = null;
 _lastStatsCacheKey = '';
 driveCfg.pendingSync = false;
 saveState({ skipDriveSync: true });
@@ -3933,6 +4056,7 @@ showToast('⚠️ Espaço cheio no dispositivo: faça um backup!', { error: true
 }
 function saveState(opts = {}) {
 stateVersion++;
+_lastStatsCacheKey = '';
 _dirtyStorage = true;
 clearTimeout(_persistTimer);
 _persistTimer = setTimeout(flushStorageNow, 180);
@@ -3946,7 +4070,7 @@ document.querySelectorAll('.cat-tab').forEach(btn => {
 btn.classList.toggle('active', btn.dataset.cat === cat);
 });
 document.getElementById('catHint').innerHTML =
-`Categoria ativa: <strong>${CATEGORIES[cat].icon} ${CATEGORIES[cat].label}</strong>. Digite calorias ou o nome do item, ou toque nos atalhos:`;
+`Categoria ativa: <strong>${CATEGORIES[cat].icon} ${CATEGORIES[cat].label}</strong>. Os itens mais consumidos (★) aparecem primeiro nos atalhos:`;
 renderChips(document.getElementById('foodInput').value);
 }
 const ACT_META = {
@@ -4053,8 +4177,7 @@ const tenths = Math.round(rounded * 1000);
 return tenths % 100 === 0 ? rounded.toFixed(1).replace('.', ',') : rounded.toFixed(2).replace('.', ',');
 }
 const PEDO_STORAGE_KEY = 'bleick_pedometer_v1';
-const USER_HEIGHT_M = 1.80;
-const STEP_LENGTH_KM = (USER_HEIGHT_M * 0.415) / 1000;
+
 const AUTO_MIN_STEPS_TO_RECORD = 8;
 let pedoState = {
 active: true,
@@ -4260,7 +4383,7 @@ const MAX_STEP_INTERVAL_MS = 2200;
 const now = Date.now();
 if (!_pedoWasAbove && hp > STEP_HIGH_THRESHOLD && _pedoHpPrev <= STEP_HIGH_THRESHOLD) {
 const dt = now - _pedoLastStepTs;
-if (_pedoLastStepTs === 0 || (dt >= MIN_STEP_INTERVAL_MS && dt <= MAX_STEP_INTERVAL_MS)) {
+if (_pedoLastStepTs === 0 || dt >= MIN_STEP_INTERVAL_MS) {
 const todayKey = getTodayKey();
 if (pedoState.date !== todayKey) {
 pedoState.steps = 0;
@@ -4368,6 +4491,7 @@ startPedometer(true);
 function resetPedometer() {
 if (pedoState.steps === 0 && !pedoState.autoActId) return;
 if (!confirm('Zerar os passos atuais e remover o registro automático desta caminhada?')) return;
+clearTimeout(_pedoSaveTimer);
 const targetDate = isValidDateKey(pedoState.date) ? pedoState.date : getTodayKey();
 if (pedoState.autoActId && state.history[targetDate] && Array.isArray(state.history[targetDate].activities)) {
 state.history[targetDate].activities = state.history[targetDate].activities.filter(a => String(a.id) !== String(pedoState.autoActId));
@@ -4447,6 +4571,7 @@ const removed = dData.activities[idx];
 const dateSnap = selectedDateKey;
 dData.activities.splice(idx, 1);
 pruneEmptyDay(dateSnap);
+_lastStatsCacheKey = '';
 saveState();
 render();
 showToast(`Removido: ${removed.name}`, {
@@ -4545,6 +4670,7 @@ if (!clean) return;
 lastCustomDrinkLabel = clean;
 const drinkLabel = canonicalDrinkLabel(clean);
 const dateSnap = selectedDateKey;
+const hadDayBefore = Boolean(state.history[dateSnap]);
 const dayObj = ensureDayData(dateSnap);
 const prevDrinks = { ...dayObj.waterDrinks };
 dayObj.waterDrinks[drinkLabel] = Math.max(0, (dayObj.waterDrinks[drinkLabel] || 0) + ml);
@@ -4553,10 +4679,14 @@ saveState();
 render();
 showToast(`🥤 +${ml} ml de ${drinkLabel}`, {
 onUndo: () => {
+if (!hadDayBefore && Object.keys(prevDrinks).length === 0) {
+delete state.history[dateSnap];
+} else {
 const targetDay = ensureDayData(dateSnap);
 targetDay.waterDrinks = { ...prevDrinks };
 targetDay.waterMl = Object.values(prevDrinks).reduce((a, b) => a + b, 0);
 pruneEmptyDay(dateSnap);
+}
 saveState();
 render();
 showToast('Registro desfeito');
@@ -4569,6 +4699,7 @@ const typeKey = WATER_TYPE_META[wtype] ? wtype : activeWaterType;
 const meta = WATER_TYPE_META[typeKey];
 const drinkLabel = meta.label;
 const dateSnap = selectedDateKey;
+const hadDayBefore = Boolean(state.history[dateSnap]);
 const dayObj = ensureDayData(dateSnap);
 const prevDrinks = { ...dayObj.waterDrinks };
 dayObj.waterDrinks[drinkLabel] = Math.max(0, (dayObj.waterDrinks[drinkLabel] || 0) + ml);
@@ -4578,10 +4709,14 @@ render();
 const label = ml >= 1000 ? `${(ml / 1000).toFixed(1).replace('.', ',')} L` : `${ml} ml`;
 showToast(`${meta.icon} +${label} de ${meta.short}`, {
 onUndo: () => {
+if (!hadDayBefore && Object.keys(prevDrinks).length === 0) {
+delete state.history[dateSnap];
+} else {
 const targetDay = ensureDayData(dateSnap);
 targetDay.waterDrinks = { ...prevDrinks };
 targetDay.waterMl = Object.values(prevDrinks).reduce((a, b) => a + b, 0);
 pruneEmptyDay(dateSnap);
+}
 saveState();
 render();
 showToast('Registro desfeito');
@@ -4938,14 +5073,14 @@ else if (tok === '3/4') mult = 0.75;
 query = fracMatch[2].trim();
 } else {
 const multMatch = query.match(/^(\d+(?:[.,]\d+)?)(?:\s*x\s*|\s+)(.+)$/i);
-if (multMatch) {
+if (multMatch && !/^\d+/.test(multMatch[2].trim())) {
 const parsedMult = parseFloat(multMatch[1].replace(',', '.'));
 if (!isNaN(parsedMult) && parsedMult > 0 && parsedMult <= 50) {
 mult = parsedMult;
 query = multMatch[2].trim();
 }
 } else {
-const trailCountRe = /(?:^|\s)(\d+(?:[.,]\d+)?)\s*(?:colher(?:es)?|fatias?|un(?:idades?)?|xicaras?|chicaras?|conchas?|latas?|copos?|pedacos?|fileiras?|quadradinhos?|pacotes?|pcts?|barras?)\b/i;
+const trailCountRe = /(?:^|\s)(\d+(?:[.,]\d+)?)\s*(?:colher(?:es)?|fatias?|un(?:idades?)?|xicaras?|chicaras?|conchas?|latas?|copos?|pedacos?|fileiras?|quadradinhos?|pacotes?|pcts?|barras?|comp(?:rimidos?)?|caps(?:ulas?)?|gotas?|scoops?|doses?)\b/i;
 const tcMatch = query.match(trailCountRe);
 if (tcMatch) {
 const parsedMult = parseFloat(tcMatch[1].replace(',', '.'));
@@ -5001,10 +5136,10 @@ if (matchStartUnit) {
 const val = Math.round(parseFloat(matchStartUnit[1].replace(',', '.')));
 return { name: matchStartUnit[2].trim(), kcal: val, cat: activeCategory };
 }
-const matchEnd = clean.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(?:kcal|cal)?$/i);
-if (matchEnd) {
-const val = Math.round(parseFloat(matchEnd[2].replace(',', '.')));
-return { name: matchEnd[1].trim(), kcal: val, cat: activeCategory };
+const matchEndWithUnit = clean.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(?:kcal|cal)$/i);
+if (matchEndWithUnit) {
+const val = Math.round(parseFloat(matchEndWithUnit[2].replace(',', '.')));
+return { name: matchEndWithUnit[1].trim(), kcal: val, cat: activeCategory };
 }
 const norm = normalizeText(clean);
 const mods = extractQueryModifiers(norm);
@@ -5031,6 +5166,11 @@ bestMatch = entry;
 }
 if (bestMatch) {
 return applyEntryScaling(bestMatch, mods);
+}
+const matchEndBare = clean.match(/^(.+?)\s+(\d+(?:[.,]\d+)?)$/i);
+if (matchEndBare && !/\b(?:omega|vitamina|complexo|citoneurin|q10|d3|b12|b6|b9|b2|b3|b5)\b/i.test(norm)) {
+const val = Math.round(parseFloat(matchEndBare[2].replace(',', '.')));
+return { name: matchEndBare[1].trim(), kcal: val, cat: activeCategory };
 }
 const matchStartFallback = clean.match(/^(\d+)\s+(.+)$/i);
 if (matchStartFallback) {
@@ -5067,6 +5207,7 @@ addedDrinkNote = ` • +${drinkMl} ml hidratação`;
 }
 }
 dayObj.items.unshift(entryObj);
+_lastStatsCacheKey = '';
 saveState();
 render();
 showToast(`✓ ${name} (${safeKcal} kcal)${addedDrinkNote}`);
@@ -5220,6 +5361,11 @@ const VITAMIN_DAILY_REF = {
 'Vitamina D (Sol)': { unit: 'UI', dv: 2000, color: '#fbbf24' }
 };
 
+function parseDoseNumber(str) {
+if (!str) return NaN;
+const cleaned = String(str).trim().replace(/\.(?=\d{3}(?:\D|$))/g, '').replace(',', '.');
+return parseFloat(cleaned);
+}
 const _nutCache = new Map();
 function getItemNutrition(item) {
 const safeKcal = Math.max(0, Number(item && item.kcal) || 0);
@@ -5265,6 +5411,77 @@ const gV = parseFloat(gM[1].replace(',', '.'));
 if (!isNaN(gV) && gV > 0) volFactor = gV / 100;
 }
 const scale = mult * volFactor;
+
+// Match structured supplement / vitamin / medication entries with exact nutritional tables
+const baseCleanNorm = normalizeText(rawName.replace(/^\d+(?:[.,]\d+)?\s*x\s+/i, '').replace(/\s*\([^)]*\)\s*$/, ''));
+let matchedStructured = null;
+let matchedStructScore = -1;
+for (const entry of INDEXED_FOOD_DB) {
+if (!entry.vitamins && entry.carbs === undefined && entry.fats === undefined) continue;
+const entryBaseNorm = normalizeText(entry._baseName);
+let s = -1;
+if (baseCleanNorm === entryBaseNorm || n === entry._normName) {
+s = 2000 + entryBaseNorm.length;
+} else {
+for (const rule of entry._keyRules) {
+if (baseCleanNorm === rule.nk) s = Math.max(s, 1500 + rule.len);
+else if (rule.wordRe.test(baseCleanNorm)) s = Math.max(s, 900 + rule.len);
+else if (rule.len >= 6 && baseCleanNorm.includes(rule.nk)) s = Math.max(s, 500 + rule.len);
+}
+}
+if (s > matchedStructScore) {
+matchedStructScore = s;
+matchedStructured = entry;
+}
+}
+if (matchedStructured) {
+let doseFactor = mult;
+if (matchedStructured._refUnit === 'g' && matchedStructured._refAmount > 0 && gM) {
+const gVal = parseFloat(gM[1].replace(',', '.'));
+if (!isNaN(gVal) && gVal > 0) doseFactor = mult * (gVal / matchedStructured._refAmount);
+} else if (matchedStructured._refUnit === 'ml' && matchedStructured._refAmount > 0 && mlM) {
+const mlVal = parseFloat(mlM[1].replace(',', '.'));
+if (!isNaN(mlVal) && mlVal > 0) doseFactor = mult * (mlVal / matchedStructured._refAmount);
+} else {
+const doseM = rawName.match(/\((\d+(?:[.,]\d+)?)\s*(?:comp|cáps|caps|gotas?|scoops?|doses?)\b/i);
+if (doseM && matchedStructured._refAmount > 0) {
+const dVal = parseFloat(doseM[1].replace(',', '.'));
+if (!isNaN(dVal) && dVal > 0) doseFactor = mult * (dVal / matchedStructured._refAmount);
+}
+}
+const outVit = {};
+if (matchedStructured.vitamins) {
+Object.entries(matchedStructured.vitamins).forEach(([vk, va]) => {
+if (va > 0) outVit[vk] = Math.round(va * doseFactor * 10) / 10;
+});
+}
+return {
+carbs: Math.round((Number(matchedStructured.carbs) || 0) * doseFactor * 10) / 10,
+sugars: Math.round((Number(matchedStructured.sugars) || 0) * doseFactor * 10) / 10,
+fats: Math.round((Number(matchedStructured.fats) || 0) * doseFactor * 10) / 10,
+vitamins: outVit
+};
+}
+
+// Generic Vitamin / Supplement / Medication fallback when user types custom dose like "Vitamina D 4000UI" or "Vitamina C 1000mg"
+if (cat === 'suplementos' || /\b(?:vitamina|multivitaminico|polivitaminico|suplemento|remedio|medicamento|capsula|comprimido|ui|mcg)\b/.test(n)) {
+const customVits = {};
+const uiM = rawName.match(/(\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)\s*ui\b/i);
+const mgM = rawName.match(/(\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)\s*mg\b/i);
+const mcgM = rawName.match(/(\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)\s*mcg\b/i);
+const numUi = uiM ? parseDoseNumber(uiM[1]) * mult : 0;
+const numMg = mgM ? parseDoseNumber(mgM[1]) * mult : 0;
+const numMcg = mcgM ? parseDoseNumber(mcgM[1]) * mult : 0;
+if (/vitamina\s*d\b|\bd3\b/.test(n)) customVits['Vitamina D (Sol)'] = numUi > 0 ? Math.round(numUi) : Math.round(2000 * mult);
+if (/vitamina\s*c\b|acido ascorbico/.test(n)) customVits['Vitamina C'] = numMg > 0 ? Math.round(numMg * 10) / 10 : Math.round(500 * mult);
+if (/vitamina\s*b12\b|cobalamina/.test(n)) customVits['Vitamina B12'] = numMcg > 0 ? Math.round(numMcg * 10) / 10 : Math.round(9.9 * mult * 10) / 10;
+if (/vitamina\s*b6\b|piridoxina/.test(n)) customVits['Vitamina B6'] = numMg > 0 ? Math.round(numMg * 10) / 10 : Math.round(1.7 * mult * 10) / 10;
+if (/vitamina\s*b9\b|folato|acido folico|metilfolato/.test(n)) customVits['Vitamina B9 (Folato)'] = numMcg > 0 ? Math.round(numMcg * 10) / 10 : Math.round(400 * mult);
+if (/vitamina\s*e\b|tocoferol/.test(n)) customVits['Vitamina E'] = numUi > 0 ? Math.round(numUi * 0.67 * 10) / 10 : (numMg > 0 ? Math.round(numMg * 10) / 10 : Math.round(15 * mult));
+if (/vitamina\s*a\b|retinol/.test(n)) customVits['Vitamina A'] = numMcg > 0 ? Math.round(numMcg) : Math.round(900 * mult);
+if (/vitamina\s*k\b|k2|menaquinona/.test(n)) customVits['Vitamina K'] = numMcg > 0 ? Math.round(numMcg) : Math.round(120 * mult);
+return { carbs: 0, sugars: 0, fats: 0, vitamins: customVits };
+}
 
 let carbs = 0;
 let sugars = 0;
@@ -5401,6 +5618,14 @@ addVit('Vitamina B12', Math.round(1.1 * scale * 10) / 10);
 if (n.includes('figado') || n.includes('fígado')) {
 addVit('Vitamina A', Math.round(650 * scale));
 }
+if (n.includes('salmao') || n.includes('salmão') || n.includes('sardinha') || n.includes('atum') || n.includes('ovo')) {
+addVit('Vitamina D (Sol)', Math.round(140 * scale));
+}
+if (n.includes('ovo')) {
+addVit('Vitamina A', Math.round(140 * scale));
+addVit('Vitamina B2 (Riboflavina)', Math.round(0.45 * scale * 10) / 10);
+addVit('Vitamina B5 (Ác. Pantotênico)', Math.round(1.4 * scale * 10) / 10);
+}
 return { carbs, sugars, fats, vitamins };
 }
 
@@ -5410,6 +5635,15 @@ fats = Math.round(((safeKcal * 0.22) / 9) * 10) / 10;
 sugars = Math.round(((safeKcal * 0.06) / 4) * 10) / 10;
 if (n.includes('feijao') || n.includes('feijão') || n.includes('lentilha') || n.includes('grao de bico')) {
 addVit('Vitamina B9 (Folato)', Math.round(110 * scale));
+addVit('Vitamina B6', Math.round(0.2 * scale * 10) / 10);
+}
+if (n.includes('arroz')) {
+addVit('Vitamina B3 (Niacina)', Math.round(1.6 * scale * 10) / 10);
+addVit('Vitamina B6', Math.round(0.15 * scale * 10) / 10);
+}
+if (n.includes('pao') || n.includes('pão') || n.includes('macarrao') || n.includes('macarrão') || n.includes('espaguete') || n.includes('lasanha')) {
+addVit('Vitamina B9 (Folato)', Math.round(65 * scale));
+addVit('Vitamina B2 (Riboflavina)', Math.round(0.2 * scale * 10) / 10);
 }
 if (n.includes('batata')) {
 addVit('Vitamina C', Math.round(14 * scale * 10) / 10);
@@ -5777,7 +6011,9 @@ showToast(next.autoByWeight ? '⚖️ Metas vinculadas ao seu peso!' : '🧬 Met
 
 function resetDefaultNutrientsGoals() {
 const curW = getCurrentWeightForCalc();
-state.nutrientGoals = computeWeightScaledNutrientGoals(curW);
+const freshGoals = computeWeightScaledNutrientGoals(curW);
+freshGoals.customVitamins = {};
+state.nutrientGoals = freshGoals;
 saveState();
 openNutrientsGoalModal();
 if (isNutrientsOpen) renderNutrientsView();
@@ -5802,29 +6038,56 @@ if (cntEl) cntEl.textContent = `${items.length} ${items.length === 1 ? 'item' : 
 let totalCarbs = 0;
 let totalSugars = 0;
 let totalFats = 0;
+const carbSourceMap = new Map();
+const sugarSourceMap = new Map();
+const fatSourceMap = new Map();
 const vitTotals = {};
-const vitSources = {};
+const vitSourceMaps = {};
 const perItemRows = [];
+
+const getSourceKindTag = (it) => {
+const c = it && it.cat;
+const nm = normalizeText((it && it.name) || '');
+if (c === 'suplementos' || /\b(?:centrum|lavitan|pharmaton|redoxon|cewin|addera|depura|dosse|citoneurin|neurobion|beneroc|targifor|vitergan|combiron|neutrofer|os-cal|oscal|caltrate|benegrip|cimegripe|epocler|engov|xantinon|suplemento|multivitaminico|polivitaminico|vitamina\s+[a-k]|vitamina\s+b\d+|omega\s*3|ômega\s*3|curcuma|cúrcuma|curcumina|resveratrol|creatina|whey|glutamina|melatonina|coenzima|magnesio|magnésio|remedio|medicamento)\b/.test(nm)) {
+return '💊';
+}
+if (c === 'bebidas') return '🥤';
+if (c === 'frutas') return '🍎';
+if (c === 'doces') return '🍫';
+return '🍽️';
+};
+
+const addMacroSource = (mapObj, label, val) => {
+if (!val || val <= 0) return;
+mapObj.set(label, (mapObj.get(label) || 0) + val);
+};
 
 items.forEach(item => {
 const nut = getItemNutrition(item);
+const kindIcon = getSourceKindTag(item);
+const labeledSource = `${kindIcon} ${item.name}`;
+
 totalCarbs += nut.carbs;
 totalSugars += nut.sugars;
 totalFats += nut.fats;
+
+addMacroSource(carbSourceMap, labeledSource, nut.carbs);
+addMacroSource(sugarSourceMap, labeledSource, nut.sugars);
+addMacroSource(fatSourceMap, labeledSource, nut.fats);
 
 const vitSummaryParts = [];
 Object.entries(nut.vitamins).forEach(([vName, vAmt]) => {
 if (!vAmt || vAmt <= 0) return;
 vitTotals[vName] = (vitTotals[vName] || 0) + vAmt;
-if (!vitSources[vName]) vitSources[vName] = [];
-if (!vitSources[vName].includes(item.name)) vitSources[vName].push(item.name);
+if (!vitSourceMaps[vName]) vitSourceMaps[vName] = new Map();
+vitSourceMaps[vName].set(labeledSource, (vitSourceMaps[vName].get(labeledSource) || 0) + vAmt);
 const ref = VITAMIN_DAILY_REF[vName] || { unit: 'mg' };
 const amtFmt = Number.isInteger(vAmt) ? `${vAmt}` : `${vAmt.toFixed(1).replace('.', ',')}`;
 vitSummaryParts.push(`${vName}: ${amtFmt} ${ref.unit}`);
 });
 
 perItemRows.push({
-name: item.name,
+name: labeledSource,
 carbs: nut.carbs,
 sugars: nut.sugars,
 fats: nut.fats,
@@ -5835,10 +6098,12 @@ vitText: vitSummaryParts.length > 0 ? vitSummaryParts.join(' • ') : 'Sem vitam
 const daySunMin = (dayData && typeof dayData.sunMin === 'number') ? dayData.sunMin : 0;
 if (daySunMin > 0) {
 const sunVitUi = daySunMin * VITAMIN_D_UI_PER_MIN;
+const sunLabel = `☀️ Banho de sol (${daySunMin} min)`;
 vitTotals['Vitamina D (Sol)'] = (vitTotals['Vitamina D (Sol)'] || 0) + sunVitUi;
-vitSources['Vitamina D (Sol)'] = [`☀️ Banho de sol (${daySunMin} min)`];
+if (!vitSourceMaps['Vitamina D (Sol)']) vitSourceMaps['Vitamina D (Sol)'] = new Map();
+vitSourceMaps['Vitamina D (Sol)'].set(sunLabel, (vitSourceMaps['Vitamina D (Sol)'].get(sunLabel) || 0) + sunVitUi);
 perItemRows.unshift({
-name: `☀️ Banho de sol (${daySunMin} min)`,
+name: sunLabel,
 carbs: 0,
 sugars: 0,
 fats: 0,
@@ -5887,6 +6152,21 @@ fatsBar.style.width = `${Math.min(100, fatPct)}%`;
 fatsBar.style.backgroundColor = fatPct > 110 ? 'var(--warning)' : 'var(--water)';
 }
 
+const formatMacroSourcesHtml = (srcMap) => {
+const entries = Array.from(srcMap.entries()).sort((a, b) => b[1] - a[1]);
+if (entries.length === 0) return 'Sem fontes hoje';
+return entries.map(([lbl, val]) => {
+const vFmt = `${val.toFixed(1).replace('.', ',')}g`;
+return `<div>• ${escapeHtml(lbl)} <strong>(${vFmt})</strong></div>`;
+}).join('');
+};
+const carbsSrcEl = document.getElementById('nutCarbsSources');
+if (carbsSrcEl) carbsSrcEl.innerHTML = formatMacroSourcesHtml(carbSourceMap);
+const sugarsSrcEl = document.getElementById('nutSugarsSources');
+if (sugarsSrcEl) sugarsSrcEl.innerHTML = formatMacroSourcesHtml(sugarSourceMap);
+const fatsSrcEl = document.getElementById('nutFatsSources');
+if (fatsSrcEl) fatsSrcEl.innerHTML = formatMacroSourcesHtml(fatSourceMap);
+
 const allVitKeys = Object.keys(VITAMIN_DAILY_REF);
 let vitGoalsMet = 0;
 const vitRowsData = allVitKeys.map(vName => {
@@ -5895,7 +6175,8 @@ const targetVal = (nGoals.vitamins && Number(nGoals.vitamins[vName]) > 0) ? Numb
 const curVal = vitTotals[vName] || 0;
 const realPct = targetVal > 0 ? Math.round((curVal / targetVal) * 100) : 0;
 if (realPct >= 100) vitGoalsMet++;
-return { vName, ref, targetVal, curVal, realPct, sources: vitSources[vName] || [] };
+const srcEntries = vitSourceMaps[vName] ? Array.from(vitSourceMaps[vName].entries()).sort((a, b) => b[1] - a[1]) : [];
+return { vName, ref, targetVal, curVal, realPct, srcEntries };
 });
 vitRowsData.sort((a, b) => (b.curVal > 0 ? 1 : 0) - (a.curVal > 0 ? 1 : 0) || b.realPct - a.realPct);
 
@@ -5911,8 +6192,11 @@ const barW = Math.min(100, row.realPct);
 const curFmt = Number.isInteger(row.curVal) ? `${row.curVal}` : `${row.curVal.toFixed(1).replace('.', ',')}`;
 const tgtFmt = Number.isInteger(row.targetVal) ? `${row.targetVal}` : `${row.targetVal.toFixed(1).replace('.', ',')}`;
 const doneMark = row.realPct >= 100 ? ' ✓' : '';
-const srcText = row.sources.length > 0
-? `Origem: ${row.sources.slice(0, 3).join(', ')}`
+const srcText = row.srcEntries.length > 0
+? 'Origem: ' + row.srcEntries.map(([srcName, srcAmt]) => {
+const aFmt = Number.isInteger(srcAmt) ? `${srcAmt}` : `${srcAmt.toFixed(1).replace('.', ',')}`;
+return `${srcName} (${aFmt} ${row.ref.unit})`;
+}).join(' • ')
 : 'Ainda não consumida hoje';
 return `
 <div class="vit-row">
@@ -6115,7 +6399,7 @@ let daysWithinGoal = 0;
 let totalWaterMl = 0;
 let totalKm = 0;
 let totalActKcal = 0;
-const catTotals = { refeicoes: 0, frutas: 0, doces: 0, bebidas: 0 };
+const catTotals = { refeicoes: 0, frutas: 0, doces: 0, bebidas: 0, suplementos: 0 };
 keys.forEach(k => {
 const d = keyToDate(k);
 const lbl = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
@@ -6216,9 +6500,10 @@ const catColors = {
 refeicoes: 'var(--primary)',
 frutas: 'var(--warning)',
 doces: 'var(--danger)',
-bebidas: 'var(--water)'
+bebidas: 'var(--water)',
+suplementos: '#c084fc'
 };
-const catOrder = ['refeicoes', 'doces', 'bebidas', 'frutas'];
+const catOrder = ['refeicoes', 'doces', 'bebidas', 'frutas', 'suplementos'];
 if (grandCatKcal === 0) {
 document.getElementById('catBreakdownBox').innerHTML = '<div class="empty-msg">Nenhuma caloria registrada neste período.</div>';
 } else {
@@ -6389,6 +6674,11 @@ if (!confirm('Restaurar este backup vai substituir os registros atuais deste apa
 return;
 }
 state = sanitizeLoadedState(payloadData);
+_nutCache.clear();
+_cachedFreqStats = null;
+_cachedFreqVersion = -1;
+_cachedTimeline = null;
+_cachedStreak = null;
 _lastStatsCacheKey = '';
 saveState();
 render();
@@ -6440,9 +6730,79 @@ return;
 setWaterGoal(val);
 document.getElementById('customWaterGoalInput').value = '';
 }
+let _cachedFreqStats = null;
+let _cachedFreqVersion = -1;
+function getCategoryFrequencyStats() {
+if (_cachedFreqStats && _cachedFreqVersion === stateVersion) {
+return _cachedFreqStats;
+}
+const byCat = {
+refeicoes: new Map(),
+frutas: new Map(),
+doces: new Map(),
+bebidas: new Map(),
+suplementos: new Map()
+};
+const globalByNorm = new Map();
+const globalByBaseNorm = new Map();
+const hist = (state && state.history && typeof state.history === 'object') ? state.history : {};
+Object.entries(hist).forEach(([dateKey, dayObj]) => {
+if (!dayObj || !Array.isArray(dayObj.items)) return;
+dayObj.items.forEach(item => {
+if (!item || typeof item.name !== 'string') return;
+const rawName = item.name.trim();
+if (!rawName || normalizeText(rawName).startsWith('registro manual')) return;
+const cat = CATEGORIES[item.cat] ? item.cat : 'refeicoes';
+// Strip leading "2x " multiplier and normalize unit calories so repeated portions aggregate accurately
+const leadMultMatch = rawName.match(/^(\d+(?:[.,]\d+)?)\s*x\s+(.+)$/i);
+let leadMult = 1;
+let cleanLabel = rawName;
+if (leadMultMatch) {
+const parsedLM = parseFloat(leadMultMatch[1].replace(',', '.'));
+if (!isNaN(parsedLM) && parsedLM > 0 && parsedLM <= 50) {
+leadMult = parsedLM;
+cleanLabel = leadMultMatch[2].trim();
+}
+}
+const unitKcal = Math.max(0, Math.round((Number(item.kcal) || 0) / leadMult));
+const normKey = normalizeText(cleanLabel);
+if (!normKey) return;
+const catMap = byCat[cat];
+const prev = catMap.get(normKey);
+if (prev) {
+prev.count += 1;
+if (dateKey >= prev.lastDate) {
+prev.lastDate = dateKey;
+prev.label = cleanLabel;
+prev.kcal = unitKcal;
+}
+} else {
+catMap.set(normKey, {
+normKey,
+label: cleanLabel,
+kcal: unitKcal,
+cat,
+count: 1,
+lastDate: dateKey
+});
+}
+globalByNorm.set(normKey, (globalByNorm.get(normKey) || 0) + 1);
+const baseNormKey = normalizeText(cleanLabel.replace(/\s*\([^)]*\)\s*$/, ''));
+if (baseNormKey) {
+globalByBaseNorm.set(baseNormKey, (globalByBaseNorm.get(baseNormKey) || 0) + 1);
+}
+});
+});
+_cachedFreqStats = { byCat, globalByNorm, globalByBaseNorm };
+_cachedFreqVersion = stateVersion;
+return _cachedFreqStats;
+}
+
 let _renderedChips = [];
 function renderChips(filterQuery = '') {
 const container = document.getElementById('quickChips');
+if (!container) return;
+const freqStats = getCategoryFrequencyStats();
 const norm = normalizeText(filterQuery);
 const mods = extractQueryModifiers(norm);
 const q = mods.query;
@@ -6457,26 +6817,70 @@ else if (k.includes(q)) { best = Math.max(best, 150); }
 }
 if (entry._normName.startsWith(q)) best = Math.max(best, 250);
 else if (entry._normName.includes(q)) best = Math.max(best, 100);
-if (best > 0) scored.push({ entry, score: best });
+if (best > 0) {
+const freqHits = Math.max(freqStats.globalByNorm.get(entry._normName) || 0, freqStats.globalByBaseNorm.get(normalizeText(entry._baseName)) || 0);
+scored.push({ entry, score: best, freqHits });
 }
-scored.sort((a, b) => b.score - a.score || a.entry._idx - b.entry._idx);
-const matches = scored.slice(0, 18).map(s => s.entry);
+}
+scored.sort((a, b) => {
+const scoreA = a.score + (a.entry.cat === activeCategory ? 40 : 0) + Math.min(180, a.freqHits * 35);
+const scoreB = b.score + (b.entry.cat === activeCategory ? 40 : 0) + Math.min(180, b.freqHits * 35);
+return scoreB - scoreA || b.freqHits - a.freqHits || a.entry._idx - b.entry._idx;
+});
+const matches = scored.slice(0, 18);
 if (matches.length > 0) {
 _renderedChips = matches.map(m => {
-const scaled = applyEntryScaling(m, mods);
-return { name: scaled.name, kcal: scaled.kcal, cat: scaled.cat, clear: true };
+const scaled = applyEntryScaling(m.entry, mods);
+return { name: scaled.name, kcal: scaled.kcal, cat: scaled.cat, clear: true, freq: m.freqHits };
 });
-container.innerHTML = _renderedChips.map((c, idx) =>
-`<button class="chip" data-chip-idx="${idx}">${escapeHtml(c.name)} <span>+${c.kcal}</span></button>`
-).join('');
+container.innerHTML = _renderedChips.map((c, idx) => {
+const freqBadge = c.freq > 0 ? `<span class="chip-freq-tag">★${c.freq}x</span>` : '';
+return `<button class="chip${c.freq > 0 ? ' frequent' : ''}" data-chip-idx="${idx}">${freqBadge}${escapeHtml(c.name)} <span>+${c.kcal}</span></button>`;
+}).join('');
 return;
 }
 }
-const chips = QUICK_CHIPS_BY_CAT[activeCategory] || [];
-_renderedChips = chips.map(c => ({ name: c.label, kcal: c.kcal, cat: activeCategory, clear: false }));
-container.innerHTML = _renderedChips.map((c, idx) =>
-`<button class="chip" data-chip-idx="${idx}">${escapeHtml(c.name)} <span>+${c.kcal}</span></button>`
-).join('');
+
+const baseChips = QUICK_CHIPS_BY_CAT[activeCategory] || [];
+const catFreqMap = freqStats.byCat[activeCategory] || new Map();
+const sortedFreqItems = Array.from(catFreqMap.values())
+.sort((a, b) => b.count - a.count || b.lastDate.localeCompare(a.lastDate));
+
+const combined = [];
+const seenNorm = new Set();
+
+// 1. Place most frequently consumed items in this category right at the top
+sortedFreqItems.forEach(fItem => {
+if (seenNorm.has(fItem.normKey)) return;
+seenNorm.add(fItem.normKey);
+combined.push({
+name: fItem.label,
+kcal: fItem.kcal,
+cat: activeCategory,
+clear: false,
+freq: fItem.count
+});
+});
+
+// 2. Append remaining default presets without duplicating items already promoted to the top
+baseChips.forEach(c => {
+const nk = normalizeText(c.label);
+if (seenNorm.has(nk)) return;
+seenNorm.add(nk);
+combined.push({
+name: c.label,
+kcal: c.kcal,
+cat: activeCategory,
+clear: false,
+freq: 0
+});
+});
+
+_renderedChips = combined.slice(0, 24);
+container.innerHTML = _renderedChips.map((c, idx) => {
+const freqBadge = c.freq > 0 ? `<span class="chip-freq-tag">★${c.freq}x</span>` : '';
+return `<button class="chip${c.freq > 0 ? ' frequent' : ''}" data-chip-idx="${idx}">${freqBadge}${escapeHtml(c.name)} <span>+${c.kcal}</span></button>`;
+}).join('');
 }
 function formatFriendlyDate(key) {
 const todayKey = getTodayKey();
@@ -6567,7 +6971,7 @@ if (!items || items.length === 0) {
 container.innerHTML = '<div class="empty-msg">Nenhum item registrado nesta data.</div>';
 return;
 }
-const order = ['refeicoes', 'frutas', 'doces', 'bebidas'];
+const order = ['refeicoes', 'frutas', 'doces', 'bebidas', 'suplementos'];
 let html = '';
 order.forEach(catKey => {
 const catItems = items.filter(i => (i.cat || 'refeicoes') === catKey);
@@ -6685,6 +7089,7 @@ bar.style.backgroundColor = 'var(--warning)';
 } else {
 bar.style.backgroundColor = 'var(--primary)';
 }
+renderChips(document.getElementById('foodInput') ? document.getElementById('foodInput').value : '');
 renderSunSection(dayData);
 renderActivitiesSection(dayData.activities);
 renderGroupedHistory(dayData.items);
@@ -6825,7 +7230,7 @@ flushPendingDriveOnHide();
 }
 });
 window.addEventListener('pagehide', () => { if (pedoState.steps >= AUTO_MIN_STEPS_TO_RECORD && pedoState.steps !== _pedoLastSyncedSteps) syncAutoWalkingActivity(false, false); flushPedometerStorage(); flushPendingDriveOnHide(); });
-window.addEventListener('beforeunload', () => { flushStorageNow(); flushPedometerStorage(); });
+window.addEventListener('beforeunload', () => { flushStorageNow(); flushPedometerStorage(); flushPendingDriveOnHide(); });
 window.addEventListener('focus', syncMidnightRollover);
 window.addEventListener('storage', (e) => {
   if (e.key === 'saldo_calorico_v6' && e.newValue) {
