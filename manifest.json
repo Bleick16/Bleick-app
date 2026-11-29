@@ -1,7 +1,7 @@
 {
-  "name": "Bleick - Saldo Calórico & Peso",
+  "name": "Bleick - Saldo Calórico & Nutrientes",
   "short_name": "Bleick",
-  "description": "Controle diário de saldo calórico, água, peso e atividades físicas.",
+  "description": "Controle diário de saldo calórico, vitaminas, suplementos, água, peso e atividades físicas.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
