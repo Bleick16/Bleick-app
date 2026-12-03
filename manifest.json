@@ -1,7 +1,7 @@
 {
   "name": "Bleick - Saldo Calórico & Nutrientes",
   "short_name": "Bleick",
-  "description": "Controle diário de saldo calórico, vitaminas, suplementos, água, peso e atividades físicas.",
+  "description": "Controle diário de saldo calórico, perda de peso, vitaminas, suplementos, água e atividades físicas.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -10,31 +10,11 @@
   "theme_color": "#10b981",
   "lang": "pt-BR",
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    {
-      "src": "./screenshot-mobile.png",
-      "sizes": "540x960",
-      "type": "image/png",
-      "form_factor": "narrow"
-    }
+    { "src": "./screenshot-mobile.png", "sizes": "540x960", "type": "image/png", "form_factor": "narrow" }
   ]
 }
