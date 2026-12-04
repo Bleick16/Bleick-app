@@ -13,20 +13,21 @@
   <script>
 (function() {
   try {
-    var TARGET_VER = '9.42';
+    var TARGET_VER = '9.53';
     var seenVer = localStorage.getItem('bleick_sw_purged_ver');
     if (seenVer !== TARGET_VER) {
       localStorage.setItem('bleick_sw_purged_ver', TARGET_VER);
-      if ('caches' in window) {
-        caches.keys().then(function(keys) {
-          keys.forEach(function(k) { caches.delete(k); });
-        }).catch(function() {});
-      }
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.getRegistrations().then(function(regs) {
-          regs.forEach(function(r) { r.update().catch(function() {}); });
-        }).catch(function() {});
-      }
+      var p1 = ('caches' in window)
+        ? caches.keys().then(function(keys) { return Promise.all(keys.map(function(k) { return caches.delete(k); })); }).catch(function() {})
+        : Promise.resolve();
+      var p2 = ('serviceWorker' in navigator)
+        ? navigator.serviceWorker.getRegistrations().then(function(regs) { return Promise.all(regs.map(function(r) { return r.unregister(); })); }).catch(function() {})
+        : Promise.resolve();
+      Promise.all([p1, p2]).then(function() {
+        if (seenVer && window.location.protocol !== 'file:') {
+          window.location.reload();
+        }
+      });
     }
     if (window.location.protocol !== 'file:') {
       var lnk = document.createElement('link');
@@ -36,10 +37,9 @@
     }
   } catch (e) {}
 })();
-</script>
-
+  </script>
   <meta name="description" content="Bleick - Controle diário de saldo calórico, perda de peso, vitaminas, suplementos, água e atividades físicas.">
-  <title>Bleick v9.42</title>
+  <title>Bleick v9.53</title>
   <script>
     (function() {
       try {
@@ -1692,6 +1692,29 @@ gap: 12px;
 .modal h3 {
 font-size: 1.08rem;
 }
+.preset-btn {
+background: var(--bg);
+border: 1px solid var(--border);
+color: var(--text);
+padding: 11px 12px;
+border-radius: 12px;
+text-align: left;
+cursor: pointer;
+}
+.preset-btn strong {
+display: block;
+color: var(--primary);
+font-size: 0.92rem;
+}
+.preset-btn small {
+color: var(--muted);
+font-size: 0.78rem;
+}
+.modal-footer {
+display: flex;
+gap: 8px;
+margin-top: 4px;
+}
 .dialog-actions {
 display: grid;
 grid-template-columns: 1fr 1fr;
@@ -1900,11 +1923,11 @@ color: var(--primary-contrast);
 <body>
 <div class="app-container">
 <header>
-<h1><img src="./icon-192.png" decoding="async" onerror="this.onerror=null;this.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAABgFBMVEUKd3ILamkNh4ILgnz5/PoZlYkrppcISUlLpaZNx7M5tqUriIcomJCRtLmhsryUqbG729tzqaln2sRGuqta0rpsmJpu4swLV1bE2Nxd1MFh173U5egzrKEysZ0peHhOl5fN3eIlVFhMiImZxMWvx84QYV4coZIogHxli5Fos7OhrrnZ8/QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwoqR0AAAAgHRSTlP/////AP///////////////////////////////////////////////////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOqrRAQAAALISURBVHjajZaJdqMwDEVlq3Zi14QGaAlNOl2ms////82TF5bAmYlODlj2u5K8EKC7YufTQ7TT6e0tN6MXb+dRRul2/NXu/2ntsZoB52PQ/7Ww/1OAeq9vsn2VgIcb9SDOEdjUM2/1vgrwulm/MxsUhyOAsOiNDmnqAhvObsoI0/wqQPZSl2bqumcOneWnpmloUkcLd/QQlnrnLFTOW8nUNk/Sh2QFOFM1B9h7I3UwgBTANi3TwEVz/5WO9xNA1kvR7Ftrg26d6AiFsV4AU3wrYY33HrlRhesGydI0mFgBqgIQEfSIdPHEF60NSkMGN5Dzw1D0NAESOhDpi8VggCPVoKTBtUhlY0QqGSg5QRLPVkD6mLyAjuYAJUPRtiMZfcom6ycqFOtlAKIFQDQ0ErPFujzDuq6JU/Oa6CWlmANIgD2WUtrnpm2t7zrZQ5YZEFlL14AU75y0fLqhttRwDtHXgFTrOp4BULbJxyWsALpA4SWQLRlaLzIffJrhdQast2dPo1kfcfJSjjarSdsXMhesBoLhbLzgMJkksgLkBHRf0/EHeJwErIM1LAtiJiNQApj0VBB9AZD3kIIWNRmTVgBRhSAGxSVBBKaiv8tuGOxrHgeg44qbOfA4bnSOR6aMc2nhVpBrgOaAHPFyasIKwF+FibexAl30pFVpzQBIOTdmfzpjMFoDPJJ6eiLKmNkAJkLFi5Jf8pXOnQlQ0dKIhCpebLFoNauiugKkWi1XxdGJHnZVjZZKSoSKSiWTRmSpUYuvqMQXIYAYPHVgmtFDyPQwI43o1SLD5GBkzM5FxznaCNRjO82WS3rOM1MLq+isriyvLJeFW1j/RqdeqTWTfyvr8UJ5V1u2pVbq2zuA007dbLtPeYvW/a36vo6v3c+PG4n+Z/l0qHY3IP2unj5ODh+7/9rj7/nXzN2hPhwOVVUdJqvGK/rr8vnzF19LJinInEarAAAAAElFTkSuQmCC'" alt="Bleick" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);object-fit:cover;"> Bleick <small style="font-size:0.72rem;color:var(--primary);font-weight:700;">v9.42</small></h1>
+<h1><img src="./icon-192.png" decoding="async" onerror="this.onerror=null;this.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAABgFBMVEUKd3ILamkNh4ILgnz5/PoZlYkrppcISUlLpaZNx7M5tqUriIcomJCRtLmhsryUqbG729tzqaln2sRGuqta0rpsmJpu4swLV1bE2Nxd1MFh173U5egzrKEysZ0peHhOl5fN3eIlVFhMiImZxMWvx84QYV4coZIogHxli5Fos7OhrrnZ8/QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwoqR0AAAAgHRSTlP/////AP///////////////////////////////////////////////////////////////////////////////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOqrRAQAAALISURBVHjajZaJdqMwDEVlq3Zi14QGaAlNOl2ms////82TF5bAmYlODlj2u5K8EKC7YufTQ7TT6e0tN6MXb+dRRul2/NXu/2ntsZoB52PQ/7Ww/1OAeq9vsn2VgIcb9SDOEdjUM2/1vgrwulm/MxsUhyOAsOiNDmnqAhvObsoI0/wqQPZSl2bqumcOneWnpmloUkcLd/QQlnrnLFTOW8nUNk/Sh2QFOFM1B9h7I3UwgBTANi3TwEVz/5WO9xNA1kvR7Ftrg26d6AiFsV4AU3wrYY33HrlRhesGydI0mFgBqgIQEfSIdPHEF60NSkMGN5Dzw1D0NAESOhDpi8VggCPVoKTBtUhlY0QqGSg5QRLPVkD6mLyAjuYAJUPRtiMZfcom6ycqFOtlAKIFQDQ0ErPFujzDuq6JU/Oa6CWlmANIgD2WUtrnpm2t7zrZQ5YZEFlL14AU75y0fLqhttRwDtHXgFTrOp4BULbJxyWsALpA4SWQLRlaLzIffJrhdQast2dPo1kfcfJSjjarSdsXMhesBoLhbLzgMJkksgLkBHRf0/EHeJwErIM1LAtiJiNQApj0VBB9AZD3kIIWNRmTVgBRhSAGxSVBBKaiv8tuGOxrHgeg44qbOfA4bnSOR6aMc2nhVpBrgOaAHPFyasIKwF+FibexAl30pFVpzQBIOTdmfzpjMFoDPJJ6eiLKmNkAJkLFi5Jf8pXOnQlQ0dKIhCpebLFoNauiugKkWi1XxdGJHnZVjZZKSoSKSiWTRmSpUYuvqMQXIYAYPHVgmtFDyPQwI43o1SLD5GBkzM5FxznaCNRjO82WS3rOM1MLq+isriyvLJeFW1j/RqdeqTWTfyvr8UJ5V1u2pVbq2zuA007dbLtPeYvW/a36vo6v3c+PG4n+Z/l0qHY3IP2unj5ODh+7/9rj7/nXzN2hPhwOVVUdJqvGK/rr8vnzF19LJinInEarAAAAAElFTkSuQmCC'" alt="Bleick" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);object-fit:cover;"> Bleick <small style="font-size:0.72rem;color:var(--primary);font-weight:700;">v9.53</small></h1>
 <div class="header-actions">
-<button class="btn-top" id="btnThemeToggle" onclick="toggleTheme()" title="Alternar modo claro/escuro" aria-label="Alternar modo claro e escuro">☀️</button>
-<button class="btn-top btn-drive" id="btnDriveModal" onclick="openDriveModal()" title="Backup no Google Drive"><span class="drive-dot" id="driveDot"></span>☁️</button>
-<button class="btn-top" onclick="openGoalModal()">Meta: <span id="headerGoal">2300</span></button>
+<button type="button" class="btn-top" id="btnThemeToggle" onclick="toggleTheme()" title="Alternar modo claro/escuro" aria-label="Alternar modo claro e escuro">☀️</button>
+<button type="button" class="btn-top btn-drive" id="btnDriveModal" onclick="openDriveModal()" title="Backup no Google Drive"><span class="drive-dot" id="driveDot"></span>☁️</button>
+<button type="button" class="btn-top" onclick="openGoalModal()">Meta: <span id="headerGoal">2300</span></button>
 </div>
 </header>
 <nav class="main-nav-tabs" aria-label="Abas principais">
@@ -1917,12 +1940,12 @@ color: var(--primary-contrast);
 </nav>
 <div id="dailyView" style="display:flex; flex-direction:column; gap:14px;">
 <div class="date-nav">
-<button class="btn-nav-day" onclick="changeDay(-1)">◀</button>
+<button type="button" class="btn-nav-day" onclick="changeDay(-1)">◀</button>
 <div class="date-display" onclick="goToToday()">
 <strong id="selectedDateLabel">Hoje</strong>
 <span id="selectedDateSub">Toque para voltar a hoje</span>
 </div>
-<button class="btn-nav-day" id="btnNextDay" onclick="changeDay(1)">▶</button>
+<button type="button" class="btn-nav-day" id="btnNextDay" onclick="changeDay(1)">▶</button>
 </div>
 <div class="balance-card">
 <div class="balance-label" id="balanceTitle">Você ainda pode comer hoje</div>
@@ -1942,15 +1965,15 @@ color: var(--primary-contrast);
 </div>
 <div class="input-card">
 <div class="category-tabs">
-<button class="cat-tab active" data-cat="refeicoes" onclick="selectCategory('refeicoes')">🍽️ Almoço/Jantar</button>
-<button class="cat-tab" data-cat="frutas" onclick="selectCategory('frutas')">🍎 Frutas</button>
-<button class="cat-tab" data-cat="doces" onclick="selectCategory('doces')">🍫 Doces</button>
-<button class="cat-tab" data-cat="bebidas" onclick="selectCategory('bebidas')">🥤 Bebidas</button>
-<button class="cat-tab" data-cat="suplementos" onclick="selectCategory('suplementos')">💊 Suplementos</button>
+<button type="button" class="cat-tab active" data-cat="refeicoes" onclick="selectCategory('refeicoes')">🍽️ Almoço/Jantar</button>
+<button type="button" class="cat-tab" data-cat="frutas" onclick="selectCategory('frutas')">🍎 Frutas</button>
+<button type="button" class="cat-tab" data-cat="doces" onclick="selectCategory('doces')">🍫 Doces</button>
+<button type="button" class="cat-tab" data-cat="bebidas" onclick="selectCategory('bebidas')">🥤 Bebidas</button>
+<button type="button" class="cat-tab" data-cat="suplementos" onclick="selectCategory('suplementos')">💊 Suplementos</button>
 </div>
 <div class="input-group">
 <input type="text" id="foodInput" placeholder="Ex: 350, 2 ovos, DUX Human Health, Vhita Magnésio, Berberina..." autocomplete="off">
-<button class="btn-add" onclick="handleAdd()">+</button>
+<button type="button" class="btn-add" onclick="handleAdd()">+</button>
 </div>
 <div class="hint" id="catHint">Categoria ativa: <strong>🍽️ Almoço e Jantar</strong>. Digite calorias ou o nome do item, ou toque nos atalhos:</div>
 <div class="suggestions" id="quickChips"></div>
@@ -1994,7 +2017,7 @@ color: var(--primary-contrast);
 <option value="bicicleta">🚴 Bicicleta</option>
 </select>
 <input type="number" inputmode="decimal" step="0.01" min="0.05" max="300" id="actKmInput" class="activity-km-input" placeholder="km (ex: 2)">
-<button class="btn-act-add" onclick="addActivityEntry()">+ Add</button>
+<button type="button" class="btn-act-add" onclick="addActivityEntry()">+ Add</button>
 </div>
 <ul class="act-list" id="activityList"></ul>
 </div>
@@ -2005,7 +2028,7 @@ color: var(--primary-contrast);
 </div>
 <div class="water-sub-row">
 <span id="waterGoalText">Meta: 3,50 L (0%) • Água pura: 0%</span>
-<button class="btn-link-small" onclick="openWaterModal()">Alterar meta</button>
+<button type="button" class="btn-link-small" onclick="openWaterModal()">Alterar meta</button>
 </div>
 <div class="water-bar-bg" id="waterBarSegments"></div>
 <div class="water-breakdown" id="waterBreakdownBox"></div>
@@ -2029,7 +2052,7 @@ color: var(--primary-contrast);
 </div>
 <div class="sun-sub-row">
 <span id="sunGoalText">Meta diária: 20 min (0%)</span>
-<button class="btn-link-sun" onclick="openSunModal()">Alterar meta</button>
+<button type="button" class="btn-link-sun" onclick="openSunModal()">Alterar meta</button>
 </div>
 <div class="sun-bar-bg">
 <div class="sun-bar-fill" id="sunProgressBar"></div>
@@ -2084,14 +2107,14 @@ color: var(--primary-contrast);
 </div>
 <div class="weight-input-row">
 <input type="number" inputmode="decimal" step="0.1" min="30" max="400" id="weightInput" placeholder="Calibrar com balança (ex: 158.4)">
-<button class="btn-weight-save" onclick="saveWeightEntry()">Calibrar Balança</button>
+<button type="button" class="btn-weight-save" onclick="saveWeightEntry()">Calibrar Balança</button>
 </div>
 <div class="weight-history-mini" id="weightHistoryList"></div>
 </div>
 <div class="history-card">
 <div class="history-header">
 <h2>Registrado em <span id="listDateLabel">Hoje</span></h2>
-<button class="btn-clear" onclick="clearSelectedDay()">Zerar Dia</button>
+<button type="button" class="btn-clear" onclick="clearSelectedDay()">Zerar Dia</button>
 </div>
 <div id="groupedHistoryContainer"></div>
 </div>
@@ -2167,10 +2190,10 @@ color: var(--primary-contrast);
 </div>
 <div id="statsView" class="stats-view">
 <div class="period-tabs" id="statsPeriodTabs">
-<button class="period-tab active" data-days="7" onclick="setStatsPeriod(7)">7 dias</button>
-<button class="period-tab" data-days="14" onclick="setStatsPeriod(14)">14 dias</button>
-<button class="period-tab" data-days="30" onclick="setStatsPeriod(30)">30 dias</button>
-<button class="period-tab" data-days="0" onclick="setStatsPeriod(0)">Tudo</button>
+<button type="button" class="period-tab active" data-days="7" onclick="setStatsPeriod(7)">7 dias</button>
+<button type="button" class="period-tab" data-days="14" onclick="setStatsPeriod(14)">14 dias</button>
+<button type="button" class="period-tab" data-days="30" onclick="setStatsPeriod(30)">30 dias</button>
+<button type="button" class="period-tab" data-days="0" onclick="setStatsPeriod(0)">Tudo</button>
 </div>
 <div class="kpi-grid">
 <div class="kpi-card">
@@ -2254,7 +2277,7 @@ color: var(--primary-contrast);
 <h2>🧬 Metas & Nutrientes (<span id="nutDateLabel">Hoje</span>)</h2>
 <button type="button" class="btn-nav-day" id="btnNutNextDay" style="width:28px;height:28px;font-size:0.8rem;" onclick="changeDay(1)" aria-label="Próximo dia">▶</button>
 </div>
-<button class="btn-link-small" onclick="openNutrientsGoalModal()">Alterar metas</button>
+<button type="button" class="btn-link-small" onclick="openNutrientsGoalModal()">Alterar metas</button>
 </div>
 <p class="hint" id="nutWeightSyncHint">⚖️ Metas ajustadas automaticamente pelo seu peso atual (<strong>160,00 kg</strong>).</p>
 <p class="hint" style="margin-top:4px;font-size:0.71rem;">Legenda de origem: 🍽️ Refeição • 🍎 Fruta • 🍫 Doce • 🥤 Bebida • 💊 Suplemento/Remédio • ☀️ Sol</p>
@@ -2411,81 +2434,81 @@ color: var(--primary-contrast);
 <div class="modal">
 <h3>Configurar Meta Diária de Calorias</h3>
 <p class="hint">Baseado no seu perfil (28 anos, 1,80m, 160kg ~3.200 kcal/dia):</p>
-<button class="preset-btn" onclick="setGoal(2200)">
+<button type="button" class="preset-btn" onclick="setGoal(2200)">
 <strong>2.200 kcal — Emagrecimento Acelerado</strong>
 <small>Déficit de ~1.000 kcal/dia (~1 kg por semana)</small>
 </button>
-<button class="preset-btn" onclick="setGoal(2300)">
+<button type="button" class="preset-btn" onclick="setGoal(2300)">
 <strong>2.300 kcal — Déficit Equilibrado (Padrão)</strong>
 <small>Déficit de ~900 kcal/dia com boa margem</small>
 </button>
-<button class="preset-btn" onclick="setGoal(2600)">
+<button type="button" class="preset-btn" onclick="setGoal(2600)">
 <strong>2.600 kcal — Emagrecimento Moderado</strong>
 <small>Déficit de ~600 kcal/dia (~0,5 kg por semana)</small>
 </button>
-<button class="preset-btn" onclick="setGoal(3200)">
+<button type="button" class="preset-btn" onclick="setGoal(3200)">
 <strong>3.200 kcal — Manutenção de Peso</strong>
 <small>Mantém o peso atual estável</small>
 </button>
 <div class="modal-footer">
 <input type="number" inputmode="numeric" min="500" max="15000" id="customGoalInput" placeholder="Outro valor (ex: 2400)">
-<button class="btn-add" onclick="saveCustomGoal()">Salvar</button>
+<button type="button" class="btn-add" onclick="saveCustomGoal()">Salvar</button>
 </div>
 <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:2px;display:flex;flex-direction:column;gap:8px;">
 <div class="hint"><strong>Backup dos Dados:</strong> salve uma cópia ou restaure seu histórico.</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-<button class="btn-top" style="padding:10px;" onclick="exportBackupJson()">⬇️ Salvar Backup</button>
-<button class="btn-top" style="padding:10px;" onclick="document.getElementById('importFileInput').click()">⬆️ Restaurar</button>
+<button type="button" class="btn-top" style="padding:10px;" onclick="exportBackupJson()">⬇️ Salvar Backup</button>
+<button type="button" class="btn-top" style="padding:10px;" onclick="document.getElementById('importFileInput').click()">⬆️ Restaurar</button>
 </div>
 <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importBackupJson(event)">
 </div>
-<button class="btn-top" style="width:100%; margin-top:4px; padding:10px;" onclick="closeGoalModal()">Fechar</button>
+<button type="button" class="btn-top" style="width:100%; margin-top:4px; padding:10px;" onclick="closeGoalModal()">Fechar</button>
 </div>
 </div>
 <div class="modal-backdrop" id="waterModal" onclick="if(event.target===this)closeWaterModal()">
 <div class="modal">
 <h3>Meta Diária de Água</h3>
 <p class="hint">Escolha ou digite sua meta diária de água:</p>
-<button class="preset-btn" onclick="setWaterGoal(2500)">
+<button type="button" class="preset-btn" onclick="setWaterGoal(2500)">
 <strong>2,50 Litros (2.500 ml)</strong>
 <small>Meta mínima de hidratação diária</small>
 </button>
-<button class="preset-btn" onclick="setWaterGoal(3500)">
+<button type="button" class="preset-btn" onclick="setWaterGoal(3500)">
 <strong>3,50 Litros (3.500 ml) — Padrão</strong>
 <small>Recomendado para rotina ativa e perda de peso</small>
 </button>
-<button class="preset-btn" onclick="setWaterGoal(4500)">
+<button type="button" class="preset-btn" onclick="setWaterGoal(4500)">
 <strong>4,50 Litros (4.500 ml)</strong>
 <small>Alta hidratação diária</small>
 </button>
 <div class="modal-footer">
 <input type="number" inputmode="numeric" min="500" max="15000" id="customWaterGoalInput" placeholder="Em ml (ex: 3000)">
-<button class="btn-add" onclick="saveCustomWaterGoal()">Salvar</button>
+<button type="button" class="btn-add" onclick="saveCustomWaterGoal()">Salvar</button>
 </div>
-<button class="btn-top" style="width:100%; margin-top:4px; padding:10px;" onclick="closeWaterModal()">Fechar</button>
+<button type="button" class="btn-top" style="width:100%; margin-top:4px; padding:10px;" onclick="closeWaterModal()">Fechar</button>
 </div>
 </div>
 <div class="modal-backdrop" id="sunModal" onclick="if(event.target===this)closeSunModal()">
 <div class="modal">
 <h3>☀️ Meta Diária de Banho de Sol</h3>
 <p class="hint">Escolha quantos minutos diários de sol você quer tomar para ativar a produção natural de Vitamina D:</p>
-<button class="preset-btn" onclick="setSunGoal(15)">
+<button type="button" class="preset-btn" onclick="setSunGoal(15)">
 <strong>15 minutos — Exposição Rápida</strong>
 <small>Ideal para sol forte (10h às 15h) com braços e pernas descobertos (~1.500 UI)</small>
 </button>
-<button class="preset-btn" onclick="setSunGoal(20)">
+<button type="button" class="preset-btn" onclick="setSunGoal(20)">
 <strong>20 minutos — Padrão Diário (Recomendado)</strong>
 <small>Equilíbrio seguro para síntese de ~2.000 UI de Vitamina D</small>
 </button>
-<button class="preset-btn" onclick="setSunGoal(30)">
+<button type="button" class="preset-btn" onclick="setSunGoal(30)">
 <strong>30 minutos — Exposição Completa</strong>
 <small>Indicado para início da manhã ou fim da tarde (~3.000 UI)</small>
 </button>
 <div class="modal-footer">
 <input type="number" inputmode="numeric" min="5" max="240" id="customSunGoalInput" placeholder="Em minutos (ex: 25)">
-<button class="btn-add" onclick="saveCustomSunGoal()">Salvar</button>
+<button type="button" class="btn-add" onclick="saveCustomSunGoal()">Salvar</button>
 </div>
-<button class="btn-top" style="width:100%; margin-top:4px; padding:10px;" onclick="closeSunModal()">Fechar</button>
+<button type="button" class="btn-top" style="width:100%; margin-top:4px; padding:10px;" onclick="closeSunModal()">Fechar</button>
 </div>
 </div>
 <div class="modal-backdrop" id="nutrientsGoalModal" onclick="if(event.target===this)closeNutrientsGoalModal()">
@@ -2498,10 +2521,10 @@ color: var(--primary-contrast);
 <p class="hint" id="nutModalWeightHint">Calculadas para o seu peso atual de <strong>160,00 kg</strong> (recalcula conforme você emagrece ou calibra a balança):</p>
 <div class="nut-goal-grid" id="nutGoalsFormList"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-<button class="btn-add" style="padding:11px 10px;font-size:0.86rem;" onclick="saveNutrientsGoals()">Salvar Metas</button>
-<button class="btn-top" style="padding:11px 10px;" onclick="resetDefaultNutrientsGoals()">Recalcular pelo Peso</button>
+<button type="button" class="btn-add" style="padding:11px 10px;font-size:0.86rem;" onclick="saveNutrientsGoals()">Salvar Metas</button>
+<button type="button" class="btn-top" style="padding:11px 10px;" onclick="resetDefaultNutrientsGoals()">Recalcular pelo Peso</button>
 </div>
-<button class="btn-top" style="width:100%; margin-top:2px; padding:10px;" onclick="closeNutrientsGoalModal()">Fechar</button>
+<button type="button" class="btn-top" style="width:100%; margin-top:2px; padding:10px;" onclick="closeNutrientsGoalModal()">Fechar</button>
 </div>
 </div>
 <div class="modal-backdrop" id="driveModal" onclick="if(event.target===this)closeDriveModal()">
@@ -2510,7 +2533,7 @@ color: var(--primary-contrast);
 <div class="drive-status-box">
 <div>Status: <strong id="driveStatusLabel">Não configurado</strong></div>
 <div>Último backup: <strong id="driveLastSyncLabel">Nunca</strong></div>
-<div>Versão atual do app: <strong id="driveAppVersionLabel">v9.42</strong></div>
+<div>Versão atual do app: <strong id="driveAppVersionLabel">v9.53</strong></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:6px;">
 <label for="driveUrlInput" class="hint"><strong>Link do Web App (Google Apps Script):</strong></label>
@@ -2521,13 +2544,13 @@ color: var(--primary-contrast);
 <input type="checkbox" id="driveAutoToggle" checked onchange="toggleDriveAuto()">
 </label>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-<button class="btn-add" style="padding:11px 10px;font-size:0.86rem;" onclick="saveDriveConfigAndSync()">Salvar e Testar</button>
-<button class="btn-top" style="padding:11px 10px;" onclick="syncToGoogleDrive('manual', { force: true })">☁️ Backup Agora</button>
+<button type="button" class="btn-add" style="padding:11px 10px;font-size:0.86rem;" onclick="saveDriveConfigAndSync()">Salvar e Testar</button>
+<button type="button" class="btn-top" style="padding:11px 10px;" onclick="syncToGoogleDrive('manual', { force: true })">☁️ Backup Agora</button>
 </div>
-<button class="btn-top" style="width:100%;padding:11px;" onclick="restoreFromGoogleDrive()">⬇️ Restaurar do Google Drive</button>
-<button class="btn-top" style="width:100%;padding:11px;border-color:var(--primary);color:var(--primary);" onclick="forceAppRefresh()">🔄 Forçar Atualização do App</button>
+<button type="button" class="btn-top" style="width:100%;padding:11px;" onclick="restoreFromGoogleDrive()">⬇️ Restaurar do Google Drive</button>
+<button type="button" class="btn-top" style="width:100%;padding:11px;border-color:var(--primary);color:var(--primary);" onclick="forceAppRefresh()">🔄 Forçar Atualização do App</button>
 <p class="hint">Quando ativo, o Bleick salva automaticamente no seu Google Drive (pasta <strong>Bleick_Backups</strong>) sempre que você registra dados ou quando o app recebe uma atualização automática.</p>
-<button class="btn-top" style="width:100%;margin-top:2px;padding:10px;" onclick="closeDriveModal()">Fechar</button>
+<button type="button" class="btn-top" style="width:100%;margin-top:2px;padding:10px;" onclick="closeDriveModal()">Fechar</button>
 </div>
 </div>
 <div class="modal-backdrop" id="appDialogModal" style="z-index:80;" onclick="if(event.target===this)closeAppDialog(null)">
@@ -2669,631 +2692,130 @@ const FOOD_DB = [
 { cat: 'refeicoes', keys: ['queijo minas', 'queijo fresco'], name: 'Queijo Minas frescal (2 fatias - 50g)', kcal: 132 },
 { cat: 'refeicoes', keys: ['queijo coalho espeto', 'queijo coalho fatiado'], name: 'Queijo coalho grelhado (50g)', kcal: 165 },
 { cat: 'refeicoes', keys: ['ovo de codorna'], name: 'Ovo de codorna cozido (5 unidades - 50g)', kcal: 79 },
-{ cat: 'doces', keys: ['kinder joy'], name: 'Kinder Joy (1 un - 20g)', kcal: 110 },
-{ cat: 'doces', keys: ['kinder tronky', 'tronky'], name: 'Kinder Tronky (1 un - 18g)', kcal: 95 },
-{ cat: 'doces', keys: ['kinder chocolate', 'barrinha kinder'], name: 'Kinder Chocolate barrinha (1 un - 12,5g)', kcal: 71 },
-{ cat: 'doces', keys: ['bueno white', 'kinder bueno white'], name: 'Kinder Bueno White (1 pacote 2 un - 39g)', kcal: 223 },
-{ cat: 'doces', keys: ['kitkat white', 'kit kat branco', 'kitkat branco'], name: 'KitKat Branco (1 un - 41,5g)', kcal: 224 },
-{ cat: 'doces', keys: ['kitkat dark', 'kit kat meio amargo'], name: 'KitKat Dark / Meio Amargo (1 un - 41,5g)', kcal: 212 },
-{ cat: 'doces', keys: ['milkybar', 'chocolate branco'], name: 'Chocolate Branco Laka / Galak / Milkybar (25g)', kcal: 136 },
-{ cat: 'doces', keys: ['bis oreo'], name: 'Caixa Bis Oreo (100,8g)', kcal: 532 },
-{ cat: 'doces', keys: ['bis black'], name: 'Caixa Bis Black (100,8g)', kcal: 528 },
-{ cat: 'doces', keys: ['trakinas', 'bolacha trakinas'], name: 'Biscoito recheado Trakinas (3 un - 36g)', kcal: 172 },
-{ cat: 'doces', keys: ['passatempo', 'biscoito passatempo'], name: 'Biscoito recheado Passatempo (3 un - 36g)', kcal: 168 },
-{ cat: 'doces', keys: ['negresco', 'biscoito negresco'], name: 'Biscoito recheado Negresco (3 un - 36g)', kcal: 170 },
-{ cat: 'doces', keys: ['biscoito maizena', 'bolacha maizena', 'bolacha maria'], name: 'Biscoito Maizena / Maria (5 unidades - 30g)', kcal: 132 },
-{ cat: 'doces', keys: ['rosquinha de coco', 'rosquinha de leite'], name: 'Rosquinha doce de coco / leite (5 un - 35g)', kcal: 155 },
-{ cat: 'doces', keys: ['bolo de prestigio', 'bolo prestígio'], name: 'Bolo gelado de Prestígio (1 pedaço - 100g)', kcal: 340 },
-{ cat: 'doces', keys: ['bolo de leite ninho', 'bolo ninho'], name: 'Bolo recheado de Leite Ninho (1 fatia - 100g)', kcal: 365 },
-{ cat: 'doces', keys: ['bolo formigueiro'], name: 'Bolo formigueiro (1 fatia - 75g)', kcal: 245 },
-{ cat: 'doces', keys: ['bolo de coco'], name: 'Bolo de coco molhado (1 fatia - 85g)', kcal: 265 },
-{ cat: 'doces', keys: ['torta de morango'], name: 'Torta de morango com creme (1 fatia - 110g)', kcal: 290 },
-{ cat: 'doces', keys: ['torta de maracuja', 'torta de maracujá'], name: 'Torta mousse de maracujá (1 fatia - 100g)', kcal: 310 },
-{ cat: 'doces', keys: ['banoffee pote', 'copo da felicidade'], name: 'Copo da felicidade / sobremesa no copo (200g)', kcal: 540 },
-{ cat: 'doces', keys: ['churros espanhol', 'porcao de churros'], name: 'Mini churros com doce de leite (6 unidades - 120g)', kcal: 380 },
-{ cat: 'doces', keys: ['pastel doce', 'pastel de chocolate', 'pastel de nutella'], name: 'Pastel doce de chocolate / Nutella (1 un - 90g)', kcal: 325 },
-{ cat: 'doces', keys: ['pastel de banana'], name: 'Pastel de banana com canela (1 un - 90g)', kcal: 270 },
-{ cat: 'doces', keys: ['banana caramelizada', 'doce de banana', 'bananada'], name: 'Bananada / doce de banana (1 un - 35g)', kcal: 105 },
-{ cat: 'doces', keys: ['doce de abobora', 'doce de abóbora'], name: 'Doce de abóbora com coco (50g)', kcal: 115 },
-{ cat: 'doces', keys: ['ambrosia'], name: 'Ambrosia tradicional (100g)', kcal: 195 },
-{ cat: 'doces', keys: ['bomba de chocolate', 'eclair', 'éclair'], name: 'Bomba de chocolate / Éclair (1 un - 85g)', kcal: 275 },
-{ cat: 'doces', keys: ['carolina', 'carolinas'], name: 'Carolinas recheadas com doce de leite (3 un - 60g)', kcal: 210 },
-{ cat: 'doces', keys: ['folhado doce', 'mil folhas', 'mil-folhas'], name: 'Mil-folhas de creme (1 un - 90g)', kcal: 320 },
-{ cat: 'doces', keys: ['sorvete kibon', 'pote de sorvete 2 bolas', 'sorvete 2 bolas'], name: 'Sorvete cremoso (2 bolas - 120g)', kcal: 250 },
-{ cat: 'doces', keys: ['picole de fruta', 'picolé de fruta', 'picole limao', 'picole uva'], name: 'Picolé de fruta limão / uva / abacaxi (1 un - 60g)', kcal: 68 },
-{ cat: 'doces', keys: ['picole de chocolate', 'picolé de chocolate', 'eskibon', 'chicabon'], name: 'Picolé cremoso Chicabon / Brigadeiro (1 un - 65g)', kcal: 145 },
-{ cat: 'doces', keys: ['acai completo', 'açaí com leite condensado', 'acai com granola'], name: 'Açaí na tigela com leite em pó e granola (300ml)', kcal: 440 },
-{ cat: 'doces', keys: ['creme de papaya', 'creme de papaia'], name: 'Creme de papaia com licor de cassis (150g)', kcal: 215 },
-{ cat: 'doces', keys: ['pacoca cremosa', 'pacoquita'], name: 'Paçoquita quadrada (1 un - 18g)', kcal: 91 },
-{ cat: 'doces', keys: ['torrone'], name: 'Torrone de amendoim (1 barra - 25g)', kcal: 112 },
-{ cat: 'doces', keys: ['marshmallow'], name: 'Marshmallow (5 unidades - 30g)', kcal: 100 },
-{ cat: 'doces', keys: ['bala de goma', 'jujuba'], name: 'Jujuba / bala de goma (10 unidades - 30g)', kcal: 105 },
-{ cat: 'doces', keys: ['pirulito'], name: 'Pirulito tradicional (1 un - 15g)', kcal: 58 },
-{ cat: 'doces', keys: ['chiclete', 'trident'], name: 'Chiclete sem açúcar Trident (1 unidade)', kcal: 3 },
-{ cat: 'bebidas', keys: ['monster ultra violet', 'monster ultra paradise', 'monster ultra fiesta', 'monster ultra watermelon', 'monster ultra rosa'], name: 'Monster Ultra Sabores Zero (lata 473ml)', kcal: 12 },
-{ cat: 'bebidas', keys: ['monster pipeline punch', 'monster pacific punch', 'monster khaotic'], name: 'Monster Juice / Punch Normal (lata 473ml)', kcal: 215 },
-{ cat: 'bebidas', keys: ['monster dragon tea', 'monster cha'], name: 'Monster Dragon Ice Tea (lata 473ml)', kcal: 95 },
-{ cat: 'bebidas', keys: ['red bull tropical', 'red bull melancia', 'red bull pitaya', 'red bull coco', 'red bull editions'], name: 'Red Bull Editions Sabores (lata 250ml)', kcal: 115 },
-{ cat: 'bebidas', keys: ['red bull zero 355', 'red bull 355'], name: 'Red Bull Lata Grande (355ml)', kcal: 160 },
-{ cat: 'bebidas', keys: ['reign', 'reign total body fuel'], name: 'Reign Energy Zero Açúcar (lata 473ml)', kcal: 10 },
-{ cat: 'bebidas', keys: ['monster 269', 'monster lata pequena'], name: 'Monster Energy Lata Pequena (269ml)', kcal: 125 },
-{ cat: 'bebidas', keys: ['coca zero 600', 'coca-cola zero 600'], name: 'Coca-Cola Zero Açúcar (garrafa 600ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['coca 600', 'coca-cola 600', 'coca normal 600'], name: 'Coca-Cola Original Normal (garrafa 600ml)', kcal: 255 },
-{ cat: 'bebidas', keys: ['sprite zero 600'], name: 'Sprite Zero Açúcar (garrafa 600ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['sprite 600', 'sprite normal 600'], name: 'Sprite Normal (garrafa 600ml)', kcal: 240 },
-{ cat: 'bebidas', keys: ['guarana zero 600', 'guaraná zero 600'], name: 'Guaraná Antarctica Zero (garrafa 600ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['guarana 600', 'guaraná 600'], name: 'Guaraná Antarctica Normal (garrafa 600ml)', kcal: 240 },
-{ cat: 'bebidas', keys: ['coca zero 200', 'coca caculinha zero', 'caculinha zero'], name: 'Coca-Cola Zero Caçulinha (200ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['coca 200', 'coca caculinha', 'caculinha'], name: 'Coca-Cola Normal Caçulinha (200ml)', kcal: 85 },
-{ cat: 'bebidas', keys: ['h2oh limoneto 1.5', 'h2oh 500'], name: 'H2OH! Limoneto Zero (500ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['agua tonica diet', 'schweppes zero'], name: 'Schweppes Tônica Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['suco de pessego', 'suco de pêssego'], name: 'Suco de pêssego (caixinha 200ml)', kcal: 92 },
-{ cat: 'bebidas', keys: ['suco de manga caixinha', 'nectar de manga'], name: 'Néctar de manga (caixinha 200ml)', kcal: 98 },
-{ cat: 'bebidas', keys: ['suco de uva caixinha', 'nectar de uva'], name: 'Néctar de uva (caixinha 200ml)', kcal: 102 },
-{ cat: 'bebidas', keys: ['suco de laranja 300', 'suco natural laranja 300'], name: 'Suco de laranja natural (copo 300ml)', kcal: 135 },
-{ cat: 'bebidas', keys: ['suco de morango', 'suco natural morango'], name: 'Suco natural de morango adoçado (copo 300ml)', kcal: 110 },
-{ cat: 'bebidas', keys: ['suco de melao', 'suco de melão'], name: 'Suco natural de melão (copo 300ml)', kcal: 85 },
-{ cat: 'bebidas', keys: ['suco de tangerina', 'suco de mexerica'], name: 'Suco natural de tangerina/mexerica (copo 300ml)', kcal: 125 },
-{ cat: 'bebidas', keys: ['agua de coco 330', 'agua de coco garrafa'], name: 'Água de coco (garrafa 330ml)', kcal: 66 },
-{ cat: 'bebidas', keys: ['cafe expresso', 'café expresso', 'espresso'], name: 'Café expresso puro sem açúcar (50ml)', kcal: 2 },
-{ cat: 'bebidas', keys: ['cafe com leite e acucar', 'café com leite e açúcar'], name: 'Café com leite integral e açúcar (xícara 200ml)', kcal: 115 },
-{ cat: 'bebidas', keys: ['mocaccino', 'mocha'], name: 'Mocaccino / Café Mocha (xícara 200ml)', kcal: 155 },
-{ cat: 'bebidas', keys: ['latte', 'cafe latte'], name: 'Café Latte cremoso sem açúcar (250ml)', kcal: 110 },
-{ cat: 'bebidas', keys: ['cha gelado pessego', 'chá gelado pêssego', 'ice tea pessego'], name: 'Ice Tea Pêssego Normal (340ml)', kcal: 88 },
-{ cat: 'bebidas', keys: ['cha gelado pessego zero', 'ice tea pessego zero'], name: 'Ice Tea Pêssego Zero (340ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['leite semidesnatado'], name: 'Leite semidesnatado (copo 200ml)', kcal: 92 },
-{ cat: 'bebidas', keys: ['leite de coco bebida', 'leite vegetal'], name: 'Bebida vegetal / leite de amêndoas sem açúcar (200ml)', kcal: 35 },
-{ cat: 'bebidas', keys: ['nescau 2.0', 'toddyinho'], name: 'Achocolatado Toddynho / Nescau (caixinha 200ml)', kcal: 178 },
-{ cat: 'bebidas', keys: ['alpino pronto', 'bebida alpino'], name: 'Bebida láctea Alpino / Nestlé Fast (280ml)', kcal: 235 },
-{ cat: 'bebidas', keys: ['chopp 500', 'caneca chopp', 'pint cerveja'], name: 'Chopp / Cerveja Caneca Pint (500ml)', kcal: 215 },
-{ cat: 'bebidas', keys: ['heineken long neck', 'budweiser long neck', 'stella artois', 'corona'], name: 'Cerveja Long Neck Heineken / Stella / Corona (330ml)', kcal: 142 },
-{ cat: 'bebidas', keys: ['caipirinha de morango', 'caipiroska'], name: 'Caipirinha / Caipiroska de morango com açúcar (250ml)', kcal: 285 },
-{ cat: 'bebidas', keys: ['aperol spritz', 'aperol'], name: 'Aperol Spritz (taça 250ml)', kcal: 175 },
-{ cat: 'bebidas', keys: ['negroni'], name: 'Negroni (copo 120ml)', kcal: 195 },
-{ cat: 'frutas', keys: ['banana maca', 'banana maçã'], name: 'Banana maçã (1 un média - 65g)', kcal: 62 },
-{ cat: 'frutas', keys: ['banana da terra'], name: 'Banana-da-terra cozida/assada (100g)', kcal: 128 },
-{ cat: 'frutas', keys: ['maca verde', 'maçã verde'], name: 'Maçã verde (1 un média - 130g)', kcal: 68 },
-{ cat: 'frutas', keys: ['manga espada'], name: 'Manga espada (1 unidade média - 140g)', kcal: 84 },
-{ cat: 'frutas', keys: ['manga rosa'], name: 'Manga rosa (1 unidade média - 150g)', kcal: 90 },
-{ cat: 'frutas', keys: ['mamao papaia', 'mamão papaia'], name: 'Mamão papaia (meia unidade - 150g)', kcal: 60 },
-{ cat: 'frutas', keys: ['abacaxi em calda'], name: 'Abacaxi em calda (2 rodelas - 100g)', kcal: 95 },
-{ cat: 'frutas', keys: ['pessego em calda', 'pêssego em calda'], name: 'Pêssego em calda (2 metades - 100g)', kcal: 82 },
-{ cat: 'frutas', keys: ['uva verde', 'uva thompson'], name: 'Uva verde sem semente (100g)', kcal: 67 },
-{ cat: 'frutas', keys: ['uva roxa', 'uva rubi', 'uva vitoria', 'uva vitória'], name: 'Uva roxa / Vitória (100g)', kcal: 71 },
-{ cat: 'frutas', keys: ['laranja lima'], name: 'Laranja lima (1 unidade média - 140g)', kcal: 62 },
-{ cat: 'frutas', keys: ['laranja bahia'], name: 'Laranja bahia (1 unidade média - 180g)', kcal: 82 },
-{ cat: 'frutas', keys: ['ponkan', 'mexerica ponkan', 'tangerina ponkan'], name: 'Tangerina Ponkan (1 unidade grande - 150g)', kcal: 72 },
-{ cat: 'frutas', keys: ['pitaya', 'pitaia'], name: 'Pitaya branca ou vermelha (100g)', kcal: 50 },
-{ cat: 'frutas', keys: ['jabuticaba'], name: 'Jabuticaba (1 xícara / 100g)', kcal: 58 },
-{ cat: 'frutas', keys: ['caju'], name: 'Caju fresco (1 unidade - 100g)', kcal: 43 },
-{ cat: 'frutas', keys: ['carambola'], name: 'Carambola (1 unidade média - 100g)', kcal: 31 },
-{ cat: 'frutas', keys: ['figo'], name: 'Figo fresco (2 unidades - 100g)', kcal: 74 },
-{ cat: 'frutas', keys: ['framboesa'], name: 'Framboesa fresca (100g)', kcal: 52 },
-{ cat: 'frutas', keys: ['mirtilo', 'blueberry'], name: 'Mirtilo / Blueberry (100g)', kcal: 57 },
-{ cat: 'frutas', keys: ['amora'], name: 'Amora fresca (100g)', kcal: 43 },
-{ cat: 'frutas', keys: ['cereja'], name: 'Cereja fresca (100g)', kcal: 63 },
-{ cat: 'frutas', keys: ['jaca'], name: 'Jaca (5 bagos - 100g)', kcal: 88 },
-{ cat: 'frutas', keys: ['pinha', 'fruta do conde', 'ata'], name: 'Fruta-do-conde / Pinha / Ata (1 unidade - 100g)', kcal: 94 },
-{ cat: 'frutas', keys: ['graviola'], name: 'Graviola (100g)', kcal: 62 },
-{ cat: 'frutas', keys: ['coco fresco', 'coco verde', 'polpa de coco'], name: 'Coco fresco / polpa (50g)', kcal: 177 },
-{ cat: 'frutas', keys: ['limao', 'limão'], name: 'Limão tahiti / siciliano (1 unidade - 60g)', kcal: 18 },
-{ cat: 'frutas', keys: ['romã', 'roma'], name: 'Romã (100g)', kcal: 83 },
-{ cat: 'frutas', keys: ['tamara', 'tâmara'], name: 'Tâmara seca (3 unidades - 24g)', kcal: 68 },
-{ cat: 'frutas', keys: ['uva passa', 'passas'], name: 'Uva-passa (1 colher de sopa - 18g)', kcal: 54 },
-{ cat: 'frutas', keys: ['damasco', 'damasco seco'], name: 'Damasco seco (3 unidades - 21g)', kcal: 51 },
-{ cat: 'frutas', keys: ['nozes', 'noz'], name: 'Nozes (5 metades - 25g)', kcal: 163 },
-{ cat: 'frutas', keys: ['amendoa', 'amêndoa', 'amendoas', 'amêndoas'], name: 'Amêndoas torradas (punhado - 30g)', kcal: 174 },
-{ cat: 'frutas', keys: ['pistache'], name: 'Pistache torrado (punhado - 30g)', kcal: 170 },
 { cat: 'refeicoes', keys: ['picanha assada', 'picanha na brasa', 'picanha grelhada', 'picanha'], name: 'Picanha assada / grelhada (150g)', kcal: 360 },
-{ cat: 'refeicoes', keys: ['costelinha de porco assada', 'costelinha de porco', 'custelinha de porco', 'custelinhas de porco', 'costelinha suina', 'costelinha suína', 'costelinha'], name: 'Costelinha de porco assada (150g)', kcal: 425 },
-{ cat: 'refeicoes', keys: ['pao frances', 'pão francês', 'pao de sal', 'pão de sal', 'pao media', 'cacetinho', 'pao', 'pão'], name: 'Pão francês (1 unidade - 50g)', kcal: 135 },
-{ cat: 'refeicoes', keys: ['pao de hamburguer', 'pão de hambúrguer', 'pao hamburguer', 'pão hambúrguer', 'pao de burger', 'pao brioche'], name: 'Pão de hambúrguer tradicional (1 unidade - 70g)', kcal: 195 },
-{ cat: 'refeicoes', keys: ['farofa por colher', 'colher de farofa', 'colher farofa', 'farofa colher', 'farofa'], name: 'Farofa tradicional (1 colher de sopa - 15g)', kcal: 60 },
-{ cat: 'refeicoes', keys: ['manteiga por colher', 'colher de manteiga', 'colher manteiga', 'manteiga colher', 'manteiga', 'margarina'], name: 'Manteiga / margarina (1 colher de chá cheia - 10g)', kcal: 72 },
-{ cat: 'refeicoes', keys: ['colher de sopa de manteiga', 'colher sopa manteiga'], name: 'Manteiga (1 colher de sopa - 20g)', kcal: 144 },
-{ cat: 'doces', keys: ['milka oreo', 'chocolate milka oreo'], name: 'Chocolate Milka Oreo (barra 100g)', kcal: 555 },
-{ cat: 'doces', keys: ['milka morango', 'milka strawberry'], name: 'Chocolate Milka Morango (barra 100g)', kcal: 540 },
-{ cat: 'doces', keys: ['milka avela', 'milka avelã', 'milka noisette'], name: 'Chocolate Milka Avelã / Noisette (barra 100g)', kcal: 545 },
-{ cat: 'doces', keys: ['milka ao leite', 'milka alpine', 'milka', 'chocolate milka', 'doces milka'], name: 'Chocolate Milka ao Leite (barra 100g)', kcal: 530 },
-{ cat: 'doces', keys: ['milka pedaco', 'milka quadrado', 'quadradinho milka', 'fileira milka'], name: 'Chocolate Milka (1 fileira / 4 quadradinhos - 25g)', kcal: 133 },
-{ cat: 'doces', keys: ['sorvete por xicara', 'sorvete por chicara', 'xicara de sorvete', 'chicara de sorvete', 'sorvete xicara', 'sorvete chicara', 'pote de sorvete xicara'], name: 'Sorvete cremoso (1 xícara / 150g)', kcal: 295 },
-{ cat: 'refeicoes', keys: ['maminha', 'maminha assada'], name: 'Maminha assada / grelhada (150g)', kcal: 315 },
-{ cat: 'refeicoes', keys: ['fraldinha', 'fraldinha assada'], name: 'Fraldinha assada / na brasa (150g)', kcal: 330 },
-{ cat: 'refeicoes', keys: ['file mignon', 'filé mignon'], name: 'Filé mignon grelhado (150g)', kcal: 275 },
-{ cat: 'refeicoes', keys: ['carne seca', 'carne de sol', 'jabá', 'jaba'], name: 'Carne seca / carne de sol acebolada (150g)', kcal: 345 },
-{ cat: 'refeicoes', keys: ['figado', 'fígado', 'figado acebolado', 'fígado acebolado'], name: 'Fígado bovino acebolado (150g)', kcal: 265 },
-{ cat: 'refeicoes', keys: ['almondega', 'almôndega', 'almondegas', 'almôndegas'], name: 'Almôndegas ao molho (3 un - 120g)', kcal: 260 },
-{ cat: 'refeicoes', keys: ['kibe assado', 'quibe assado'], name: 'Quibe assado de bandeja (1 pedaço - 150g)', kcal: 295 },
-{ cat: 'refeicoes', keys: ['frango xadrez'], name: 'Frango xadrez (200g)', kcal: 270 },
-{ cat: 'refeicoes', keys: ['frango a passarinho', 'frango passarinho'], name: 'Frango à passarinho frito (150g)', kcal: 385 },
-{ cat: 'refeicoes', keys: ['moela', 'moela de frango'], name: 'Moela de frango ensopada (150g)', kcal: 225 },
-{ cat: 'refeicoes', keys: ['camarao', 'camarão', 'camarao grelhado'], name: 'Camarão grelhado / alho e óleo (150g)', kcal: 195 },
-{ cat: 'refeicoes', keys: ['camarao empanado', 'camarão empanado'], name: 'Camarão empanado frito (150g)', kcal: 355 },
-{ cat: 'refeicoes', keys: ['bacalhau', 'bacalhoada'], name: 'Bacalhoada / bacalhau cozido com azeite (150g)', kcal: 260 },
-{ cat: 'refeicoes', keys: ['moqueca', 'moqueca de peixe'], name: 'Moqueca de peixe com dendê/leite de coco (200g)', kcal: 290 },
-{ cat: 'refeicoes', keys: ['bobo de camarao', 'bobó de camarão'], name: 'Bobó de camarão (200g)', kcal: 335 },
-{ cat: 'refeicoes', keys: ['baiao de dois', 'baião de dois'], name: 'Baião de dois com queijo coalho (200g)', kcal: 340 },
-{ cat: 'refeicoes', keys: ['tutu de feijao', 'tutu de feijão', 'tutu'], name: 'Tutu de feijão (150g)', kcal: 220 },
-{ cat: 'refeicoes', keys: ['virado a paulista', 'virado paulista'], name: 'Virado à paulista completo (1 prato - 450g)', kcal: 760 },
-{ cat: 'refeicoes', keys: ['galinhada'], name: 'Galinhada / arroz com frango (250g)', kcal: 365 },
-{ cat: 'refeicoes', keys: ['risoto', 'risoto de frango', 'risoto de queijo'], name: 'Risoto cremoso (200g)', kcal: 330 },
-{ cat: 'refeicoes', keys: ['polenta', 'polenta cozida', 'angu'], name: 'Polenta cozida / angu (150g)', kcal: 135 },
-{ cat: 'refeicoes', keys: ['polenta frita'], name: 'Polenta frita (porção 150g)', kcal: 360 },
-{ cat: 'refeicoes', keys: ['macarrao ao alho e oleo', 'macarrão alho e óleo', 'alho e oleo'], name: 'Macarrão ao alho e óleo (200g)', kcal: 350 },
-{ cat: 'refeicoes', keys: ['macarrao carbonara', 'carbonara'], name: 'Macarrão à carbonara (250g)', kcal: 490 },
-{ cat: 'refeicoes', keys: ['ravioli', 'capeletti', 'capelete'], name: 'Ravioli / capeletti ao molho (200g)', kcal: 340 },
-{ cat: 'refeicoes', keys: ['canelone', 'rondelli', 'rondeli'], name: 'Canelone / rondelli ao molho (200g)', kcal: 360 },
-{ cat: 'refeicoes', keys: ['sushi', 'hossomaki', 'uramaki'], name: 'Sushi / Uramaki / Hossomaki (8 peças - 160g)', kcal: 260 },
-{ cat: 'refeicoes', keys: ['hot roll', 'hot philadelphia'], name: 'Hot Roll / Hot Philadelphia frito (8 peças - 180g)', kcal: 390 },
-{ cat: 'refeicoes', keys: ['temaki', 'temaki salmao', 'temaki salmão'], name: 'Temaki de salmão com cream cheese (1 un - 150g)', kcal: 310 },
-{ cat: 'refeicoes', keys: ['sashimi', 'sashimi salmao', 'sashimi salmão'], name: 'Sashimi de salmão (5 fatias - 100g)', kcal: 180 },
-{ cat: 'refeicoes', keys: ['guioza', 'gyoza'], name: 'Guioza frito/cozido (4 unidades - 120g)', kcal: 240 },
-{ cat: 'refeicoes', keys: ['rolinho primavera', 'harumaki'], name: 'Rolinho primavera frito (1 un - 80g)', kcal: 190 },
-{ cat: 'refeicoes', keys: ['taco', 'tacos', 'burrito'], name: 'Burrito / Taco recheado carne e queijo (1 un - 220g)', kcal: 460 },
-{ cat: 'refeicoes', keys: ['nachos', 'doritos'], name: 'Doritos / Nachos de milho (porção 50g)', kcal: 245 },
-{ cat: 'refeicoes', keys: ['salgadinho', 'cheetos', 'ruffles', 'fandangos', 'batata chips'], name: 'Salgadinho de pacote Ruffles/Cheetos/Fandangos (50g)', kcal: 255 },
-{ cat: 'refeicoes', keys: ['pao de alho', 'pão de alho'], name: 'Pão de alho assado na brasa (1 un - 65g)', kcal: 225 },
-{ cat: 'refeicoes', keys: ['queijo coalho', 'espetinho de queijo'], name: 'Espetinho de queijo coalho assado (1 un - 70g)', kcal: 230 },
-{ cat: 'refeicoes', keys: ['espetinho de carne', 'espetinho', 'churrasquinho'], name: 'Espetinho de carne bovina (1 un - 100g)', kcal: 220 },
-{ cat: 'refeicoes', keys: ['espetinho de frango'], name: 'Espetinho de frango (1 un - 100g)', kcal: 165 },
-{ cat: 'refeicoes', keys: ['acaraje', 'acarajé'], name: 'Acarajé médio com vatapá (1 un - 180g)', kcal: 450 },
-{ cat: 'refeicoes', keys: ['bolinho de bacalhau'], name: 'Bolinho de bacalhau frito (3 un - 90g)', kcal: 240 },
-{ cat: 'refeicoes', keys: ['bolinha de queijo', 'risole', 'risoles'], name: 'Bolinha de queijo / Risole frito (3 un - 90g)', kcal: 255 },
-{ cat: 'refeicoes', keys: ['croissant'], name: 'Croissant tradicional / queijo e presunto (1 un - 85g)', kcal: 310 },
-{ cat: 'refeicoes', keys: ['pao sirio', 'pão sírio', 'beirute'], name: 'Beirute tradicional carne/frango (1 un - 280g)', kcal: 610 },
-{ cat: 'refeicoes', keys: ['bauru'], name: 'Sanduíche Bauru (pão + rosbife/presunto + queijo - 180g)', kcal: 380 },
-{ cat: 'refeicoes', keys: ['torrada', 'torradas'], name: 'Torrada tradicional (3 fatias - 30g)', kcal: 115 },
-{ cat: 'refeicoes', keys: ['bisnaguinha'], name: 'Bisnaguinha (2 unidades - 40g)', kcal: 125 },
-{ cat: 'refeicoes', keys: ['crepioca'], name: 'Crepioca simples (1 ovo + 2 col. tapioca - 100g)', kcal: 190 },
-{ cat: 'refeicoes', keys: ['caldo verde', 'sopa', 'canja'], name: 'Sopa / Caldo verde / Canja (1 prato fundo - 300ml)', kcal: 230 },
-{ cat: 'refeicoes', keys: ['caldo de feijao', 'caldinho de feijao', 'caldinho de feijão'], name: 'Caldinho de feijão com bacon (1 copo - 200ml)', kcal: 195 },
-{ cat: 'refeicoes', keys: ['maionese', 'salada de maionese'], name: 'Salada de maionese com batata (150g)', kcal: 245 },
-{ cat: 'refeicoes', keys: ['vinagrete'], name: 'Vinagrete tradicional (3 colheres sopa - 60g)', kcal: 45 },
-{ cat: 'refeicoes', keys: ['azeite', 'colher de azeite'], name: 'Azeite de oliva extra virgem (1 colher sopa - 13ml)', kcal: 108 },
-{ cat: 'refeicoes', keys: ['ketchup', 'catchup', 'mostarda'], name: 'Ketchup / Mostarda (1 colher sopa - 15g)', kcal: 18 },
-{ cat: 'refeicoes', keys: ['molho barbecue', 'barbecue'], name: 'Molho barbecue (1 colher sopa - 20g)', kcal: 35 },
-{ cat: 'refeicoes', keys: ['catupiry', 'cream cheese'], name: 'Catupiry / Cream cheese (1 colher sopa - 30g)', kcal: 85 },
-{ cat: 'refeicoes', keys: ['cheddar', 'queijo cheddar'], name: 'Queijo cheddar fatiado/cremoso (30g)', kcal: 115 },
-{ cat: 'refeicoes', keys: ['mortadela'], name: 'Mortadela fatiada (2 fatias - 40g)', kcal: 112 },
-{ cat: 'refeicoes', keys: ['peito de peru'], name: 'Peito de peru defumado (2 fatias - 40g)', kcal: 44 },
-{ cat: 'refeicoes', keys: ['salame'], name: 'Salame italiano (5 fatias - 30g)', kcal: 126 },
-{ cat: 'refeicoes', keys: ['patinho moido', 'patinho moído'], name: 'Patinho moído refogado (100g)', kcal: 219 },
-{ cat: 'refeicoes', keys: ['contrafile grelhado', 'contra-filé grelhado'], name: 'Contrafilé grelhado (100g)', kcal: 278 },
-{ cat: 'refeicoes', keys: ['alcatra grelhada'], name: 'Alcatra grelhada (100g)', kcal: 241 },
-{ cat: 'refeicoes', keys: ['sobrecoxa sem pele', 'sobrecoxa airfryer'], name: 'Sobrecoxa de frango assada/airfryer sem pele (100g)', kcal: 233 },
-{ cat: 'refeicoes', keys: ['coracao grelhado', 'coração grelhado'], name: 'Coração de frango grelhado (100g)', kcal: 207 },
-{ cat: 'refeicoes', keys: ['file de tilapia', 'filé de tilápia', 'tilapia airfryer'], name: 'Filé de tilápia grelhado/airfryer (100g)', kcal: 128 },
-{ cat: 'refeicoes', keys: ['merluza empanada', 'merluza frita'], name: 'Filé de merluza empanado frito (100g)', kcal: 245 },
-{ cat: 'refeicoes', keys: ['linguica toscana', 'linguiça toscana'], name: 'Linguiça toscana assada/airfryer (1 un - 80g)', kcal: 240 },
-{ cat: 'refeicoes', keys: ['mandioca cozida'], name: 'Mandioca cozida (100g)', kcal: 125 },
-{ cat: 'refeicoes', keys: ['mandioca airfryer'], name: 'Mandioca frita / airfryer (100g)', kcal: 230 },
-{ cat: 'refeicoes', keys: ['tapioca com manteiga'], name: 'Tapioca simples com manteiga (1 un - 80g)', kcal: 215 },
-{ cat: 'refeicoes', keys: ['pao de queijo medio', 'pão de queijo médio'], name: 'Pão de queijo médio (1 un - 50g)', kcal: 165 },
-{ cat: 'refeicoes', keys: ['coxinha media', 'coxinha média'], name: 'Coxinha de frango média (1 un - 100g)', kcal: 285 },
-{ cat: 'refeicoes', keys: ['pastel de carne', 'pastel de queijo'], name: 'Pastel de carne / queijo (1 un média)', kcal: 310 },
-{ cat: 'doces', keys: ['pave', 'pavê', 'pave de chocolate', 'pavê de chocolate'], name: 'Pavê de chocolate / biscoito (1 fatia - 120g)', kcal: 315 },
-{ cat: 'doces', keys: ['petit gateau', 'petit gâteau'], name: 'Petit Gâteau com 1 bola de sorvete (150g)', kcal: 465 },
-{ cat: 'doces', keys: ['tiramisu', 'tiramisù'], name: 'Tiramisù (1 porção - 120g)', kcal: 310 },
-{ cat: 'doces', keys: ['cheesecake'], name: 'Cheesecake com calda de frutas vermelhas (1 fatia - 120g)', kcal: 370 },
-{ cat: 'doces', keys: ['banoffee'], name: 'Torta Banoffee (1 fatia - 120g)', kcal: 395 },
-{ cat: 'doces', keys: ['red velvet', 'bolo red velvet'], name: 'Bolo Red Velvet com cobertura (1 fatia - 100g)', kcal: 360 },
-{ cat: 'doces', keys: ['bolo de fuba', 'bolo de fubá'], name: 'Bolo de fubá simples (1 fatia - 70g)', kcal: 215 },
-{ cat: 'doces', keys: ['bolo de milho'], name: 'Bolo de milho cremoso (1 fatia - 80g)', kcal: 235 },
-{ cat: 'doces', keys: ['bolo de laranja'], name: 'Bolo de laranja simples (1 fatia - 70g)', kcal: 210 },
-{ cat: 'doces', keys: ['bolo de pote', 'bolo no pote'], name: 'Bolo de pote recheado (1 pote - 180g)', kcal: 490 },
-{ cat: 'doces', keys: ['panetone', 'chocotone'], name: 'Panetone / Chocotone (1 fatia - 80g)', kcal: 295 },
-{ cat: 'doces', keys: ['rocambole', 'rocambole doce'], name: 'Rocambole de doce de leite / chocolate (1 fatia - 80g)', kcal: 265 },
-{ cat: 'doces', keys: ['palha italiana'], name: 'Palha italiana (1 quadrado - 45g)', kcal: 195 },
-{ cat: 'doces', keys: ['cajuzinho'], name: 'Cajuzinho de amendoim (1 un - 20g)', kcal: 78 },
-{ cat: 'doces', keys: ['quindim'], name: 'Quindim tradicional (1 un - 55g)', kcal: 175 },
-{ cat: 'doces', keys: ['cocada'], name: 'Cocada branca ou queimada (1 un - 40g)', kcal: 165 },
-{ cat: 'doces', keys: ['maria mole'], name: 'Maria-mole com coco (1 un - 35g)', kcal: 120 },
-{ cat: 'doces', keys: ['suspiro'], name: 'Suspiro tradicional (5 unidades - 25g)', kcal: 98 },
-{ cat: 'doces', keys: ['pe de moca', 'pé de moça'], name: 'Pé de moça cremoso (1 un - 30g)', kcal: 135 },
-{ cat: 'doces', keys: ['rapadura'], name: 'Rapadura (1 pedaço - 30g)', kcal: 110 },
-{ cat: 'doces', keys: ['arroz doce'], name: 'Arroz doce cremoso (1 taça - 150g)', kcal: 235 },
-{ cat: 'doces', keys: ['canjica', 'mungunza', 'mungunzá'], name: 'Canjica / Mungunzá doce (1 taça - 150g)', kcal: 225 },
-{ cat: 'doces', keys: ['curau', 'pamonha doce', 'pamonha'], name: 'Pamonha / Curau de milho doce (1 un - 160g)', kcal: 290 },
-{ cat: 'doces', keys: ['manjar', 'manjar de coco'], name: 'Manjar branco com calda de ameixa (1 fatia - 120g)', kcal: 210 },
-{ cat: 'doces', keys: ['romeu e julieta'], name: 'Romeu e Julieta (queijo minas + goiabada - 80g)', kcal: 225 },
-{ cat: 'doces', keys: ['salada de frutas'], name: 'Salada de frutas simples sem leite condensado (200g)', kcal: 115 },
-{ cat: 'doces', keys: ['gelatina'], name: 'Gelatina tradicional pronta (1 taça - 120g)', kcal: 72 },
-{ cat: 'doces', keys: ['gelatina zero', 'gelatina diet'], name: 'Gelatina Zero Açúcar pronta (1 taça - 120g)', kcal: 10 },
-{ cat: 'doces', keys: ['danette', 'chandelle', 'flan'], name: 'Sobremesa láctea Danette / Chandelle (1 pote - 90g)', kcal: 135 },
-{ cat: 'doces', keys: ['magnum', 'picole magnum', 'picolé magnum'], name: 'Picolé Magnum clássico / branco (1 un - 80g)', kcal: 250 },
-{ cat: 'doces', keys: ['cornetto', 'corneto'], name: 'Sorvete Cornetto clássico (1 un - 90g)', kcal: 230 },
-{ cat: 'doces', keys: ['mcflurry', 'sundae'], name: 'Sundae / McFlurry médio (180g)', kcal: 390 },
-{ cat: 'doces', keys: ['toblerone'], name: 'Chocolate Toblerone (1 barra pequena - 35g)', kcal: 185 },
-{ cat: 'doces', keys: ['lindt', 'lindor'], name: 'Trufa Lindt Lindor (1 un - 12,5g)', kcal: 78 },
-{ cat: 'doces', keys: ['cacau show', 'trufa', 'trufa de chocolate'], name: 'Trufa de chocolate artesanal / Cacau Show (1 un - 30g)', kcal: 155 },
-{ cat: 'doces', keys: ['chocolate amargo', 'chocolate 70'], name: 'Chocolate meio amargo / 70% cacau (4 quadradinhos - 25g)', kcal: 138 },
-{ cat: 'doces', keys: ['bis branco'], name: 'Caixa Bis Branco (100,8g)', kcal: 544 },
-{ cat: 'doces', keys: ['stikadinho'], name: 'Stikadinho Neugebauer (1 un - 12,3g)', kcal: 61 },
-{ cat: 'doces', keys: ['bibs', "bib's"], name: "Bib's Neugebauer chocolate/amendoim (pacote 40g)", kcal: 205 },
-{ cat: 'doces', keys: ['mentos', 'bala mentos'], name: 'Mentos tubo inteiro (37,5g)', kcal: 145 },
-{ cat: 'doces', keys: ['halls'], name: 'Bala Halls (1 unidade - 3,4g)', kcal: 13 },
-{ cat: 'doces', keys: ['paçoquita cremosa', 'pacoquita cremosa', 'pasta de amendoim'], name: 'Pasta de amendoim / Paçoquita cremosa (1 colher sopa - 20g)', kcal: 118 },
-{ cat: 'doces', keys: ['mel', 'colher de mel'], name: 'Mel de abelha (1 colher sopa - 20g)', kcal: 62 },
-{ cat: 'doces', keys: ['geleia', 'geléia'], name: 'Geleia de frutas tradicional (1 colher sopa - 20g)', kcal: 52 },
-{ cat: 'doces', keys: ['waffle', 'panqueca doce'], name: 'Waffle / Panqueca doce com calda (1 un - 90g)', kcal: 285 },
-{ cat: 'doces', keys: ['pastel de belem', 'pastel de nata'], name: 'Pastel de Belém / nata (1 un - 65g)', kcal: 215 },
-{ cat: 'doces', keys: ['macaron'], name: 'Macaron francês (1 un - 20g)', kcal: 85 },
-{ cat: 'doces', keys: ['alfajor'], name: 'Alfajor recheado doce de leite (1 un - 55g)', kcal: 235 },
-{ cat: 'doces', keys: ['chocolate ao leite 25g', 'lacta', 'garoto'], name: 'Chocolate ao leite Lacta/Garoto/Nestlé (1 fileira - 25g)', kcal: 134 },
-{ cat: 'doces', keys: ['bolo de chocolate simples'], name: 'Bolo de chocolate simples (1 fatia - 80g)', kcal: 270 },
-{ cat: 'bebidas', keys: ['suco de abacaxi', 'abacaxi com hortela'], name: 'Suco natural de abacaxi com hortelã (copo 300ml)', kcal: 135 },
-{ cat: 'bebidas', keys: ['suco de maracuja', 'suco de maracujá'], name: 'Suco de maracujá adoçado (copo 250ml)', kcal: 95 },
-{ cat: 'bebidas', keys: ['suco de limao', 'limonada', 'limonada suica', 'limonada suíça'], name: 'Limonada suíça / suco de limão adoçado (copo 300ml)', kcal: 115 },
-{ cat: 'bebidas', keys: ['suco de melancia'], name: 'Suco natural de melancia sem açúcar (copo 300ml)', kcal: 90 },
-{ cat: 'bebidas', keys: ['suco de manga'], name: 'Suco natural de manga (copo 300ml)', kcal: 150 },
-{ cat: 'bebidas', keys: ['suco de goiaba'], name: 'Suco natural de goiaba (copo 300ml)', kcal: 140 },
-{ cat: 'bebidas', keys: ['suco de acerola'], name: 'Suco natural de acerola adoçado (copo 300ml)', kcal: 105 },
-{ cat: 'bebidas', keys: ['suco de caju'], name: 'Suco de caju adoçado (copo 300ml)', kcal: 120 },
-{ cat: 'bebidas', keys: ['suco verde', 'suco detox'], name: 'Suco verde / detox (limão e maçã - 300ml)', kcal: 95 },
-{ cat: 'bebidas', keys: ['caldo de cana', 'garapa'], name: 'Caldo de cana / garapa (copo 300ml)', kcal: 215 },
-{ cat: 'bebidas', keys: ['vitamina de banana', 'vitamina'], name: 'Vitamina de banana com leite integral (copo 300ml)', kcal: 245 },
-{ cat: 'bebidas', keys: ['vitamina de abacate'], name: 'Vitamina de abacate com leite (copo 300ml)', kcal: 310 },
-{ cat: 'bebidas', keys: ['vitamina de morango'], name: 'Vitamina de morango com leite (copo 300ml)', kcal: 210 },
-{ cat: 'bebidas', keys: ['whey', 'whey protein', 'shake proteina', 'shake proteína'], name: 'Shake de Whey Protein com água (1 scoop 30g - 300ml)', kcal: 120 },
-{ cat: 'bebidas', keys: ['yopro', 'whey pronto', 'bebida proteica'], name: 'Bebida proteica YoPRO / Piracanjuba Whey (250ml)', kcal: 145 },
-{ cat: 'bebidas', keys: ['cafe com leite', 'café com leite', 'pingado'], name: 'Café com leite integral sem açúcar (xícara 200ml)', kcal: 85 },
-{ cat: 'bebidas', keys: ['cafe gelado', 'café gelado', 'iced coffee'], name: 'Café gelado cremoso adoçado (copo 300ml)', kcal: 165 },
-{ cat: 'bebidas', keys: ['frappuccino', 'frapuccino'], name: 'Frappuccino / café batido com chantilly (350ml)', kcal: 340 },
-{ cat: 'bebidas', keys: ['chocolate quente'], name: 'Chocolate quente cremoso (xícara 200ml)', kcal: 220 },
-{ cat: 'bebidas', keys: ['cha verde', 'chá verde', 'cha de camomila', 'chá de camomila', 'cha de hibisco', 'cha sem acucar'], name: 'Chá natural quente/gelado sem açúcar (250ml)', kcal: 2 },
-{ cat: 'bebidas', keys: ['kombucha'], name: 'Kombucha artesanal (garrafa 300ml)', kcal: 55 },
-{ cat: 'bebidas', keys: ['agua com gas', 'água com gás', 'agua com limao'], name: 'Água com gás / com limão (copo 300ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['agua saborizada', 'água saborizada', 'aquarius fresh'], name: 'Água saborizada Aquarius Fresh / Crystal (510ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['tang', 'clight', 'suco em po', 'suco em pó'], name: 'Suco em pó Tang / Clight preparado (copo 200ml)', kcal: 15 },
-{ cat: 'bebidas', keys: ['soda italiana'], name: 'Soda italiana com xarope de fruta (copo 300ml)', kcal: 110 },
-{ cat: 'bebidas', keys: ['cha matte com limao', 'mate com limao'], name: 'Matte gelado com limão adoçado (copo 300ml)', kcal: 95 },
-{ cat: 'bebidas', keys: ['dr pepper'], name: 'Dr Pepper normal (lata 355ml)', kcal: 150 },
-{ cat: 'bebidas', keys: ['coca cafe', 'coca café', 'coca-cola cafe'], name: 'Coca-Cola Café Espresso (lata 220ml)', kcal: 66 },
-{ cat: 'bebidas', keys: ['chopp', 'chope', 'cerveja long neck'], name: 'Chopp / Cerveja Long Neck (330ml)', kcal: 142 },
-{ cat: 'bebidas', keys: ['cerveja ipa', 'ipa'], name: 'Cerveja artesanal IPA (lata/pint 350ml)', kcal: 195 },
-{ cat: 'bebidas', keys: ['vinho tinto', 'vinho seco', 'vinho'], name: 'Vinho tinto ou branco seco (1 taça - 150ml)', kcal: 125 },
-{ cat: 'bebidas', keys: ['vinho suave'], name: 'Vinho suave (1 taça - 150ml)', kcal: 165 },
-{ cat: 'bebidas', keys: ['espumante', 'champagne', 'prosecco'], name: 'Espumante / Prosecco Brut (1 taça - 150ml)', kcal: 110 },
-{ cat: 'bebidas', keys: ['caipirinha'], name: 'Caipirinha tradicional de limão com açúcar (copo 200ml)', kcal: 260 },
-{ cat: 'bebidas', keys: ['caipirinha sem acucar', 'caipirinha com adocante'], name: 'Caipirinha de limão com adoçante (copo 200ml)', kcal: 155 },
-{ cat: 'bebidas', keys: ['gin tonica', 'gin tônica'], name: 'Gin Tônica tradicional (taça 250ml)', kcal: 185 },
-{ cat: 'bebidas', keys: ['gin tonica zero', 'gin tônica zero'], name: 'Gin Tônica com tônica zero (taça 250ml)', kcal: 115 },
-{ cat: 'bebidas', keys: ['whisky', 'uísque', 'vodka', 'cachaca', 'cachaça'], name: 'Destilado puro Whisky/Vodka/Cachaça (1 dose - 50ml)', kcal: 115 },
-{ cat: 'bebidas', keys: ['smirnoff ice', 'beats', 'skol beats'], name: 'Skol Beats / Smirnoff Ice (long neck 269ml)', kcal: 215 },
+{ cat: 'refeicoes', keys: ['costelinha de porco assada', 'costelinha de porco', 'costelinha suina', 'costelinha suína', 'costelinha'], name: 'Costelinha de porco assada (150g)', kcal: 425 },
+{ cat: 'refeicoes', keys: ['pao frances', 'pão francês', 'pao de sal', 'pão de sal', 'pao', 'pão'], name: 'Pão francês (1 unidade - 50g)', kcal: 135 },
+{ cat: 'refeicoes', keys: ['farofa'], name: 'Farofa tradicional (1 colher de sopa - 15g)', kcal: 60 },
+{ cat: 'refeicoes', keys: ['manteiga', 'margarina'], name: 'Manteiga / margarina (1 colher de chá cheia - 10g)', kcal: 72 },
 { cat: 'refeicoes', keys: ['arroz branco', 'arroz'], name: 'Arroz branco cozido (150g)', kcal: 195 },
 { cat: 'refeicoes', keys: ['arroz integral'], name: 'Arroz integral cozido (100g)', kcal: 124 },
-{ cat: 'refeicoes', keys: ['arroz carreteiro'], name: 'Arroz carreteiro (200g)', kcal: 330 },
 { cat: 'refeicoes', keys: ['feijao', 'feijão', 'feijao carioca'], name: 'Feijão carioca cozido (100g)', kcal: 76 },
 { cat: 'refeicoes', keys: ['feijao preto'], name: 'Feijão preto cozido (100g)', kcal: 77 },
-{ cat: 'refeicoes', keys: ['feijao tropeiro', 'feijão tropeiro'], name: 'Feijão tropeiro (150g)', kcal: 360 },
-{ cat: 'refeicoes', keys: ['feijoada'], name: 'Feijoada completa (1 concha grande - 250g)', kcal: 420 },
-{ cat: 'refeicoes', keys: ['frango', 'peito de frango', 'file de frango', 'bife de frango', 'bife frango'], name: 'Peito de frango grelhado (150g)', kcal: 240 },
-{ cat: 'refeicoes', keys: ['frango frito', 'frango empanado'], name: 'Frango frito / empanado (150g)', kcal: 390 },
-{ cat: 'refeicoes', keys: ['coxa frango', 'sobrecoxa', 'frango assado'], name: 'Coxa/sobrecoxa assada sem pele (150g)', kcal: 295 },
-{ cat: 'refeicoes', keys: ['coracao de frango', 'coração de frango'], name: 'Coração de frango assado/grelhado (100g)', kcal: 215 },
-{ cat: 'refeicoes', keys: ['bife', 'bifes', 'bife bovino', 'bife acebolado'], name: 'Bife bovino grelhado (1 un ~120g)', kcal: 250 },
-{ cat: 'refeicoes', keys: ['bife a parmegiana', 'parmegiana'], name: 'Bife/frango à parmegiana (1 filé médio - 220g)', kcal: 540 },
+{ cat: 'refeicoes', keys: ['frango', 'peito de frango', 'file de frango', 'bife de frango'], name: 'Peito de frango grelhado (150g)', kcal: 240 },
+{ cat: 'refeicoes', keys: ['sobrecoxa', 'sobrecoxa sem pele'], name: 'Sobrecoxa de frango assada/airfryer sem pele (100g)', kcal: 233 },
+{ cat: 'refeicoes', keys: ['bife', 'bife bovino', 'bife acebolado'], name: 'Bife bovino grelhado (1 un ~120g)', kcal: 250 },
+{ cat: 'refeicoes', keys: ['contrafile', 'contra-filé'], name: 'Contrafilé grelhado (100g)', kcal: 278 },
+{ cat: 'refeicoes', keys: ['alcatra'], name: 'Alcatra grelhada (100g)', kcal: 241 },
 { cat: 'refeicoes', keys: ['carne moida', 'carne moída', 'patinho'], name: 'Carne moída refogada / patinho (150g)', kcal: 285 },
-{ cat: 'refeicoes', keys: ['carne de panela', 'acem', 'acém', 'musculo', 'músculo'], name: 'Carne de panela cozida (150g)', kcal: 310 },
-{ cat: 'refeicoes', keys: ['alcatra', 'contrafile', 'contra-filé', 'carne'], name: 'Carne bovina assada/grelhada (150g)', kcal: 320 },
-{ cat: 'refeicoes', keys: ['cupim'], name: 'Cupim assado (150g)', kcal: 420 },
-{ cat: 'refeicoes', keys: ['costela', 'costela bovina'], name: 'Costela bovina cozida/assada (150g)', kcal: 440 },
-{ cat: 'refeicoes', keys: ['lombo suino', 'lombo', 'bisteca', 'carne de porco', 'pernil'], name: 'Bisteca / lombo / pernil suíno (150g)', kcal: 335 },
-{ cat: 'refeicoes', keys: ['bacon'], name: 'Bacon frito (3 fatias - 30g)', kcal: 162 },
-{ cat: 'refeicoes', keys: ['calabresa', 'linguica', 'linguiça'], name: 'Linguiça calabresa/toscana (100g)', kcal: 296 },
 { cat: 'refeicoes', keys: ['peixe', 'file de peixe', 'tilapia', 'tilápia', 'merluza'], name: 'Filé de peixe grelhado/assado (150g)', kcal: 210 },
-{ cat: 'refeicoes', keys: ['peixe frito', 'tilapia frita'], name: 'Filé de peixe frito/empanado (150g)', kcal: 340 },
 { cat: 'refeicoes', keys: ['salmao', 'salmão'], name: 'Salmão grelhado (150g)', kcal: 312 },
-{ cat: 'refeicoes', keys: ['sardinha', 'atum'], name: 'Atum ou sardinha em lata (1 lata - 120g)', kcal: 190 },
-{ cat: 'refeicoes', keys: ['batata', 'batata cozida', 'batata assada', 'batata airfryer', 'batata na airfryer'], name: 'Batata cozida / AirFryer (150g)', kcal: 140 },
+{ cat: 'refeicoes', keys: ['batata', 'batata cozida', 'batata assada', 'batata airfryer'], name: 'Batata cozida / AirFryer (150g)', kcal: 140 },
 { cat: 'refeicoes', keys: ['batata frita', 'fritas'], name: 'Batata frita (porção 150g)', kcal: 410 },
-{ cat: 'refeicoes', keys: ['pure de batata', 'purê de batata', 'pure', 'purê'], name: 'Purê de batata (100g)', kcal: 115 },
-{ cat: 'refeicoes', keys: ['batata doce'], name: 'Batata-doce cozida/assada (150g)', kcal: 130 },
-{ cat: 'refeicoes', keys: ['mandioca', 'aipim', 'macaxeira'], name: 'Mandioca/aipim cozido (150g)', kcal: 188 },
-{ cat: 'refeicoes', keys: ['mandioca frita'], name: 'Mandioca frita (150g)', kcal: 390 },
-{ cat: 'refeicoes', keys: ['farofa 3 colheres', 'porcao de farofa'], name: 'Farofa pronta / tradicional (3 colheres sopa - 45g)', kcal: 180 },
 { cat: 'refeicoes', keys: ['macarrao', 'macarrão', 'espaguete', 'massa'], name: 'Macarrão espaguete cozido (100g)', kcal: 157 },
-{ cat: 'refeicoes', keys: ['macarrao bolonhesa', 'macarrão bolonhesa'], name: 'Macarrão à bolonhesa (100g)', kcal: 165 },
 { cat: 'refeicoes', keys: ['lasanha'], name: 'Lasanha (1 fatia média - 200g)', kcal: 310 },
-{ cat: 'refeicoes', keys: ['nhoque'], name: 'Nhoque ao sugo (200g)', kcal: 280 },
 { cat: 'refeicoes', keys: ['estrogonofe', 'strogonoff'], name: 'Estrogonofe de frango ou carne (200g)', kcal: 340 },
-{ cat: 'refeicoes', keys: ['escondidinho'], name: 'Escondidinho de carne seca / frango (250g)', kcal: 390 },
-{ cat: 'refeicoes', keys: ['panqueca'], name: 'Panqueca de carne/frango (1 unidade)', kcal: 210 },
 { cat: 'refeicoes', keys: ['ovo', 'ovos', 'ovo cozido', 'ovo mexido'], name: 'Ovo mexido (2 unidades)', kcal: 180 },
-{ cat: 'refeicoes', keys: ['ovo frito'], name: 'Ovo frito no óleo/manteiga (1 un)', kcal: 105 },
 { cat: 'refeicoes', keys: ['omelete'], name: 'Omelete simples com queijo (2 ovos)', kcal: 245 },
-{ cat: 'refeicoes', keys: ['miojo', 'miojo galinha caipira', 'galinha caipira'], name: 'Miojo Galinha Caipira (pacote ~85g)', kcal: 375 },
-{ cat: 'refeicoes', keys: ['miojo carne', 'miojo de carne'], name: 'Miojo Sabor Carne (pacote ~85g)', kcal: 375 },
-{ cat: 'refeicoes', keys: ['miojo tomate', 'miojo bolonhesa'], name: 'Miojo Tomate/Bolonhesa (pacote ~85g)', kcal: 370 },
-{ cat: 'refeicoes', keys: ['miojo queijo', 'miojo requeijao', 'miojo requeijão'], name: 'Miojo Queijo/Requeijão (pacote ~85g)', kcal: 385 },
-{ cat: 'refeicoes', keys: ['cup noodles', 'cup'], name: 'Cup Noodles (copo ~69g)', kcal: 300 },
-{ cat: 'refeicoes', keys: ['yakisoba'], name: 'Yakisoba carne/frango (300g)', kcal: 410 },
-{ cat: 'refeicoes', keys: ['salsicha', 'salsichas', 'hot dog'], name: 'Salsicha hot dog (1 un - 50g)', kcal: 130 },
-{ cat: 'refeicoes', keys: ['cachorro quente', 'dogao', 'dogão'], name: 'Cachorro-quente completo (1 un)', kcal: 420 },
-{ cat: 'refeicoes', keys: ['nuggets', 'nugget', 'empanado frango'], name: 'Nuggets de frango (6 un - ~150g)', kcal: 315 },
-{ cat: 'refeicoes', keys: ['hamburguer', 'hambúrguer', 'hamburguer congelado', 'burger'], name: 'Hambúrguer bovino congelado (1 un - 80g)', kcal: 210 },
-{ cat: 'refeicoes', keys: ['hamburguer frango', 'burger frango'], name: 'Hambúrguer de frango congelado (1 un - 80g)', kcal: 175 },
-{ cat: 'refeicoes', keys: ['cheeseburger', 'hamburguer com queijo'], name: 'Hambúrguer congelado + 1 fatia queijo', kcal: 285 },
-{ cat: 'refeicoes', keys: ['x burguer', 'x-burguer', 'x salada', 'x-salada'], name: 'X-Burguer / X-Salada de lanchonete (1 un)', kcal: 540 },
-{ cat: 'refeicoes', keys: ['x bacon', 'x-bacon', 'x tudo', 'x-tudo'], name: 'X-Bacon / X-Tudo de lanchonete (1 un)', kcal: 780 },
+{ cat: 'refeicoes', keys: ['miojo', 'miojo galinha caipira'], name: 'Miojo Galinha Caipira (pacote ~85g)', kcal: 375 },
 { cat: 'refeicoes', keys: ['pizza'], name: 'Pizza sabor tradicional (1 fatia média - 110g)', kcal: 290 },
-{ cat: 'refeicoes', keys: ['esfiha'], name: 'Esfiha aberta/fechada carne ou queijo (1 un)', kcal: 190 },
 { cat: 'refeicoes', keys: ['coxinha'], name: 'Coxinha média (1 un - 100g)', kcal: 260 },
 { cat: 'refeicoes', keys: ['pastel'], name: 'Pastel frito médio (1 un - 110g)', kcal: 300 },
-{ cat: 'refeicoes', keys: ['kibe', 'quibe'], name: 'Quibe frito médio (1 un - 90g)', kcal: 225 },
-{ cat: 'refeicoes', keys: ['empada', 'empadao', 'empadão'], name: 'Empada média (1 un - 80g)', kcal: 230 },
-{ cat: 'refeicoes', keys: ['joelho', 'enroladinho', 'salgado assado'], name: 'Salgado assado presunto e queijo (1 un - 120g)', kcal: 310 },
-{ cat: 'refeicoes', keys: ['pao de forma', 'pão de forma'], name: 'Pão de forma (2 fatias - 50g)', kcal: 125 },
-{ cat: 'refeicoes', keys: ['misto quente', 'sanduiche', 'sanduíche', 'lanche natural'], name: 'Misto quente / Sanduíche (pão + queijo + presunto)', kcal: 290 },
 { cat: 'refeicoes', keys: ['pao de queijo', 'pão de queijo'], name: 'Pão de queijo médio (1 un - 30g)', kcal: 95 },
 { cat: 'refeicoes', keys: ['tapioca'], name: 'Tapioca simples (100g)', kcal: 140 },
 { cat: 'refeicoes', keys: ['cuscuz'], name: 'Cuscuz de milho (150g)', kcal: 170 },
-{ cat: 'refeicoes', keys: ['queijo', 'queijo mussarela', 'mussarela', 'queijo prato'], name: 'Queijo mussarela / prato (2 fatias - 40g)', kcal: 130 },
-{ cat: 'refeicoes', keys: ['presunto'], name: 'Presunto cozido (2 fatias - 40g)', kcal: 48 },
-{ cat: 'refeicoes', keys: ['requeijao', 'requeijão'], name: 'Requeijão cremoso (1 colher sopa - 30g)', kcal: 78 },
-{ cat: 'refeicoes', keys: ['prato feito', 'marmita', 'marmitex', 'almoco', 'almoço', 'jantar'], name: 'Refeição / Marmita (Arroz + Feijão + Carne/Frango)', kcal: 550 },
-{ cat: 'frutas', keys: ['castanha do para', 'castanha-do-para', 'castanha do pará', 'castanha-do-pará'], name: 'Castanha-do-Pará (1 unidade - 5g)', kcal: 33 },
-{ cat: 'frutas', keys: ['castanha de caju', 'castanha caju', 'castanha'], name: 'Castanha de caju torrada (punhado - 30g)', kcal: 172 },
-{ cat: 'frutas', keys: ['amendoim', 'amendoim torrado'], name: 'Amendoim torrado (punhado - 30g)', kcal: 176 },
+{ cat: 'refeicoes', keys: ['prato feito', 'marmita', 'almoco', 'almoço', 'jantar'], name: 'Refeição / Marmita (Arroz + Feijão + Carne/Frango)', kcal: 550 },
 { cat: 'frutas', keys: ['banana nanica'], name: 'Banana nanica (1 un média - 90g)', kcal: 83 },
 { cat: 'frutas', keys: ['banana prata'], name: 'Banana prata (1 un média - 70g)', kcal: 68 },
 { cat: 'frutas', keys: ['banana'], name: 'Banana (1 un - 100g)', kcal: 90 },
 { cat: 'frutas', keys: ['maca', 'maçã', 'fuji', 'gala'], name: 'Maçã fuji / gala (1 un média - 130g)', kcal: 72 },
 { cat: 'frutas', keys: ['laranja', 'laranja pera'], name: 'Laranja pera (1 un média - 140g)', kcal: 65 },
-{ cat: 'frutas', keys: ['mamao', 'mamão', 'formosa', 'papaia'], name: 'Mamão formosa / papaia (1 fatia - 100g)', kcal: 45 },
+{ cat: 'frutas', keys: ['mamao', 'mamão', 'formosa'], name: 'Mamão formosa / papaia (1 fatia - 100g)', kcal: 45 },
 { cat: 'frutas', keys: ['melancia'], name: 'Melancia (1 fatia média - 200g)', kcal: 60 },
-{ cat: 'frutas', keys: ['abacaxi', 'abacaxi perola', 'abacaxi pérola'], name: 'Abacaxi pérola (1 fatia - 100g)', kcal: 48 },
+{ cat: 'frutas', keys: ['abacaxi'], name: 'Abacaxi pérola (1 fatia - 100g)', kcal: 48 },
 { cat: 'frutas', keys: ['morango'], name: 'Morango (100g / ~8 unidades)', kcal: 32 },
-{ cat: 'frutas', keys: ['uva', 'uva sem semente'], name: 'Uva sem semente verde ou roxa (100g)', kcal: 69 },
-{ cat: 'frutas', keys: ['manga', 'palmer', 'tommy'], name: 'Manga palmer / tommy (100g)', kcal: 60 },
+{ cat: 'frutas', keys: ['uva'], name: 'Uva sem semente verde ou roxa (100g)', kcal: 69 },
+{ cat: 'frutas', keys: ['manga'], name: 'Manga palmer / tommy (100g)', kcal: 60 },
 { cat: 'frutas', keys: ['pera', 'pêra'], name: 'Pera (1 un média - 130g)', kcal: 74 },
-{ cat: 'frutas', keys: ['goiaba', 'goiaba vermelha'], name: 'Goiaba vermelha (1 un média - 100g)', kcal: 54 },
-{ cat: 'frutas', keys: ['kiwi', 'kiuí'], name: 'Kiwi (1 un - 75g)', kcal: 46 },
+{ cat: 'frutas', keys: ['goiaba'], name: 'Goiaba vermelha (1 un média - 100g)', kcal: 54 },
+{ cat: 'frutas', keys: ['kiwi'], name: 'Kiwi (1 un - 75g)', kcal: 46 },
 { cat: 'frutas', keys: ['melao', 'melão'], name: 'Melão (1 fatia média - 150g)', kcal: 44 },
-{ cat: 'frutas', keys: ['acerola'], name: 'Acerola (100g)', kcal: 33 },
-{ cat: 'frutas', keys: ['maracuja', 'maracujá'], name: 'Maracujá (1 unidade)', kcal: 68 },
 { cat: 'frutas', keys: ['abacate'], name: 'Abacate (100g)', kcal: 160 },
-{ cat: 'frutas', keys: ['tangerina', 'mexerica', 'bergamota'], name: 'Mexerica / Tangerina (1 un média - 100g)', kcal: 48 },
-{ cat: 'frutas', keys: ['pessego', 'pêssego'], name: 'Pêssego (1 un - 110g)', kcal: 45 },
-{ cat: 'frutas', keys: ['ameixa'], name: 'Ameixa fresca (2 unidades)', kcal: 48 },
-{ cat: 'frutas', keys: ['caqui'], name: 'Caqui (1 un - 115g)', kcal: 80 },
-{ cat: 'doces', keys: ['crunch', 'barra crunch', 'chocolate crunch'], name: 'Barra Crunch (80g)', kcal: 429 },
-{ cat: 'doces', keys: ['diamante negro', 'barra diamante negro'], name: 'Barra Diamante Negro (90g)', kcal: 477 },
+{ cat: 'frutas', keys: ['tangerina', 'mexerica'], name: 'Mexerica / Tangerina (1 un média - 100g)', kcal: 48 },
+{ cat: 'frutas', keys: ['castanha de caju', 'castanha'], name: 'Castanha de caju torrada (punhado - 30g)', kcal: 172 },
+{ cat: 'frutas', keys: ['amendoim'], name: 'Amendoim torrado (punhado - 30g)', kcal: 176 },
+{ cat: 'doces', keys: ['crunch', 'barra crunch'], name: 'Barra Crunch (80g)', kcal: 429 },
+{ cat: 'doces', keys: ['diamante negro'], name: 'Barra Diamante Negro (90g)', kcal: 477 },
 { cat: 'doces', keys: ['laka'], name: 'Barra Laka (80g)', kcal: 425 },
-{ cat: 'doces', keys: ['laka oreo'], name: 'Barra Laka Oreo (90g)', kcal: 485 },
-{ cat: 'doces', keys: ['shot', 'lacta shot'], name: 'Barra Lacta Shot (80g)', kcal: 435 },
-{ cat: 'doces', keys: ['ouro branco barra', 'barra ouro branco'], name: 'Barra Ouro Branco (98g)', kcal: 525 },
-{ cat: 'doces', keys: ['sonho de valsa barra', 'barra sonho de valsa'], name: 'Barra Sonho de Valsa (98g)', kcal: 520 },
-{ cat: 'doces', keys: ['galak'], name: 'Barra Galak (80g)', kcal: 432 },
-{ cat: 'doces', keys: ['alpino'], name: 'Barra Alpino (85g)', kcal: 448 },
 { cat: 'doces', keys: ['prestigio', 'prestígio'], name: 'Barra Prestígio (80g)', kcal: 384 },
-{ cat: 'doces', keys: ['charge'], name: 'Barra Charge (40g)', kcal: 184 },
-{ cat: 'doces', keys: ['chokito'], name: 'Chokito (1 un - 32g)', kcal: 141 },
-{ cat: 'doces', keys: ['suflair'], name: 'Barra Suflair (50g)', kcal: 265 },
-{ cat: 'doces', keys: ['chocolate', 'barra de chocolate', 'classic', 'nestle classic'], name: 'Chocolate ao Leite / Nestlé Classic (barra 80g)', kcal: 426 },
-{ cat: 'doces', keys: ['sensacao', 'sensação'], name: 'Barra Sensação (80g)', kcal: 390 },
-{ cat: 'doces', keys: ['talento'], name: 'Barra Garoto Talento (85g)', kcal: 465 },
-{ cat: 'doces', keys: ['baton'], name: 'Chocolate Baton Garoto (1 un - 16g)', kcal: 86 },
-{ cat: 'doces', keys: ['serenata de amor', 'serenata'], name: 'Bombom Serenata de Amor (1 un - 16,5g)', kcal: 88 },
-{ cat: 'doces', keys: ['caribe'], name: 'Bombom Caribe Garoto (1 un - 28g)', kcal: 112 },
-{ cat: 'doces', keys: ['crocante'], name: 'Bombom Crocante Garoto (1 un - 25g)', kcal: 118 },
+{ cat: 'doces', keys: ['chocolate', 'barra de chocolate'], name: 'Chocolate ao Leite / Nestlé Classic (barra 80g)', kcal: 426 },
 { cat: 'doces', keys: ['bis', 'caixa bis'], name: 'Caixa Bis ao Leite (100,8g)', kcal: 536 },
 { cat: 'doces', keys: ['bis ao leite', 'bis unidade'], name: 'Bis ao leite (1 un)', kcal: 38 },
-{ cat: 'doces', keys: ['bis xtra', 'bis extra'], name: 'Bis Xtra (1 un - 45g)', kcal: 235 },
-{ cat: 'doces', keys: ['sonho de valsa', 'valsa'], name: 'Bombom Sonho de Valsa (1 un - 20g)', kcal: 108 },
+{ cat: 'doces', keys: ['sonho de valsa'], name: 'Bombom Sonho de Valsa (1 un - 20g)', kcal: 108 },
 { cat: 'doces', keys: ['ouro branco'], name: 'Bombom Ouro Branco (1 un - 20g)', kcal: 108 },
 { cat: 'doces', keys: ['kitkat', 'kit kat'], name: 'KitKat ao Leite (1 un - 41,5g)', kcal: 218 },
 { cat: 'doces', keys: ['snickers'], name: 'Snickers (1 un - 45g)', kcal: 218 },
-{ cat: 'doces', keys: ['twix'], name: 'Twix (1 un - 40g)', kcal: 198 },
-{ cat: 'doces', keys: ['m&m', 'mms', 'mm', 'confete'], name: 'M&Ms / Confete chocolate (pacote ~45g)', kcal: 215 },
-{ cat: 'doces', keys: ['hersheys', 'hershey'], name: 'Barra Hersheys (82g)', kcal: 435 },
-{ cat: 'doces', keys: ['trento'], name: 'Trento (1 un - 32g)', kcal: 165 },
-{ cat: 'doces', keys: ['tortuguita'], name: 'Tortuguita Arcor (1 un - 18g)', kcal: 96 },
 { cat: 'doces', keys: ['kinder bueno', 'kinder'], name: 'Kinder Bueno (1 un - 43g)', kcal: 246 },
-{ cat: 'doces', keys: ['kinder ovo'], name: 'Kinder Ovo (20g)', kcal: 110 },
 { cat: 'doces', keys: ['ferrero rocher', 'ferrero'], name: 'Ferrero Rocher (1 un - 12,5g)', kcal: 73 },
-{ cat: 'doces', keys: ['raffaello'], name: 'Raffaello (1 un - 10g)', kcal: 62 },
 { cat: 'doces', keys: ['nutella'], name: 'Nutella (1 colher de sopa cheia - 20g)', kcal: 108 },
-{ cat: 'doces', keys: ['oreo', 'biscoito', 'bolacha', 'bolacha recheada', 'biscoito recheado', 'negresco', 'trakinas', 'passatempo', 'bono'], name: 'Biscoito recheado Oreo/Negresco/Bono (3 un)', kcal: 140 },
-{ cat: 'doces', keys: ['wafer', 'biscolata', 'bauducco wafer'], name: 'Biscoito Wafer chocolate/morango (4 un - 30g)', kcal: 155 },
-{ cat: 'doces', keys: ['cookie', 'cookies', 'toddy cookie'], name: 'Cookies com gotas de chocolate (4 un - 40g)', kcal: 195 },
-{ cat: 'doces', keys: ['pao de mel', 'pão de mel'], name: 'Pão de mel coberto com chocolate (1 un - 50g)', kcal: 205 },
-{ cat: 'doces', keys: ['brownie'], name: 'Brownie de chocolate (1 pedaço - 60g)', kcal: 260 },
-{ cat: 'doces', keys: ['sonho de padaria', 'sonho creme', 'sonho doce de leite'], name: 'Sonho de padaria recheado (1 un - 90g)', kcal: 330 },
-{ cat: 'doces', keys: ['churros'], name: 'Churros recheado doce de leite (1 un)', kcal: 290 },
-{ cat: 'doces', keys: ['donuts', 'donut'], name: 'Donut / rosquinha doce coberta (1 un - 65g)', kcal: 265 },
 { cat: 'doces', keys: ['brigadeiro'], name: 'Brigadeiro tradicional (1 un - 25g)', kcal: 95 },
-{ cat: 'doces', keys: ['beijinho'], name: 'Beijinho (1 un - 25g)', kcal: 92 },
-{ cat: 'doces', keys: ['pacoca', 'paçoca', 'pacoca rolha', 'paçoca rolha'], name: 'Paçoca rolha (1 un - 15g)', kcal: 75 },
-{ cat: 'doces', keys: ['pe de moleque', 'pé de moleque'], name: 'Pé de moleque (1 un - 20g)', kcal: 98 },
-{ cat: 'doces', keys: ['goiabada', 'goiabada cascao', 'goiabada cascão'], name: 'Goiabada cascão (1 fatia - 30g)', kcal: 90 },
-{ cat: 'doces', keys: ['doce de leite'], name: 'Doce de leite cremoso (1 colher sopa - 20g)', kcal: 63 },
-{ cat: 'doces', keys: ['leite condensado'], name: 'Leite condensado (1 colher sopa - 20g)', kcal: 65 },
+{ cat: 'doces', keys: ['pacoca', 'paçoca'], name: 'Paçoca rolha (1 un - 15g)', kcal: 75 },
 { cat: 'doces', keys: ['pudim'], name: 'Pudim de leite condensado (1 fatia média - 100g)', kcal: 215 },
-{ cat: 'doces', keys: ['mousse', 'mousse de maracuja', 'mousse de chocolate'], name: 'Mousse chocolate/maracujá (1 taça - 100g)', kcal: 215 },
-{ cat: 'doces', keys: ['bolo de chocolate', 'bolo', 'bolo de cenoura'], name: 'Bolo de cenoura com cobertura de chocolate (1 fatia - 80g)', kcal: 295 },
-{ cat: 'doces', keys: ['torta doce', 'torta holandesa', 'torta de limao', 'torta de limão'], name: 'Torta doce (1 fatia média - 100g)', kcal: 330 },
-{ cat: 'doces', keys: ['sorvete', 'casquinha', 'picole', 'picolé'], name: 'Sorvete de creme / chocolate (1 bola - 60g)', kcal: 125 },
-{ cat: 'doces', keys: ['milkshake', 'milk shake'], name: 'Milkshake médio (300ml)', kcal: 430 },
+{ cat: 'doces', keys: ['bolo de chocolate', 'bolo'], name: 'Bolo de cenoura com cobertura de chocolate (1 fatia - 80g)', kcal: 295 },
+{ cat: 'doces', keys: ['sorvete'], name: 'Sorvete de creme / chocolate (1 bola - 60g)', kcal: 125 },
 { cat: 'doces', keys: ['acai', 'açaí'], name: 'Açaí na tigela puro/tradicional (200ml)', kcal: 220 },
-{ cat: 'doces', keys: ['fini', 'bala fini', 'goma'], name: 'Balas de gelatina Fini (1 pacote - 90g)', kcal: 310 },
-{ cat: 'doces', keys: ['pipoca', 'pipoca microondas', 'pipoca de microondas', 'pipoca manteiga'], name: 'Pipoca de microondas manteiga (~100g)', kcal: 440 },
-{ cat: 'doces', keys: ['pipoca light', 'pipoca microondas light'], name: 'Pipoca de microondas light (~100g)', kcal: 320 },
-{ cat: 'bebidas', keys: ['coca zero', 'coca cola zero', 'coca-cola zero', 'coca zero lata'], name: 'Coca-Cola Zero Açúcar (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['coca', 'coca cola', 'coca-cola', 'coca normal', 'coca lata'], name: 'Coca-Cola Original Normal (lata 350ml)', kcal: 149 },
-{ cat: 'bebidas', keys: ['pepsi black', 'pepsi zero', 'pepsi black lata'], name: 'Pepsi Black Zero Açúcar (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['pepsi twist zero'], name: 'Pepsi Twist Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['pepsi twist'], name: 'Pepsi Twist Normal (lata 350ml)', kcal: 147 },
-{ cat: 'bebidas', keys: ['pepsi', 'pepsi normal', 'pepsi lata'], name: 'Pepsi Original Normal (lata 350ml)', kcal: 147 },
-{ cat: 'bebidas', keys: ['dolly cola zero'], name: 'Dolly Cola Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['dolly cola'], name: 'Dolly Cola Normal (lata 350ml)', kcal: 145 },
-{ cat: 'bebidas', keys: ['tubaina zero', 'tubaína zero', 'itubaina zero', 'itubaína zero'], name: 'Tubaína / Itubaína Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['tubaina', 'tubaína', 'itubaina', 'itubaína', 'tubaina normal'], name: 'Tubaína / Itubaína Normal (lata 350ml)', kcal: 148 },
-{ cat: 'bebidas', keys: ['guarana zero', 'guaraná zero', 'guarana antarctica zero', 'guarana zero lata'], name: 'Guaraná Antarctica Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['guarana', 'guaraná', 'guarana antarctica', 'guaraná normal', 'guarana lata'], name: 'Guaraná Antarctica Normal (lata 350ml)', kcal: 140 },
-{ cat: 'bebidas', keys: ['kuat zero'], name: 'Kuat Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['kuat', 'kuat normal'], name: 'Kuat Normal (lata 350ml)', kcal: 142 },
-{ cat: 'bebidas', keys: ['dolly guarana zero', 'dolly zero'], name: 'Dolly Guaraná Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['dolly guarana', 'dolly'], name: 'Dolly Guaraná Normal (lata 350ml)', kcal: 140 },
-{ cat: 'bebidas', keys: ['fanta guarana zero', 'fanta guaraná zero'], name: 'Fanta Guaraná Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['fanta guarana', 'fanta guaraná'], name: 'Fanta Guaraná Normal (lata 350ml)', kcal: 145 },
-{ cat: 'bebidas', keys: ['guarana jesus zero', 'guaraná jesus zero'], name: 'Guaraná Jesus Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['guarana jesus', 'guaraná jesus'], name: 'Guaraná Jesus Normal (lata 350ml)', kcal: 155 },
-{ cat: 'bebidas', keys: ['fruki zero', 'guarana fruki zero'], name: 'Guaraná Fruki Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['fruki', 'guarana fruki'], name: 'Guaraná Fruki Normal (lata 350ml)', kcal: 140 },
-{ cat: 'bebidas', keys: ['mineiro zero', 'guarana mineiro zero'], name: 'Guaraná Mineiro Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['mineiro', 'guarana mineiro'], name: 'Guaraná Mineiro Normal (lata 350ml)', kcal: 144 },
-{ cat: 'bebidas', keys: ['convencao zero', 'convenção zero'], name: 'Refrigerante Convenção Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['convencao', 'convenção'], name: 'Refrigerante Convenção Normal (lata 350ml)', kcal: 145 },
-{ cat: 'bebidas', keys: ['sao geraldo', 'são geraldo', 'cajuina', 'cajuína'], name: 'Cajuína São Geraldo (lata 350ml)', kcal: 150 },
-{ cat: 'bebidas', keys: ['fanta laranja zero', 'fanta zero', 'fanta zero lata'], name: 'Fanta Laranja Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['fanta laranja', 'fanta', 'fanta normal', 'fanta lata'], name: 'Fanta Laranja Normal (lata 350ml)', kcal: 133 },
-{ cat: 'bebidas', keys: ['fanta uva zero'], name: 'Fanta Uva Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['fanta uva', 'fanta uva normal'], name: 'Fanta Uva Normal (lata 350ml)', kcal: 175 },
-{ cat: 'bebidas', keys: ['fanta maracuja zero', 'fanta maracujá zero'], name: 'Fanta Maracujá Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['fanta maracuja', 'fanta maracujá'], name: 'Fanta Maracujá Normal (lata 350ml)', kcal: 152 },
-{ cat: 'bebidas', keys: ['fanta caju'], name: 'Fanta Caju Normal (lata 350ml)', kcal: 154 },
-{ cat: 'bebidas', keys: ['sukita zero'], name: 'Sukita Laranja Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['sukita', 'sukita normal'], name: 'Sukita Laranja Normal (lata 350ml)', kcal: 155 },
-{ cat: 'bebidas', keys: ['sukita uva'], name: 'Sukita Uva Normal (lata 350ml)', kcal: 165 },
-{ cat: 'bebidas', keys: ['sprite zero', 'sprite zero lata'], name: 'Sprite Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['sprite', 'sprite normal', 'sprite lata'], name: 'Sprite Normal (lata 350ml)', kcal: 140 },
-{ cat: 'bebidas', keys: ['sprite lemon fresh'], name: 'Sprite Lemon Fresh Zero (garrafa 510ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['soda zero', 'soda limonada zero'], name: 'Soda Limonada Antarctica Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['soda', 'soda limonada', 'soda normal'], name: 'Soda Limonada Antarctica Normal (lata 350ml)', kcal: 145 },
-{ cat: 'bebidas', keys: ['h2oh', 'h2o limoneto', 'h2oh limoneto', 'h2oh citrus', 'h2oh limao'], name: 'H2OH! Limão / Limoneto (500ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['schweppes citrus zero'], name: 'Schweppes Citrus Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['schweppes citrus', 'schweppes'], name: 'Schweppes Citrus Normal (lata 350ml)', kcal: 136 },
-{ cat: 'bebidas', keys: ['tonica zero', 'tônica zero', 'agua tonica zero', 'schweppes tonica zero'], name: 'Água Tônica Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['tonica', 'tônica', 'agua tonica', 'schweppes tonica'], name: 'Água Tônica Normal (lata 350ml)', kcal: 126 },
-{ cat: 'bebidas', keys: ['grapette zero'], name: 'Grapette Uva Zero (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['grapette'], name: 'Grapette Uva Normal (lata 350ml)', kcal: 168 },
-{ cat: 'bebidas', keys: ['refrigerante zero', 'refri zero'], name: 'Refrigerante Zero genérico (lata 350ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['refrigerante', 'refri', 'refrigerante normal', 'refri normal', 'refrigerante lata'], name: 'Refrigerante Normal genérico (lata 350ml)', kcal: 150 },
-{ cat: 'bebidas', keys: ['monster zero', 'monster ultra', 'monster zero sugar', 'energetico zero'], name: 'Monster Energy Zero Sugar / Ultra (lata 473ml)', kcal: 10 },
-{ cat: 'bebidas', keys: ['monster mango loco', 'monster normal', 'monster original', 'monster verde', 'monster', 'monster tradicional'], name: 'Monster Energy Tradicional (lata 473ml)', kcal: 210 },
-{ cat: 'bebidas', keys: ['red bull zero', 'redbull zero', 'red bull sugarfree'], name: 'Red Bull Sugarfree (lata 250ml)', kcal: 8 },
-{ cat: 'bebidas', keys: ['red bull', 'redbull', 'red bull normal', 'red bull tradicional'], name: 'Red Bull Tradicional (lata 250ml)', kcal: 112 },
-{ cat: 'bebidas', keys: ['tnt zero', 'tnt energy zero'], name: 'TNT Energy Zero (lata 269ml)', kcal: 5 },
-{ cat: 'bebidas', keys: ['tnt', 'tnt normal', 'tnt energetico'], name: 'TNT Energy Drink Normal (lata 269ml)', kcal: 121 },
-{ cat: 'bebidas', keys: ['baly zero', 'bally zero'], name: 'Baly Energy Zero (lata 250ml)', kcal: 5 },
-{ cat: 'bebidas', keys: ['baly', 'baly normal'], name: 'Baly Energy Drink Normal (lata 250ml)', kcal: 115 },
-{ cat: 'bebidas', keys: ['fusion zero'], name: 'Fusion Energy Zero (lata 250ml)', kcal: 5 },
-{ cat: 'bebidas', keys: ['fusion'], name: 'Fusion Energy Drink Normal (lata 250ml)', kcal: 112 },
-{ cat: 'bebidas', keys: ['gatorade zero', 'powerade zero', 'isotonico zero'], name: 'Gatorade / Powerade Zero (garrafa 500ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['gatorade', 'powerade', 'isotonico', 'isotônico'], name: 'Gatorade sabores diversos (500ml)', kcal: 120 },
-{ cat: 'bebidas', keys: ['del valle zero', 'suco zero', 'suco light', 'kapo zero', 'ades zero'], name: 'Suco / Néctar Zero ou Light (caixa 200ml)', kcal: 10 },
-{ cat: 'bebidas', keys: ['del valle', 'kapo', 'suco de caixinha', 'suco', 'suco de laranja'], name: 'Suco de laranja natural (copo 250ml)', kcal: 112 },
-{ cat: 'bebidas', keys: ['suco integral', 'suco de uva integral'], name: 'Suco de uva integral (copo 200ml)', kcal: 125 },
+{ cat: 'doces', keys: ['milka'], name: 'Chocolate Milka ao Leite (barra 100g)', kcal: 530 },
+{ cat: 'bebidas', keys: ['coca zero', 'coca cola zero', 'coca-cola zero'], name: 'Coca-Cola Zero Açúcar (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['coca', 'coca cola', 'coca-cola'], name: 'Coca-Cola Original Normal (lata 350ml)', kcal: 149 },
+{ cat: 'bebidas', keys: ['pepsi black', 'pepsi zero'], name: 'Pepsi Black Zero Açúcar (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['pepsi'], name: 'Pepsi Original Normal (lata 350ml)', kcal: 147 },
+{ cat: 'bebidas', keys: ['guarana zero', 'guaraná zero'], name: 'Guaraná Antarctica Zero (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['guarana', 'guaraná'], name: 'Guaraná Antarctica Normal (lata 350ml)', kcal: 140 },
+{ cat: 'bebidas', keys: ['sprite zero'], name: 'Sprite Zero (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['sprite'], name: 'Sprite Normal (lata 350ml)', kcal: 140 },
+{ cat: 'bebidas', keys: ['fanta laranja zero', 'fanta zero'], name: 'Fanta Laranja Zero (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['fanta laranja', 'fanta'], name: 'Fanta Laranja Normal (lata 350ml)', kcal: 133 },
+{ cat: 'bebidas', keys: ['h2oh'], name: 'H2OH! Limão / Limoneto (500ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['monster zero', 'monster ultra', 'monster zero sugar'], name: 'Monster Energy Zero Sugar / Ultra (lata 473ml)', kcal: 10 },
+{ cat: 'bebidas', keys: ['monster', 'monster mango loco', 'monster tradicional'], name: 'Monster Energy Tradicional (lata 473ml)', kcal: 210 },
+{ cat: 'bebidas', keys: ['red bull zero', 'redbull zero'], name: 'Red Bull Sugarfree (lata 250ml)', kcal: 8 },
+{ cat: 'bebidas', keys: ['red bull', 'redbull'], name: 'Red Bull Tradicional (lata 250ml)', kcal: 112 },
+{ cat: 'bebidas', keys: ['gatorade zero', 'powerade zero'], name: 'Gatorade / Powerade Zero (garrafa 500ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['gatorade', 'powerade'], name: 'Gatorade sabores diversos (500ml)', kcal: 120 },
+{ cat: 'bebidas', keys: ['suco', 'suco de laranja'], name: 'Suco de laranja natural (copo 250ml)', kcal: 112 },
 { cat: 'bebidas', keys: ['agua de coco', 'água de coco'], name: 'Água de coco (caixinha 200ml)', kcal: 40 },
-{ cat: 'bebidas', keys: ['mate leao zero', 'leao zero', 'cha zero', 'chá zero', 'ice tea zero', 'lipton zero'], name: 'Chá Gelado / Matte Leão / Lipton Zero (340ml)', kcal: 0 },
-{ cat: 'bebidas', keys: ['mate leao', 'matte leao', 'cha gelado', 'chá gelado', 'ice tea', 'lipton'], name: 'Chá Gelado / Matte Leão / Lipton Normal (340ml)', kcal: 85 },
-{ cat: 'bebidas', keys: ['guaravita zero', 'guaraviton zero'], name: 'Guaravita / Guaraviton Zero (copo/garrafa)', kcal: 0 },
-{ cat: 'bebidas', keys: ['guaravita', 'guaraviton'], name: 'Guaravita / Guaraviton Normal (290ml)', kcal: 115 },
-{ cat: 'bebidas', keys: ['cafe sem acucar', 'café sem açúcar', 'cafe preto', 'café preto'], name: 'Café preto sem açúcar (xícara 150ml)', kcal: 3 },
-{ cat: 'bebidas', keys: ['cafe com acucar', 'café com açúcar', 'cafe', 'café'], name: 'Café com açúcar (xícara 150ml)', kcal: 45 },
-{ cat: 'bebidas', keys: ['cappuccino zero', 'capuccino zero'], name: 'Cappuccino Zero Açúcar (xícara 150ml)', kcal: 55 },
-{ cat: 'bebidas', keys: ['cappuccino', 'capuccino'], name: 'Cappuccino tradicional (xícara 150ml)', kcal: 95 },
-{ cat: 'bebidas', keys: ['toddy', 'nescau', 'achocolatado', 'toddynho'], name: 'Achocolatado Nescau / Toddy pronto (caixinha 200ml)', kcal: 145 },
-{ cat: 'bebidas', keys: ['leite', 'copo de leite', 'leite integral'], name: 'Leite integral (copo 200ml)', kcal: 120 },
-{ cat: 'bebidas', keys: ['leite desnatado'], name: 'Leite desnatado (copo 200ml)', kcal: 70 },
-{ cat: 'bebidas', keys: ['yakult'], name: 'Leite fermentado Yakult / Chamyto (1 frasco - 80g)', kcal: 51 },
-{ cat: 'bebidas', keys: ['iogurte zero', 'danone zero'], name: 'Iogurte Zero Açúcar (garrafinha 170g)', kcal: 65 },
-{ cat: 'bebidas', keys: ['iogurte', 'danone'], name: 'Iogurte tradicional (garrafinha 170g)', kcal: 135 },
-{ cat: 'bebidas', keys: ['cerveja zero', 'cerveja sem alcool', 'heineken zero', 'brahma zero', 'budweiser zero'], name: 'Cerveja Zero Álcool (lata 350ml)', kcal: 55 },
-{ cat: 'bebidas', keys: ['cerveja', 'cerveja lata', 'heineken', 'brahma', 'skol', 'amstel'], name: 'Cerveja pilsen normal (lata 350ml)', kcal: 150 },
+{ cat: 'bebidas', keys: ['cafe sem acucar', 'café sem açúcar', 'cafe preto'], name: 'Café preto sem açúcar (xícara 150ml)', kcal: 3 },
+{ cat: 'bebidas', keys: ['cafe', 'café'], name: 'Café com açúcar (xícara 150ml)', kcal: 45 },
+{ cat: 'bebidas', keys: ['leite', 'leite integral'], name: 'Leite integral (copo 200ml)', kcal: 120 },
+{ cat: 'bebidas', keys: ['yopro', 'yo pro'], name: 'YoPRO Danone Bebida Proteica (250ml)', kcal: 145 },
+{ cat: 'bebidas', keys: ['cerveja zero'], name: 'Cerveja Zero Álcool (lata 350ml)', kcal: 55 },
+{ cat: 'bebidas', keys: ['cerveja', 'heineken', 'brahma', 'skol'], name: 'Cerveja pilsen normal (lata 350ml)', kcal: 150 },
 { cat: 'suplementos', keys: ['dux human health', 'dux human health multivitaminico', 'human health multivitaminico', 'dux multivitaminico', 'multivitaminico dux', 'dux nutrition'], name: 'DUX Human Health Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 2000, 'Vitamina E': 10, 'Vitamina K': 65, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
 { cat: 'suplementos', keys: ['vhita magnesio', 'vhita magnésio', 'vhita magnesio quelato trio', 'magnesio quelato trio vhita', 'vhita'], name: 'Vhita Magnésio Quelato Trio (2 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 1.3 } },
 { cat: 'suplementos', keys: ['status verde berberina', 'berberina status verde', 'status verde'], name: 'Status Verde Berberina 500mg (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
 { cat: 'suplementos', keys: ['life one trans resveratrol', 'life one resveratrol', 'trans resveratrol life one', 'life one'], name: 'Life One Trans-Resveratrol (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 45, 'Vitamina E': 10 } },
 { cat: 'suplementos', keys: ['centrum', 'centrum homem', 'centrum mulher', 'multivitaminico centrum', 'polivitaminico centrum'], name: 'Centrum Multivitamínico Homem/Mulher (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina K': 25, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
-{ cat: 'suplementos', keys: ['centrum select', 'centrum 50'], name: 'Centrum Select 50+ (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 600, 'Vitamina E': 15, 'Vitamina K': 30, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 2, 'Vitamina B9 (Folato)': 300, 'Vitamina B12': 6 } },
-{ cat: 'suplementos', keys: ['lavitan', 'lavitan a-z', 'lavitan az', 'multivitaminico lavitan', 'polivitaminico lavitan'], name: 'Lavitan A-Z Original (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B12': 2.4 } },
-{ cat: 'suplementos', keys: ['lavitan mulher', 'lavitan a-z mulher'], name: 'Lavitan A-Z Mulher (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
-{ cat: 'suplementos', keys: ['lavitan mais hair', 'lavitan cabelo', 'lavitan biotina'], name: 'Lavitan Mais Hair / Cabelo e Unhas (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5 } },
-{ cat: 'suplementos', keys: ['pharmaton', 'pharmaton complex', 'multivitaminico pharmaton'], name: 'Pharmaton Complex (1 cáps)', kcal: 5, carbs: 0.2, sugars: 0, fats: 0.4, vitamins: { 'Vitamina A': 800, 'Vitamina C': 60, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina B2 (Riboflavina)': 1.6, 'Vitamina B3 (Niacina)': 18, 'Vitamina B5 (Ác. Pantotênico)': 6, 'Vitamina B6': 2, 'Vitamina B9 (Folato)': 200, 'Vitamina B12': 1 } },
-{ cat: 'suplementos', keys: ['pharmaton vitality', 'pharmaton energia'], name: 'Pharmaton Vitality (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 800, 'Vitamina C': 80, 'Vitamina D (Sol)': 200, 'Vitamina E': 12, 'Vitamina B2 (Riboflavina)': 1.4, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 6, 'Vitamina B6': 1.4, 'Vitamina B9 (Folato)': 200, 'Vitamina B12': 2.5 } },
-{ cat: 'suplementos', keys: ['growth multivitaminico', 'multivitaminico growth', 'growth vitaminas'], name: 'Growth Supplements Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina K': 65, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
-{ cat: 'suplementos', keys: ['integralmedica multivitaminico', 'multivitaminico integralmedica', 'vita pure integralmedica'], name: 'Integralmédica Vita Pure Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
-{ cat: 'suplementos', keys: ['max titanium multivitaminico', 'multivitaminico max titanium', 'multi max'], name: 'Max Titanium Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
-{ cat: 'suplementos', keys: ['vitafor multivitaminico', 'multivitaminico vitafor', 'multi vitafor'], name: 'Vitafor MultiVit (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 2000, 'Vitamina E': 10, 'Vitamina K': 65, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
-{ cat: 'suplementos', keys: ['essential nutrition multivitaminico', 'multivitaminico essential', 'daily essential'], name: 'Essential Nutrition Daily Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 2000, 'Vitamina E': 15, 'Vitamina K': 120, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.7, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
-{ cat: 'suplementos', keys: ['puravida multivitaminico', 'puravida alpha', 'puravida one', 'multivitaminico puravida'], name: 'Puravida Alpha / One Multivitamínico (2 cáps)', kcal: 10, carbs: 0, sugars: 0, fats: 1.0, vitamins: { 'Vitamina A': 800, 'Vitamina C': 100, 'Vitamina D (Sol)': 2000, 'Vitamina E': 15, 'Vitamina K': 120, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.7, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
-{ cat: 'suplementos', keys: ['sundown multivitaminico', 'sundown a-z', 'sundown naturals'], name: 'Sundown Naturals Multivitamínico A-Z (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 750, 'Vitamina C': 60, 'Vitamina D (Sol)': 400, 'Vitamina E': 13.5, 'Vitamina K': 25, 'Vitamina B2 (Riboflavina)': 1.7, 'Vitamina B3 (Niacina)': 20, 'Vitamina B5 (Ác. Pantotênico)': 10, 'Vitamina B6': 2, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 6 } },
-{ cat: 'suplementos', keys: ['catarinense multivitaminico', 'polivitaminico catarinense', 'catarinense a-z'], name: 'Catarinense Pharma Polivitamínico A-Z (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina K': 65, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
-{ cat: 'suplementos', keys: ['belt nutrition', 'belt +23', 'bariatrica multivitaminico'], name: 'Belt Nutrition +23 Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 900, 'Vitamina C': 90, 'Vitamina D (Sol)': 2000, 'Vitamina E': 15, 'Vitamina K': 120, 'Vitamina B2 (Riboflavina)': 2.6, 'Vitamina B3 (Niacina)': 20, 'Vitamina B5 (Ác. Pantotênico)': 10, 'Vitamina B6': 3.4, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
-{ cat: 'suplementos', keys: ['vitergan', 'vitergan zinco', 'vitergan master'], name: 'Vitergan Zinco / Master (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 900, 'Vitamina C': 90, 'Vitamina E': 15 } },
-{ cat: 'suplementos', keys: ['omega 3 catarinense', 'ômega 3 catarinense', 'catarinense omega 3'], name: 'Ômega 3 Catarinense Pharma 1000mg (3 cáps - 540mg EPA / 360mg DHA)', kcal: 27, carbs: 0, sugars: 0, fats: 3.0, vitamins: {} },
-{ cat: 'suplementos', keys: ['omega 3 catarinense 1 caps', 'catarinense omega 3 1000mg'], name: 'Ômega 3 Catarinense Pharma 1000mg (1 cáps - 180mg EPA / 120mg DHA)', kcal: 9, carbs: 0, sugars: 0, fats: 1.0, vitamins: {} },
-{ cat: 'suplementos', keys: ['omegafor', 'omegafor plus', 'omega 3 vitafor', 'ômega 3 vitafor'], name: 'Ômega 3 Vitafor Omegafor Plus (3 cáps - 990mg EPA / 660mg DHA)', kcal: 27, carbs: 0, sugars: 0, fats: 3.0, vitamins: {} },
-{ cat: 'suplementos', keys: ['super omega 3 essential', 'omega 3 essential', 'ômega 3 essential', 'essential super omega'], name: 'Ômega 3 Essential Nutrition Super TG (2 cáps - 720mg EPA / 480mg DHA)', kcal: 18, carbs: 0, sugars: 0, fats: 2.0, vitamins: { 'Vitamina E': 10 } },
-{ cat: 'suplementos', keys: ['omega 3 growth', 'ômega 3 growth', 'growth omega 3'], name: 'Ômega 3 Growth Supplements (2 cáps - 360mg EPA / 240mg DHA)', kcal: 18, carbs: 0, sugars: 0, fats: 2.0, vitamins: { 'Vitamina E': 10 } },
-{ cat: 'suplementos', keys: ['omega 3 ultra growth', 'growth omega 3 ultra'], name: 'Ômega 3 Growth Ultra Concentrado (2 cáps - 1080mg EPA / 720mg DHA)', kcal: 20, carbs: 0, sugars: 0, fats: 2.2, vitamins: { 'Vitamina E': 10 } },
-{ cat: 'suplementos', keys: ['omega 3 sundown', 'ômega 3 sundown', 'sundown fish oil'], name: 'Ômega 3 Sundown Naturals Fish Oil 1000mg (2 cáps - 360mg EPA / 240mg DHA)', kcal: 20, carbs: 0, sugars: 0, fats: 2.0, vitamins: {} },
-{ cat: 'suplementos', keys: ['omega 3 puravida', 'ômega 3 puravida', 'bio omega 3 puravida'], name: 'Ômega 3 Puravida Bio DHA/EPA (2 cáps - 660mg EPA / 440mg DHA)', kcal: 18, carbs: 0, sugars: 0, fats: 2.0, vitamins: { 'Vitamina E': 10 } },
-{ cat: 'suplementos', keys: ['omega 3 equaliv', 'ômega 3 equaliv', 'equaliv omega 3'], name: 'Ômega 3 Equaliv (2 cáps - 540mg EPA / 360mg DHA)', kcal: 18, carbs: 0, sugars: 0, fats: 2.0, vitamins: {} },
-{ cat: 'suplementos', keys: ['omega 3 dux', 'ômega 3 dux', 'dux fish oil'], name: 'Ômega 3 DUX Nutrition Fish Oil (2 cáps - 660mg EPA / 440mg DHA)', kcal: 20, carbs: 0, sugars: 0, fats: 2.0, vitamins: { 'Vitamina E': 10 } },
-{ cat: 'suplementos', keys: ['omega 3 max titanium', 'ômega 3 max titanium', 'omega 3 integralmedica', 'ômega 3 integralmedica'], name: 'Ômega 3 Max Titanium / Integralmédica (3 cáps - 540mg EPA / 360mg DHA)', kcal: 27, carbs: 0, sugars: 0, fats: 3.0, vitamins: {} },
-{ cat: 'suplementos', keys: ['omega 3 lavitan', 'ômega 3 lavitan', 'lavitan omega 3'], name: 'Ômega 3 Lavitan 1000mg (2 cáps - 360mg EPA / 240mg DHA)', kcal: 18, carbs: 0, sugars: 0, fats: 2.0, vitamins: {} },
-{ cat: 'suplementos', keys: ['omega 3', 'ômega 3', 'oleo de peixe'], name: 'Ômega 3 Óleo de Peixe Genérico (2 cáps - 2g)', kcal: 18, carbs: 0, sugars: 0, fats: 2.0, vitamins: {} },
-{ cat: 'suplementos', keys: ['targifor', 'targifor c', 'aspartato de arginina'], name: 'Targifor C Efervescente Sanofi (1 comp)', kcal: 8, carbs: 1.5, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000 } },
-{ cat: 'suplementos', keys: ['redoxon', 'redoxon 1g', 'redoxon 1000mg'], name: 'Redoxon Vitamina C 1g Bayer (1 comp eferv.)', kcal: 8, carbs: 1.5, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000 } },
-{ cat: 'suplementos', keys: ['redoxon tripla acao', 'redoxon tripla'], name: 'Redoxon Tripla Ação Vit. C 1g + D + Zinco (1 comp)', kcal: 8, carbs: 1.5, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000, 'Vitamina D (Sol)': 400 } },
-{ cat: 'suplementos', keys: ['cewin', 'cewin 500mg', 'vitamina c 500mg', 'acido ascorbico 500mg'], name: 'Cewin Sanofi Vitamina C 500mg (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 500 } },
-{ cat: 'suplementos', keys: ['bio-c', 'bioc', 'bio c 1g'], name: 'Bio-C 1g União Química Vitamina C (1 comp)', kcal: 8, carbs: 1.5, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000 } },
-{ cat: 'suplementos', keys: ['vitamina c sundown', 'sundown vitamina c 1000', 'sundown c 1000'], name: 'Vitamina C Sundown Naturals 1000mg (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000 } },
-{ cat: 'suplementos', keys: ['vitamina c vitafor', 'vitafor vitamina c', 'vitamina c growth', 'growth vitamina c'], name: 'Vitamina C Vitafor / Growth 500mg (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 500 } },
-{ cat: 'suplementos', keys: ['vitamina c 1000mg', 'vitamina c 1g', 'energil c'], name: 'Vitamina C 1000mg / 1g Genérica (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000 } },
-{ cat: 'suplementos', keys: ['addera d3 1000', 'depura 1000', 'vitamina d 1000ui', 'vitamina d3 1000ui'], name: 'Vitamina D3 1.000 UI Addera / Depura (1 comp)', kcal: 2, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 1000 } },
-{ cat: 'suplementos', keys: ['addera d3 2000', 'depura 2000', 'dosse 2000', 'vitamina d 2000ui', 'vitamina d3 2000ui'], name: 'Vitamina D3 2.000 UI Addera / Doss / Depura (1 cáps)', kcal: 2, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 2000 } },
-{ cat: 'suplementos', keys: ['vitamina d3 growth', 'growth vitamina d3', 'vitamina d3 catarinense', 'catarinense vitamina d3', 'vitamina d3 sundown', 'sundown vitamina d3'], name: 'Vitamina D3 2.000 UI Growth / Catarinense / Sundown (1 cáps)', kcal: 2, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 2000 } },
-{ cat: 'suplementos', keys: ['addera d3 5000', 'dosse 5000', 'vitamina d 5000ui', 'vitamina d3 5000ui'], name: 'Vitamina D3 5.000 UI Addera / Doss (1 cáps)', kcal: 3, carbs: 0, sugars: 0, fats: 0.3, vitamins: { 'Vitamina D (Sol)': 5000 } },
-{ cat: 'suplementos', keys: ['addera d3 7000', 'dosse 7000', 'vitamina d 7000ui', 'vitamina d3 7000ui'], name: 'Vitamina D3 7.000 UI Semanal Addera / Doss (1 cáps)', kcal: 3, carbs: 0, sugars: 0, fats: 0.3, vitamins: { 'Vitamina D (Sol)': 7000 } },
-{ cat: 'suplementos', keys: ['addera d3 10000', 'vitamina d 10000ui', 'vitamina d3 10000ui'], name: 'Vitamina D3 10.000 UI Addera (1 cáps)', kcal: 3, carbs: 0, sugars: 0, fats: 0.3, vitamins: { 'Vitamina D (Sol)': 10000 } },
-{ cat: 'suplementos', keys: ['addera d3 50000', 'vitamina d 50000ui', 'vitamina d3 50000ui'], name: 'Vitamina D3 50.000 UI Dose Única Addera (1 cáps)', kcal: 5, carbs: 0, sugars: 0, fats: 0.5, vitamins: { 'Vitamina D (Sol)': 50000 } },
-{ cat: 'suplementos', keys: ['vitamina d3 k2 vitafor', 'vitafor d3 k2', 'vitamina d3 k2 essential', 'essential d3 k2', 'vitamina d3 k2', 'd3 k2'], name: 'Vitamina D3 2.000 UI + K2 MK-7 Vitafor / Essential (1 cáps)', kcal: 2, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 2000, 'Vitamina K': 120 } },
-{ cat: 'suplementos', keys: ['vitamina k2', 'k2 mk7', 'menaquinona', 'vitafor k2'], name: 'Vitamina K2 MK-7 120mcg Vitafor / Puravida (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina K': 120 } },
-{ cat: 'suplementos', keys: ['beneroc', 'complexo b bayer'], name: 'Beneroc Complexo B Bayer (1 drágea)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B2 (Riboflavina)': 2, 'Vitamina B3 (Niacina)': 20, 'Vitamina B5 (Ác. Pantotênico)': 3, 'Vitamina B6': 2 } },
-{ cat: 'suplementos', keys: ['complexo b', 'complexo b ems', 'complexo b medquimica', 'complexo b neo quimica', 'complexo b catarinense'], name: 'Complexo B EMS / Neo Química / Catarinense (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B2 (Riboflavina)': 2.6, 'Vitamina B3 (Niacina)': 20, 'Vitamina B5 (Ác. Pantotênico)': 10, 'Vitamina B6': 4, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
-{ cat: 'suplementos', keys: ['citoneurin', 'citoneurin 5000', 'dexalgen'], name: 'Citoneurin 5000 Merck (B1 + B6 + B12 - 1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 100, 'Vitamina B12': 5000 } },
-{ cat: 'suplementos', keys: ['neurobion', 'etanerv'], name: 'Neurobion P&G (B1 + B6 + B12 - 1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 50, 'Vitamina B12': 1000 } },
-{ cat: 'suplementos', keys: ['vitamina b12 vitafor', 'vitafor b12', 'vitamina b12 growth', 'growth b12', 'vitamina b12 puravida', 'puravida b12'], name: 'Vitamina B12 Metilcobalamina 9,9mcg Vitafor / Growth / Puravida (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B12': 9.9 } },
-{ cat: 'suplementos', keys: ['vitamina b12 1000', 'metilcobalamina 1000', 'b12 1000mcg', 'essential methyl b12', 'sundown b12'], name: 'Vitamina B12 1.000mcg Sublingual Essential / Sundown (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B12': 1000 } },
-{ cat: 'suplementos', keys: ['vitamina b12', 'metilcobalamina', 'cianocobalamina', 'b12 9.9mcg', 'b12 9,9mcg'], name: 'Vitamina B12 9,9mcg Genérica (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B12': 9.9 } },
-{ cat: 'suplementos', keys: ['acido folico', 'metilfolato', 'vitamina b9', 'dtn-fol', 'endofolin', 'ofolin'], name: 'Ácido Fólico / Metilfolato 400mcg Endofolin / Ofolato (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B9 (Folato)': 400 } },
-{ cat: 'suplementos', keys: ['magnesio dimalato', 'magnesio b6', 'triplo magnesio', 'magnesio treonato', 'magnesio quelato', 'magnesio vitafor', 'magnesio growth', 'magnesio puravida'], name: 'Magnésio + Vitamina B6 Vitafor / Growth / Puravida (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 1.7 } },
-{ cat: 'suplementos', keys: ['vitamina e 400', 'vitamina e 400ui', 'ephyna', 'sundown vitamina e', 'vitamina e'], name: 'Vitamina E 400 UI / 268mg Ephyna / Sundown (1 cáps)', kcal: 4, carbs: 0, sugars: 0, fats: 0.4, vitamins: { 'Vitamina E': 268 } },
-{ cat: 'suplementos', keys: ['vitamina a', 'retinol', 'arovit'], name: 'Vitamina A 900mcg / 3.000 UI Arovit (1 cáps)', kcal: 2, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina A': 900 } },
-{ cat: 'suplementos', keys: ['curcuma vitafor', 'vitafor curcuma', 'curcuma plus vitafor'], name: 'Cúrcuma Plus Vitafor (1 cáps)', kcal: 2, carbs: 0.4, sugars: 0, fats: 0, vitamins: { 'Vitamina B12': 2.4, 'Vitamina E': 10 } },
-{ cat: 'suplementos', keys: ['curcuma growth', 'growth curcuma', 'curcuma puravida', 'curcuma', 'cúrcuma', 'curcumina'], name: 'Cúrcuma / Curcumina + Piperina Growth / Puravida (1 cáps)', kcal: 2, carbs: 0.4, sugars: 0, fats: 0, vitamins: { 'Vitamina E': 5 } },
-{ cat: 'suplementos', keys: ['resveratrol', 'trans-resveratrol', 'trans resveratrol', 'resveratrol vitafor', 'resveratrol puravida'], name: 'Trans-Resveratrol Vitafor / Puravida (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 45, 'Vitamina E': 10 } },
-{ cat: 'suplementos', keys: ['coenzima q10', 'coq10', 'ubiquinol', 'coq10 vitafor', 'coq10 essential', 'coq10 puravida'], name: 'Coenzima Q10 100mg Vitafor / Essential / Puravida (1 cáps)', kcal: 5, carbs: 0, sugars: 0, fats: 0.5, vitamins: { 'Vitamina E': 10 } },
-{ cat: 'suplementos', keys: ['propolis', 'própolis', 'propolis verde', 'propolis vitafor', 'propolis apis flora'], name: 'Extrato de Própolis Verde Apis Flora / Vitafor (30 gotas / 1 cáps)', kcal: 5, carbs: 1.0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 15 } },
-{ cat: 'suplementos', keys: ['spirulina', 'espirulina', 'chlorella', 'clorela'], name: 'Spirulina / Chlorella 1000mg (2 comp)', kcal: 8, carbs: 0.5, sugars: 0, fats: 0.1, vitamins: { 'Vitamina A': 150, 'Vitamina B2 (Riboflavina)': 0.2, 'Vitamina B12': 1.5 } },
-{ cat: 'suplementos', keys: ['colageno verisol', 'colágeno verisol', 'colageno hidrolisado', 'naara', 'sanavita colageno'], name: 'Colágeno Hidrolisado + Vit. C Sanavita / Naära (1 dose 10g)', kcal: 36, carbs: 0.5, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 45, 'Vitamina E': 10, 'Vitamina B6': 1.3 } },
-{ cat: 'suplementos', keys: ['zinco quelato', 'zinco vitamina c', 'imunidade vitafor', 'imunomult'], name: 'Zinco Quelato + Vitamina C + D3 Imunidade (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 250, 'Vitamina D (Sol)': 1000 } },
-{ cat: 'suplementos', keys: ['creatina growth', 'creatina integralmedica', 'creatina max titanium', 'creatina dux', 'creatina vitafor', 'creatina soldier', 'creatina'], name: 'Creatina Monohidratada Growth / Max / Integralmédica / DUX (3g - 1 scoop)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
-{ cat: 'suplementos', keys: ['whey growth', 'whey concentrado growth'], name: 'Whey Protein Concentrado Growth (30g - 1 scoop)', kcal: 120, carbs: 4.5, sugars: 3.0, fats: 1.8, vitamins: { 'Vitamina B2 (Riboflavina)': 0.4, 'Vitamina B12': 0.8 } },
-{ cat: 'suplementos', keys: ['whey max titanium', '100% whey max', 'whey integralmedica', '100% pure whey', 'whey dux', 'whey concentrado', 'whey c/ agua', 'whey com agua'], name: 'Whey Protein Concentrado Max / Integralmédica / DUX (30g - 1 scoop)', kcal: 122, carbs: 5.0, sugars: 3.2, fats: 1.9, vitamins: { 'Vitamina B2 (Riboflavina)': 0.4, 'Vitamina B12': 0.8 } },
-{ cat: 'bebidas', keys: ['yopro', 'yo pro', 'yopro proteico', 'bebida lactea proteica'], name: 'YoPRO Danone Bebida Proteica (250ml)', kcal: 145, carbs: 10.0, sugars: 9.0, fats: 1.5, vitamins: { 'Vitamina B2 (Riboflavina)': 0.5, 'Vitamina B12': 1.2 } },
-{ cat: 'suplementos', keys: ['whey isolado', 'iso whey', 'whey iso', 'isofort vitafor', 'iso triple zero'], name: 'Whey Protein Isolado Isofort / Integralmédica / Growth (30g - 1 scoop)', kcal: 108, carbs: 1.0, sugars: 0.5, fats: 0.5, vitamins: { 'Vitamina B12': 0.7 } },
-{ cat: 'suplementos', keys: ['hipercalorico', 'mass gainer', 'sinister mass', 'nutri whey', 'big mass'], name: 'Hipercalórico / Mass Gainer Integralmédica / Max (120g)', kcal: 455, carbs: 88.0, sugars: 22.0, fats: 3.5, vitamins: { 'Vitamina C': 22, 'Vitamina B3 (Niacina)': 8, 'Vitamina B6': 0.8, 'Vitamina B12': 1.2 } },
-{ cat: 'suplementos', keys: ['pre treino', 'pré treino', 'horus', 'evora', 'haze', 'psychotic', 'panic adaptogen'], name: 'Pré-Treino Hórus Max / Évora Darkness / Haze Growth (1 dose 5g)', kcal: 12, carbs: 2.5, sugars: 0, fats: 0, vitamins: { 'Vitamina B3 (Niacina)': 16, 'Vitamina B6': 1.3, 'Vitamina B12': 2.4 } },
-{ cat: 'suplementos', keys: ['glutamina', 'l-glutamina', 'glutamina vitafor', 'glutamina growth'], name: 'L-Glutamina Vitafor / Growth (5g - 1 scoop)', kcal: 20, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
-{ cat: 'suplementos', keys: ['melatonina', 'melatonina gotas', 'melatonina comp', 'melatonina vitafor', 'melatonina growth'], name: 'Melatonina 0,21mg Vitafor / Growth / Lavitan (1 comp / gota)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 1.3 } },
-{ cat: 'suplementos', keys: ['combiron', 'noripurum', 'neutrofer', 'sulfato ferroso'], name: 'Suplemento de Ferro + Ác. Fólico Combiron / Neutrofer / Noripurum (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 2.4, 'Vitamina C': 45 } },
-{ cat: 'suplementos', keys: ['os-cal', 'oscal', 'caltrate', 'calcio d3', 'cálcio d3'], name: 'Cálcio + Vitamina D3 OS-Cal D / Caltrate (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina D (Sol)': 400 } },
-{ cat: 'suplementos', keys: ['benegrip', 'resfenol', 'cimegripe', 'coristina'], name: 'Antigripal com Vitamina C Benegrip / Cimegripe / Resfenol (1 dose)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 100 } },
-{ cat: 'suplementos', keys: ['engov', 'epocler', 'xantinon'], name: 'Hepatoprotetor / Ressaca Epocler / Xantinon / Engov (1 dose)', kcal: 4, carbs: 0.8, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 1.3, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['lavitan', 'lavitan a-z', 'lavitan az', 'multivitaminico lavitan'], name: 'Lavitan A-Z Original (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['pharmaton', 'pharmaton complex'], name: 'Pharmaton Complex (1 cáps)', kcal: 5, carbs: 0.2, sugars: 0, fats: 0.4, vitamins: { 'Vitamina A': 800, 'Vitamina C': 60, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina B2 (Riboflavina)': 1.6, 'Vitamina B3 (Niacina)': 18, 'Vitamina B5 (Ác. Pantotênico)': 6, 'Vitamina B6': 2, 'Vitamina B9 (Folato)': 200, 'Vitamina B12': 1 } },
+{ cat: 'suplementos', keys: ['growth multivitaminico', 'multivitaminico growth'], name: 'Growth Supplements Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina K': 65, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['vitafor multivitaminico', 'multi vitafor'], name: 'Vitafor MultiVit (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 2000, 'Vitamina E': 10, 'Vitamina K': 65, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['essential nutrition multivitaminico', 'daily essential'], name: 'Essential Nutrition Daily Multivitamínico (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 2000, 'Vitamina E': 15, 'Vitamina K': 120, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.7, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['omega 3 catarinense', 'ômega 3 catarinense'], name: 'Ômega 3 Catarinense Pharma 1000mg (3 cáps - 540mg EPA / 360mg DHA)', kcal: 27, carbs: 0, sugars: 0, fats: 3.0, vitamins: {} },
+{ cat: 'suplementos', keys: ['omegafor', 'omega 3 vitafor'], name: 'Ômega 3 Vitafor Omegafor Plus (3 cáps - 990mg EPA / 660mg DHA)', kcal: 27, carbs: 0, sugars: 0, fats: 3.0, vitamins: {} },
+{ cat: 'suplementos', keys: ['super omega 3 essential', 'omega 3 essential'], name: 'Ômega 3 Essential Nutrition Super TG (2 cáps - 720mg EPA / 480mg DHA)', kcal: 18, carbs: 0, sugars: 0, fats: 2.0, vitamins: { 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['omega 3 growth', 'omega 3', 'ômega 3'], name: 'Ômega 3 Growth Supplements (2 cáps - 360mg EPA / 240mg DHA)', kcal: 18, carbs: 0, sugars: 0, fats: 2.0, vitamins: { 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['redoxon', 'vitamina c 1000mg', 'vitamina c 1g'], name: 'Redoxon Vitamina C 1g Bayer (1 comp eferv.)', kcal: 8, carbs: 1.5, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000 } },
+{ cat: 'suplementos', keys: ['cewin', 'vitamina c 500mg'], name: 'Cewin Sanofi Vitamina C 500mg (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 500 } },
+{ cat: 'suplementos', keys: ['addera d3 2000', 'vitamina d 2000ui', 'vitamina d3 2000ui'], name: 'Vitamina D3 2.000 UI Addera / Doss / Depura (1 cáps)', kcal: 2, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 2000 } },
+{ cat: 'suplementos', keys: ['addera d3 5000', 'vitamina d 5000ui', 'vitamina d3 5000ui'], name: 'Vitamina D3 5.000 UI Addera / Doss (1 cáps)', kcal: 3, carbs: 0, sugars: 0, fats: 0.3, vitamins: { 'Vitamina D (Sol)': 5000 } },
+{ cat: 'suplementos', keys: ['vitamina d3 k2', 'd3 k2'], name: 'Vitamina D3 2.000 UI + K2 MK-7 Vitafor / Essential (1 cáps)', kcal: 2, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 2000, 'Vitamina K': 120 } },
+{ cat: 'suplementos', keys: ['complexo b', 'beneroc'], name: 'Complexo B EMS / Neo Química / Catarinense (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B2 (Riboflavina)': 2.6, 'Vitamina B3 (Niacina)': 20, 'Vitamina B5 (Ác. Pantotênico)': 10, 'Vitamina B6': 4, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['citoneurin', 'citoneurin 5000'], name: 'Citoneurin 5000 Merck (B1 + B6 + B12 - 1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 100, 'Vitamina B12': 5000 } },
+{ cat: 'suplementos', keys: ['curcuma', 'cúrcuma', 'curcuma vitafor'], name: 'Cúrcuma Plus Vitafor (1 cáps)', kcal: 2, carbs: 0.4, sugars: 0, fats: 0, vitamins: { 'Vitamina B12': 2.4, 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['resveratrol', 'trans-resveratrol', 'trans resveratrol'], name: 'Trans-Resveratrol Vitafor / Puravida (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 45, 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['coenzima q10', 'coq10'], name: 'Coenzima Q10 100mg Vitafor / Essential (1 cáps)', kcal: 5, carbs: 0, sugars: 0, fats: 0.5, vitamins: { 'Vitamina E': 10 } },
 { cat: 'suplementos', keys: ['berberina', 'berberina 500mg'], name: 'Berberina 500mg (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
-{ cat: 'suplementos', keys: ['picolinato de cromo', 'cromo quelato', 'cromo growth', 'cromo vitafor'], name: 'Picolinato de Cromo 250mcg Growth / Vitafor (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
-{ cat: 'suplementos', keys: ['nac', 'n-acetilcisteina', 'acetilcisteina', 'nac vitafor', 'nac growth'], name: 'NAC N-Acetilcisteína 600mg Vitafor / Growth (1 cáps)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
-{ cat: 'suplementos', keys: ['supradyn', 'supradyn ativa', 'bayer supradyn'], name: 'Supradyn Ativa Bayer Multivitamínico (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 800, 'Vitamina C': 80, 'Vitamina D (Sol)': 200, 'Vitamina E': 12, 'Vitamina K': 25, 'Vitamina B2 (Riboflavina)': 1.4, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 6, 'Vitamina B6': 1.4, 'Vitamina B9 (Folato)': 200, 'Vitamina B12': 2.5 } },
-{ cat: 'suplementos', keys: ['gerovital', 'ems gerovital'], name: 'Gerovital EMS Polivitamínico + Ginseng (1 cáps)', kcal: 4, carbs: 0.2, sugars: 0, fats: 0.3, vitamins: { 'Vitamina A': 600, 'Vitamina C': 60, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina B2 (Riboflavina)': 1.6, 'Vitamina B3 (Niacina)': 18, 'Vitamina B5 (Ác. Pantotênico)': 6, 'Vitamina B6': 2, 'Vitamina B9 (Folato)': 200, 'Vitamina B12': 1 } },
-{ cat: 'suplementos', keys: ['omega 3 maxinutri', 'maxinutri omega 3', 'ômega 3 maxinutri'], name: 'Ômega 3 Maxinutri 1000mg (2 cáps - 360mg EPA / 240mg DHA)', kcal: 18, carbs: 0, sugars: 0, fats: 2.0, vitamins: {} },
-{ cat: 'suplementos', keys: ['omega 3 sidney oliveira', 'sidney oliveira omega 3', 'ômega 3 sidney oliveira'], name: 'Ômega 3 Sidney Oliveira 1000mg (2 cáps - 360mg EPA / 240mg DHA)', kcal: 18, carbs: 0, sugars: 0, fats: 2.0, vitamins: {} },
-{ cat: 'suplementos', keys: ['one a day', 'bayer one a day'], name: 'Bayer One A Day Multivitamínico (1 comp)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 60, 'Vitamina D (Sol)': 400, 'Vitamina E': 13.5, 'Vitamina K': 25, 'Vitamina B2 (Riboflavina)': 1.7, 'Vitamina B3 (Niacina)': 20, 'Vitamina B5 (Ác. Pantotênico)': 10, 'Vitamina B6': 2, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 6 } },
-{ cat: 'suplementos', keys: ['barra de proteina', 'barrinha proteica', 'protein bar', 'nuts bar', 'bold bar'], name: 'Barra de Proteína Bold / Growth / Integralmédica (60g)', kcal: 210, carbs: 16.0, sugars: 2.5, fats: 7.5, vitamins: { 'Vitamina B6': 0.6, 'Vitamina B12': 1.0 } }
+{ cat: 'suplementos', keys: ['creatina'], name: 'Creatina Monohidratada Growth / Max / DUX (3g - 1 scoop)', kcal: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['whey', 'whey protein'], name: 'Whey Protein Concentrado Growth / DUX (30g - 1 scoop)', kcal: 120, carbs: 4.5, sugars: 3.0, fats: 1.8, vitamins: { 'Vitamina B2 (Riboflavina)': 0.4, 'Vitamina B12': 0.8 } }
 ];
 const QUICK_CHIPS_BY_CAT = {
 refeicoes: [
@@ -3304,130 +2826,66 @@ refeicoes: [
 { label: 'Frango Grelhado (150g)', kcal: 240 },
 { label: 'Sobrecoxa s/ Pele (100g)', kcal: 233 },
 { label: 'Tulipa AirFryer (150g)', kcal: 330 },
-{ label: 'Coração Frango (100g)', kcal: 207 },
 { label: 'Bife Grelhado (120g)', kcal: 250 },
 { label: 'Bife Ancho (150g)', kcal: 345 },
 { label: 'Contrafilé (100g)', kcal: 278 },
-{ label: 'Alcatra (100g)', kcal: 241 },
-{ label: 'Patinho Moído (100g)', kcal: 219 },
 { label: 'Picanha Assada (150g)', kcal: 360 },
 { label: 'Costela no Bafo (150g)', kcal: 455 },
 { label: 'Costelinha Porco (150g)', kcal: 425 },
-{ label: 'Torresmo (100g)', kcal: 540 },
-{ label: 'Linguiça Toscana (80g)', kcal: 240 },
 { label: 'Tilápia (100g)', kcal: 128 },
 { label: 'Salmão Grelhado (150g)', kcal: 312 },
-{ label: 'Merluza Empanada (100g)', kcal: 245 },
 { label: 'Ovo Mexido (2 un)', kcal: 180 },
 { label: 'Omelete c/ Queijo', kcal: 245 },
-{ label: 'Mandioca Cozida (100g)', kcal: 125 },
-{ label: 'Mandioca AirFryer (100g)', kcal: 230 },
-{ label: 'Purê Batata (100g)', kcal: 115 },
 { label: 'Batata AirFryer (150g)', kcal: 140 },
-{ label: 'Batata Rústica (150g)', kcal: 185 },
 { label: 'Batata Frita (150g)', kcal: 410 },
 { label: 'Espaguete (100g)', kcal: 157 },
-{ label: 'Macarrão Bolonhesa (100g)', kcal: 165 },
 { label: 'Lasanha (1 fatia)', kcal: 310 },
 { label: 'Strogonoff (200g)', kcal: 340 },
-{ label: 'Miojo (1 pct)', kcal: 375 },
 { label: 'Pão Francês (1 un)', kcal: 135 },
-{ label: 'Pão na Chapa', kcal: 205 },
-{ label: 'Pão com Ovo', kcal: 235 },
-{ label: 'Tapioca c/ Manteiga', kcal: 215 },
-{ label: 'Pão de Queijo Médio', kcal: 165 },
-{ label: 'Esfiha Carne (1 un)', kcal: 175 },
-{ label: 'Coxinha Média', kcal: 285 },
-{ label: 'Pastel Carne/Queijo', kcal: 310 },
-{ label: 'Pizza Calabresa (1 fatia)', kcal: 310 },
-{ label: 'Hambúrguer Artesanal', kcal: 620 },
-{ label: 'Farofa (1 colher)', kcal: 60 },
-{ label: 'Manteiga (1 colher)', kcal: 72 }
+{ label: 'Pão de Queijo Médio', kcal: 165 }
 ],
 frutas: [
 { label: 'Banana Nanica (90g)', kcal: 83 },
 { label: 'Banana Prata (70g)', kcal: 68 },
-{ label: 'Banana Maçã (65g)', kcal: 62 },
 { label: 'Maçã Fuji/Gala (130g)', kcal: 72 },
-{ label: 'Maçã Verde (130g)', kcal: 68 },
 { label: 'Manga Palmer/Tommy', kcal: 60 },
-{ label: 'Manga Espada (140g)', kcal: 84 },
 { label: 'Mamão Formosa (100g)', kcal: 45 },
-{ label: 'Mamão Papaia (1/2 un)', kcal: 60 },
 { label: 'Melancia (200g)', kcal: 60 },
-{ label: 'Melão (150g)', kcal: 44 },
 { label: 'Abacaxi Pérola (100g)', kcal: 48 },
 { label: 'Laranja Pera (140g)', kcal: 65 },
-{ label: 'Laranja Lima (140g)', kcal: 62 },
-{ label: 'Mexerica/Tangerina', kcal: 48 },
-{ label: 'Tangerina Ponkan (150g)', kcal: 72 },
 { label: 'Uva s/ Semente (100g)', kcal: 69 },
 { label: 'Morango (100g)', kcal: 32 },
-{ label: 'Pera (130g)', kcal: 74 },
-{ label: 'Goiaba Vermelha (100g)', kcal: 54 },
-{ label: 'Kiwi (75g)', kcal: 46 },
-{ label: 'Pitaya (100g)', kcal: 50 },
-{ label: 'Jabuticaba (100g)', kcal: 58 },
 { label: 'Abacate (100g)', kcal: 160 },
-{ label: 'Coco Fresco (50g)', kcal: 177 },
-{ label: 'Castanha Caju (30g)', kcal: 172 },
-{ label: 'Amendoim (30g)', kcal: 176 }
+{ label: 'Castanha Caju (30g)', kcal: 172 }
 ],
 doces: [
 { label: 'Brigadeiro (25g)', kcal: 95 },
-{ label: 'Beijinho (25g)', kcal: 92 },
 { label: 'Doce de Leite (20g)', kcal: 63 },
 { label: 'Paçoca Rolha (15g)', kcal: 75 },
-{ label: 'Pé de Moleque (20g)', kcal: 98 },
 { label: 'Choc. ao Leite (25g)', kcal: 134 },
-{ label: 'Choc. Meio Amargo (25g)', kcal: 138 },
-{ label: 'Choc. Branco (25g)', kcal: 136 },
 { label: 'Bis ao Leite (1 un)', kcal: 38 },
-{ label: 'Bis Caixa (100g)', kcal: 536 },
-{ label: 'Bis Oreo Caixa (100g)', kcal: 532 },
 { label: 'Sonho de Valsa (1 un)', kcal: 108 },
 { label: 'Ouro Branco (1 un)', kcal: 108 },
 { label: 'Pudim (100g)', kcal: 215 },
-{ label: 'Pavê Chocolate (120g)', kcal: 315 },
-{ label: 'Bolo Cenoura Cob.', kcal: 295 },
-{ label: 'Bolo Choc. Simples', kcal: 270 },
 { label: 'Sorvete 1 Bola (60g)', kcal: 125 },
-{ label: 'Sorvete 2 Bolas (120g)', kcal: 250 },
-{ label: 'Magnum (1 un)', kcal: 250 },
 { label: 'Açaí Puro (200ml)', kcal: 220 },
-{ label: 'Açaí Completo (300ml)', kcal: 440 },
-{ label: 'Crunch (80g)', kcal: 429 },
-{ label: 'Milka Ao Leite (100g)', kcal: 530 },
 { label: 'Kinder Bueno (43g)', kcal: 246 },
-{ label: 'KitKat (41,5g)', kcal: 218 },
-{ label: 'Snickers (45g)', kcal: 218 },
-{ label: 'Nutella (1 colher)', kcal: 108 }
+{ label: 'KitKat (41,5g)', kcal: 218 }
 ],
 bebidas: [
 { label: 'Sprite Zero (350ml)', kcal: 0 },
 { label: 'Sprite Normal (350ml)', kcal: 140 },
 { label: 'Guaraná Zero (350ml)', kcal: 0 },
-{ label: 'Guaraná Normal (350ml)', kcal: 140 },
 { label: 'Coca Zero (350ml)', kcal: 0 },
 { label: 'Coca Normal (350ml)', kcal: 149 },
-{ label: 'Pepsi Black Zero (350ml)', kcal: 0 },
-{ label: 'Fanta Laranja Zero (350ml)', kcal: 0 },
-{ label: 'Fanta Laranja Normal (350ml)', kcal: 133 },
-{ label: 'H2OH! Limoneto (500ml)', kcal: 0 },
 { label: 'Monster Zero Sugar (473ml)', kcal: 10 },
 { label: 'Monster Ultra Sabores (473ml)', kcal: 12 },
 { label: 'Monster Tradicional (473ml)', kcal: 210 },
 { label: 'Red Bull Sugarfree (250ml)', kcal: 8 },
-{ label: 'Red Bull Tradicional (250ml)', kcal: 112 },
-{ label: 'Gatorade Zero (500ml)', kcal: 0 },
-{ label: 'Gatorade Normal (500ml)', kcal: 120 },
 { label: 'Suco Laranja (250ml)', kcal: 112 },
 { label: 'Água de Coco (200ml)', kcal: 40 },
 { label: 'Whey c/ Água (300ml)', kcal: 120 },
-{ label: 'YoPRO Proteico (250ml)', kcal: 145 },
-{ label: 'Café s/ Açúcar (150ml)', kcal: 3 },
-{ label: 'Cerveja Zero (350ml)', kcal: 55 },
-{ label: 'Cerveja Lata (350ml)', kcal: 150 }
+{ label: 'Café s/ Açúcar (150ml)', kcal: 3 }
 ],
 suplementos: [
 { label: 'DUX Human Health Multivitamínico (1 cáps)', kcal: 0 },
@@ -3441,16 +2899,11 @@ suplementos: [
 { label: 'Centrum Multivitamínico (1 comp)', kcal: 0 },
 { label: 'Lavitan A-Z Original (1 comp)', kcal: 0 },
 { label: 'Pharmaton Complex (1 cáps)', kcal: 5 },
-{ label: 'Growth Multivitamínico (1 cáps)', kcal: 0 },
-{ label: 'Vitafor MultiVit (1 cáps)', kcal: 0 },
-{ label: 'Essential Daily Multivitamínico (1 cáps)', kcal: 0 },
 { label: 'Vitamina D3 2.000 UI Addera (1 cáps)', kcal: 2 },
 { label: 'Vitamina D3 5.000 UI Addera (1 cáps)', kcal: 3 },
 { label: 'Vitamina D3 + K2 Vitafor (1 cáps)', kcal: 2 },
 { label: 'Redoxon Vitamina C 1g (1 comp)', kcal: 8 },
-{ label: 'Cewin Vitamina C 500mg (1 comp)', kcal: 0 },
 { label: 'Complexo B / Beneroc (1 comp)', kcal: 0 },
-{ label: 'Citoneurin 5000 (1 comp)', kcal: 0 },
 { label: 'Cúrcuma Plus Vitafor (1 cáps)', kcal: 2 },
 { label: 'Coenzima Q10 100mg (1 cáps)', kcal: 5 },
 { label: 'Creatina (3g - 1 scoop)', kcal: 0 }
@@ -3608,11 +3061,11 @@ return 'id_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 1e6).t
 }
 function escapeHtml(str) {
 return String(str)
-.replace(/&/g, '&')
-.replace(/</g, '<')
-.replace(/>/g, '>')
-.replace(/"/g, '"')
-.replace(/'/g, ''');
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;')
+.replace(/'/g, '&#39;');
 }
 function normalizeText(str) {
 return String(str)
@@ -3947,7 +3400,7 @@ _lastStatsCacheKey = '';
 applyTheme(next);
 showToast(next === 'light' ? '☀️ Modo claro ativado' : '🌙 Modo escuro ativado');
 }
-const APP_VERSION = '9.42';
+const APP_VERSION = '9.53';
 const DRIVE_CFG_KEY = 'bleick_drive_config_v1';
 const LAST_APP_VER_KEY = 'bleick_last_app_version';
 let driveCfg = {
@@ -4811,7 +4264,7 @@ ul.innerHTML = list.map(a => `
 </div>
 <div style="display:flex;align-items:center;gap:8px;">
 <span style="color:var(--activity-accent);font-weight:700;">+${a.kcal} kcal</span>
-<button class="btn-del" data-del-act="${escapeHtml(String(a.id))}" aria-label="Remover atividade">×</button>
+<button type="button" class="btn-del" data-del-act="${escapeHtml(String(a.id))}" aria-label="Remover atividade">×</button>
 </div>
 </li>
 `).join('');
@@ -5184,7 +4637,7 @@ const dateFmt = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() +
 const timePart = log.time ? ` às ${escapeHtml(log.time)}` : '';
 const delBtn = String(log.id) === 'init-160'
 ? ''
-: `<button class="btn-del" style="width:24px;height:24px;font-size:0.85rem;" data-del-weight="${escapeHtml(String(log.id))}" aria-label="Remover pesagem">×</button>`;
+: `<button type="button" class="btn-del" style="width:24px;height:24px;font-size:0.85rem;" data-del-weight="${escapeHtml(String(log.id))}" aria-label="Remover pesagem">×</button>`;
 const tagLabel = String(log.id) === 'init-160' ? 'Peso Inicial' : 'Balança';
 return `
 <div class="w-log-item">
@@ -5989,14 +5442,6 @@ return;
 }
 if (isNaN(twVal) || twVal < 30 || twVal > 400) {
 showAppAlert('Digite um peso alvo válido entre 30 e 400 kg.');
-return;
-}
-if (isNaN(swVal) || swVal < 30 || swVal > 400) {
-alert('Digite um peso inicial válido entre 30 e 400 kg.');
-return;
-}
-if (isNaN(twVal) || twVal < 30 || twVal > 400) {
-alert('Digite um peso alvo válido entre 30 e 400 kg.');
 return;
 }
 const roundedSw = Math.round(swVal * 10) / 10;
@@ -7104,7 +6549,7 @@ return { name: scaled.name, kcal: scaled.kcal, cat: scaled.cat, clear: true, fre
 });
 container.innerHTML = _renderedChips.map((c, idx) => {
 const freqBadge = c.freq > 0 ? `<span class="chip-freq-tag">★${c.freq}x</span>` : '';
-return `<button class="chip${c.freq > 0 ? ' frequent' : ''}" data-chip-idx="${idx}">${freqBadge}${escapeHtml(c.name)} <span>+${c.kcal}</span></button>`;
+return `<button type="button" class="chip${c.freq > 0 ? ' frequent' : ''}" data-chip-idx="${idx}">${freqBadge}${escapeHtml(c.name)} <span>+${c.kcal}</span></button>`;
 }).join('');
 return;
 }
@@ -7141,7 +6586,7 @@ freq: 0
 _renderedChips = combined.slice(0, 24);
 container.innerHTML = _renderedChips.map((c, idx) => {
 const freqBadge = c.freq > 0 ? `<span class="chip-freq-tag">★${c.freq}x</span>` : '';
-return `<button class="chip${c.freq > 0 ? ' frequent' : ''}" data-chip-idx="${idx}">${freqBadge}${escapeHtml(c.name)} <span>+${c.kcal}</span></button>`;
+return `<button type="button" class="chip${c.freq > 0 ? ' frequent' : ''}" data-chip-idx="${idx}">${freqBadge}${escapeHtml(c.name)} <span>+${c.kcal}</span></button>`;
 }).join('');
 }
 function formatFriendlyDate(key) {
@@ -7251,7 +6696,7 @@ ${catItems.map(item => `
 </div>
 <div class="item-actions">
 <span class="item-kcal">-${item.kcal} kcal</span>
-<button class="btn-del" data-del-item="${escapeHtml(String(item.id))}" aria-label="Remover item">×</button>
+<button type="button" class="btn-del" data-del-item="${escapeHtml(String(item.id))}" aria-label="Remover item">×</button>
 </div>
 </li>
 `).join('')}
@@ -7442,6 +6887,9 @@ if (e.key === 'Enter') saveCustomWaterGoal();
 document.getElementById('customSunGoalInput').addEventListener('keydown', function(e) {
 if (e.key === 'Enter') saveCustomSunGoal();
 });
+document.getElementById('driveUrlInput').addEventListener('keydown', function(e) {
+if (e.key === 'Enter') saveDriveConfigAndSync();
+});
 document.getElementById('appDialogInput').addEventListener('keydown', function(e) {
 if (e.key === 'Enter') closeAppDialog(document.getElementById('appDialogInput').value);
 });
@@ -7531,6 +6979,7 @@ try {
     if (typeof render === 'function') render();
     if (typeof showToast === 'function') showToast('⚠️ Aviso ao iniciar: ' + (err && err.message ? err.message : 'verifique os dados'), { error: true });
   } catch (e2) {}
-}</script>
+}
+</script>
 </body>
 </html>
