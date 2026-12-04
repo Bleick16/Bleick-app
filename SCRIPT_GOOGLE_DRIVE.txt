@@ -1,5 +1,5 @@
 // =========================================================================
-// SCRIPT DE BACKUP AUTOMÁTICO DO BLEICK NO GOOGLE DRIVE (v9.39)
+// SCRIPT DE BACKUP AUTOMÁTICO DO BLEICK NO GOOGLE DRIVE (v9.40)
 // =========================================================================
 const FOLDER_NAME = 'Bleick_Backups';
 const CURRENT_FILE = 'bleick_dados_atual.json';
@@ -56,7 +56,7 @@ function doPost(e) {
 
     const now = new Date();
     const dateStamp = Utilities.formatDate(now, Session.getScriptTimeZone(), 'yyyy-MM-dd');
-    const ver = String(payload.appVersion || '9.39').replace(/[^0-9a-zA-Z._-]/g, '');
+    const ver = String(payload.appVersion || '9.40').replace(/[^0-9a-zA-Z._-]/g, '');
 
     if (payload.reason === 'atualizacao_app' || payload.reason === 'pre_atualizacao_app') {
       const timeStamp = Utilities.formatDate(now, Session.getScriptTimeZone(), 'HHmm');
@@ -70,7 +70,7 @@ function doPost(e) {
     cleanupOldSnapshots_(folder);
 
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v9.39 ativo' }))
+      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v9.40 ativo' }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -100,7 +100,7 @@ function doGet(e) {
     }
 
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v9.37 ativo' }))
+      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v9.40 ativo' }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService

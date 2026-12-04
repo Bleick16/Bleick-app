@@ -13,6 +13,21 @@
   <script>
 (function() {
   try {
+    var TARGET_VER = '9.40';
+    var seenVer = localStorage.getItem('bleick_sw_purged_ver');
+    if (seenVer !== TARGET_VER) {
+      localStorage.setItem('bleick_sw_purged_ver', TARGET_VER);
+      if ('caches' in window) {
+        caches.keys().then(function(keys) {
+          keys.forEach(function(k) { caches.delete(k); });
+        }).catch(function() {});
+      }
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          regs.forEach(function(r) { r.update().catch(function() {}); });
+        }).catch(function() {});
+      }
+    }
     if (window.location.protocol !== 'file:') {
       var lnk = document.createElement('link');
       lnk.rel = 'manifest';
@@ -24,7 +39,7 @@
 </script>
 
   <meta name="description" content="Bleick - Controle diário de saldo calórico, perda de peso, vitaminas, suplementos, água e atividades físicas.">
-  <title>Bleick v9.39</title>
+  <title>Bleick v9.40</title>
   <script>
     (function() {
       try {
@@ -1677,26 +1692,9 @@ gap: 12px;
 .modal h3 {
 font-size: 1.08rem;
 }
-.preset-btn {
-background: var(--bg);
-border: 1px solid var(--border);
-color: var(--text);
-padding: 11px 12px;
-border-radius: 12px;
-text-align: left;
-cursor: pointer;
-}
-.preset-btn strong {
-display: block;
-color: var(--primary);
-font-size: 0.92rem;
-}
-.preset-btn small {
-color: var(--muted);
-font-size: 0.78rem;
-}
-.modal-footer {
-display: flex;
+.dialog-actions {
+display: grid;
+grid-template-columns: 1fr 1fr;
 gap: 8px;
 margin-top: 4px;
 }
@@ -1902,7 +1900,7 @@ color: var(--primary-contrast);
 <body>
 <div class="app-container">
 <header>
-<h1><img src="./icon-192.png" decoding="async" onerror="this.onerror=null;this.src='data:image/png;base64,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'" alt="Bleick" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);object-fit:cover;"> Bleick <small style="font-size:0.72rem;color:var(--primary);font-weight:700;">v9.39</small></h1>
+<h1><img src="./icon-192.png" decoding="async" onerror="this.onerror=null;this.src='data:image/png;base64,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'" alt="Bleick" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);object-fit:cover;"> Bleick <small style="font-size:0.72rem;color:var(--primary);font-weight:700;">v9.40</small></h1>
 <div class="header-actions">
 <button class="btn-top" id="btnThemeToggle" onclick="toggleTheme()" title="Alternar modo claro/escuro" aria-label="Alternar modo claro e escuro">☀️</button>
 <button class="btn-top btn-drive" id="btnDriveModal" onclick="openDriveModal()" title="Backup no Google Drive"><span class="drive-dot" id="driveDot"></span>☁️</button>
@@ -2512,7 +2510,7 @@ color: var(--primary-contrast);
 <div class="drive-status-box">
 <div>Status: <strong id="driveStatusLabel">Não configurado</strong></div>
 <div>Último backup: <strong id="driveLastSyncLabel">Nunca</strong></div>
-<div>Versão atual do app: <strong id="driveAppVersionLabel">v9.39</strong></div>
+<div>Versão atual do app: <strong id="driveAppVersionLabel">v9.40</strong></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:6px;">
 <label for="driveUrlInput" class="hint"><strong>Link do Web App (Google Apps Script):</strong></label>
@@ -2532,8 +2530,67 @@ color: var(--primary-contrast);
 <button class="btn-top" style="width:100%;margin-top:2px;padding:10px;" onclick="closeDriveModal()">Fechar</button>
 </div>
 </div>
+<div class="modal-backdrop" id="appDialogModal" style="z-index:80;" onclick="if(event.target===this)closeAppDialog(null)">
+<div class="modal" style="max-width:360px;">
+<h3 id="appDialogTitle">Aviso</h3>
+<p class="hint" id="appDialogMessage" style="font-size:0.86rem;color:var(--text);"></p>
+<input type="text" id="appDialogInput" style="display:none;width:100%;" autocomplete="off">
+<div class="dialog-actions" id="appDialogButtons"></div>
+</div>
+</div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
+let _appDialogResolver = null;
+function closeAppDialog(result) {
+  const modal = document.getElementById('appDialogModal');
+  if (modal) modal.classList.remove('open');
+  const resFn = _appDialogResolver;
+  _appDialogResolver = null;
+  if (typeof resFn === 'function') resFn(result);
+}
+function showAppAlert(message, title = 'Aviso') {
+  return new Promise((resolve) => {
+    _appDialogResolver = resolve;
+    document.getElementById('appDialogTitle').textContent = title;
+    document.getElementById('appDialogMessage').textContent = message;
+    const inp = document.getElementById('appDialogInput');
+    inp.style.display = 'none';
+    document.getElementById('appDialogButtons').innerHTML =
+      `<button type="button" class="btn-add" style="grid-column:span 2;padding:11px;" onclick="closeAppDialog(true)">OK</button>`;
+    document.getElementById('appDialogModal').classList.add('open');
+  });
+}
+function showAppConfirm(message, title = 'Confirmar') {
+  return new Promise((resolve) => {
+    _appDialogResolver = resolve;
+    document.getElementById('appDialogTitle').textContent = title;
+    document.getElementById('appDialogMessage').textContent = message;
+    const inp = document.getElementById('appDialogInput');
+    inp.style.display = 'none';
+    document.getElementById('appDialogButtons').innerHTML =
+      `<button type="button" class="btn-top" style="padding:11px;" onclick="closeAppDialog(false)">Cancelar</button>` +
+      `<button type="button" class="btn-add" style="padding:11px;" onclick="closeAppDialog(true)">Confirmar</button>`;
+    document.getElementById('appDialogModal').classList.add('open');
+  });
+}
+function showAppPrompt(message, defaultVal = '', placeholder = '', inputType = 'text', title = 'Informar') {
+  return new Promise((resolve) => {
+    _appDialogResolver = resolve;
+    document.getElementById('appDialogTitle').textContent = title;
+    document.getElementById('appDialogMessage').textContent = message;
+    const inp = document.getElementById('appDialogInput');
+    inp.type = inputType;
+    inp.inputMode = inputType === 'number' ? 'decimal' : 'text';
+    inp.placeholder = placeholder;
+    inp.value = defaultVal;
+    inp.style.display = 'block';
+    document.getElementById('appDialogButtons').innerHTML =
+      `<button type="button" class="btn-top" style="padding:11px;" onclick="closeAppDialog(null)">Cancelar</button>` +
+      `<button type="button" class="btn-add" style="padding:11px;" onclick="closeAppDialog(document.getElementById('appDialogInput').value)">Confirmar</button>`;
+    document.getElementById('appDialogModal').classList.add('open');
+    setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 60);
+  });
+}
 let _swReg = null;
 if ('serviceWorker' in navigator) {
 window.addEventListener('load', () => {
@@ -3890,7 +3947,7 @@ _lastStatsCacheKey = '';
 applyTheme(next);
 showToast(next === 'light' ? '☀️ Modo claro ativado' : '🌙 Modo escuro ativado');
 }
-const APP_VERSION = '9.39';
+const APP_VERSION = '9.40';
 const DRIVE_CFG_KEY = 'bleick_drive_config_v1';
 const LAST_APP_VER_KEY = 'bleick_last_app_version';
 let driveCfg = {
@@ -3997,7 +4054,7 @@ showToast('Conexão com Google Drive removida');
 return;
 }
 if (!isValidDriveUrl(val)) {
-alert('Cole o link completo do Web App do Google Apps Script (começa com https://script.google.com/macros/s/ e termina com /exec).');
+showAppAlert('Cole o link completo do Web App do Google Apps Script (começa com https://script.google.com/macros/s/ e termina com /exec).');
 return;
 }
 driveCfg.webhookUrl = val;
@@ -4064,7 +4121,7 @@ if (timerId) clearTimeout(timerId);
 }
 async function syncToGoogleDrive(reason = 'manual', opts = {}) {
 if (!driveCfg.webhookUrl) {
-if (!opts.silent) alert('Configure primeiro o link do Google Apps Script.');
+if (!opts.silent) showAppAlert('Configure primeiro o link do Google Apps Script.');
 return false;
 }
 if (!navigator.onLine) {
@@ -4133,14 +4190,14 @@ scheduleAutoDriveBackup('auto_dados');
 }
 async function restoreFromGoogleDrive() {
 if (!driveCfg.webhookUrl) {
-alert('Configure primeiro o link do Google Apps Script.');
+showAppAlert('Configure primeiro o link do Google Apps Script.');
 return;
 }
 if (!navigator.onLine) {
-alert('Você precisa estar conectado à internet para restaurar do Google Drive.');
+showAppAlert('Você precisa estar conectado à internet para restaurar do Google Drive.');
 return;
 }
-if (!confirm('Restaurar do Google Drive vai substituir os dados atuais deste aparelho pelo último backup salvo na nuvem. Continuar?')) {
+if (!(await showAppConfirm('Restaurar do Google Drive vai substituir os dados atuais deste aparelho pelo último backup salvo na nuvem. Continuar?', 'Restaurar Backup'))) {
 return;
 }
 updateDriveUi('syncing');
@@ -4175,7 +4232,7 @@ closeDriveModal();
 showToast('☁️ Dados restaurados do Google Drive!');
 } catch (err) {
 updateDriveUi('err');
-alert('Não foi possível restaurar do Google Drive: ' + (err.message || 'verifique o link e permissões do script.'));
+showAppAlert('Não foi possível restaurar do Google Drive: ' + (err.message || 'verifique o link e permissões do script.'));
 }
 }
 function checkAppVersionUpdateBackup() {
@@ -4580,7 +4637,7 @@ _pedoHpPrev = hp;
 async function initAutoPedometerSensor(userInitiated = false) {
 if (typeof window.DeviceMotionEvent === 'undefined') {
 if (userInitiated) {
-alert('Este navegador ou aparelho não disponibilizou o sensor de movimento (acelerômetro).');
+showAppAlert('Este navegador ou aparelho não disponibilizou o sensor de movimento (acelerômetro).');
 }
 return false;
 }
@@ -4589,11 +4646,11 @@ if (!userInitiated) return false;
 try {
 const perm = await DeviceMotionEvent.requestPermission();
 if (perm !== 'granted') {
-alert('Permissão de sensor de movimento negada. Ative nas configurações do navegador para contar passos.');
+showAppAlert('Permissão de sensor de movimento negada. Ative nas configurações do navegador para contar passos.');
 return false;
 }
 } catch (e) {
-alert('Não foi possível ativar o sensor de movimento.');
+showAppAlert('Não foi possível ativar o sensor de movimento.');
 return false;
 }
 }
@@ -4638,9 +4695,9 @@ stopPedometer(false);
 startPedometer(true);
 }
 }
-function resetPedometer() {
+async function resetPedometer() {
 if (pedoState.steps === 0 && !pedoState.autoActId) return;
-if (!confirm('Zerar os passos atuais e remover o registro automático desta caminhada?')) return;
+if (!(await showAppConfirm('Zerar os passos atuais e remover o registro automático desta caminhada?', 'Zerar Pedômetro'))) return;
 clearTimeout(_pedoSaveTimer);
 const targetDate = isValidDateKey(pedoState.date) ? pedoState.date : getTodayKey();
 if (pedoState.autoActId && state.history[targetDate] && Array.isArray(state.history[targetDate].activities)) {
@@ -4663,7 +4720,7 @@ showToast('Passos e registro automático zerados');
 function savePedometerToDay(finalizeSession = false) {
 const m = getPedometerMetrics();
 if (m.steps < AUTO_MIN_STEPS_TO_RECORD) {
-alert(`Dê pelo menos ${AUTO_MIN_STEPS_TO_RECORD} passos para registrar a caminhada.`);
+showAppAlert(`Dê pelo menos ${AUTO_MIN_STEPS_TO_RECORD} passos para registrar a caminhada.`);
 return;
 }
 const targetDate = isValidDateKey(pedoState.date) ? pedoState.date : getTodayKey();
@@ -4688,7 +4745,7 @@ const type = document.getElementById('actTypeSelect').value;
 const kmInput = document.getElementById('actKmInput');
 const kmVal = parseFloat(String(kmInput.value).replace(',', '.'));
 if (isNaN(kmVal) || kmVal <= 0 || kmVal > 300) {
-alert('Digite uma distância em km válida (ex: 1.5 ou 2)');
+showAppAlert('Digite uma distância em km válida (ex: 1.5 ou 2)');
 return;
 }
 const cleanKm = Math.round(kmVal * 100) / 100;
@@ -4807,9 +4864,9 @@ btnsBox.innerHTML = `
 }
 }
 }
-function addCustomDrinkHydration(ml) {
+async function addCustomDrinkHydration(ml) {
 const suggested = lastCustomDrinkLabel || 'Suco / Refrigerante / Café';
-const rawName = prompt(`Qual bebida você tomou (${ml} ml)?\nEx: Coca Zero, Suco de Laranja, Café com Leite, Guaraná...`, suggested);
+const rawName = await showAppPrompt(`Qual bebida você tomou (${ml} ml)? Ex: Coca Zero, Suco de Laranja, Café com Leite...`, suggested, 'Nome da bebida', 'text', '🥤 Outra Bebida');
 if (rawName === null) return;
 const clean = rawName.trim();
 if (!clean) return;
@@ -4909,7 +4966,7 @@ showToast(`☀️ Meta de sol: ${minVal} min/dia`);
 function saveCustomSunGoal() {
 const val = parseInt(document.getElementById('customSunGoalInput').value, 10);
 if (!val || val < 5 || val > 240) {
-alert('Digite uma meta de sol válida entre 5 e 240 minutos.');
+showAppAlert('Digite uma meta de sol válida entre 5 e 240 minutos.');
 return;
 }
 setSunGoal(val);
@@ -5026,7 +5083,7 @@ function saveWeightEntry() {
 const input = document.getElementById('weightInput');
 const raw = parseFloat(String(input.value).replace(',', '.'));
 if (isNaN(raw) || raw < 30 || raw > 400) {
-alert('Digite um peso válido entre 30 e 400 kg (ex: 158.5)');
+showAppAlert('Digite um peso válido entre 30 e 400 kg (ex: 158.5)');
 return;
 }
 const rounded = Math.round(raw * 10) / 10;
@@ -5047,7 +5104,7 @@ showToast(`⚖️ Peso calibrado: ${rounded.toFixed(1).replace('.', ',')} kg`);
 }
 function deleteWeightLog(id) {
 if (String(id) === 'init-160') {
-alert(`O registro inicial de ${(state.startWeightKg || 160).toFixed(1).replace('.', ',')} kg é sua referência base.`);
+showAppAlert(`O registro inicial de ${(state.startWeightKg || 160).toFixed(1).replace('.', ',')} kg é sua referência base.`);
 return;
 }
 const idx = state.weightLogs.findIndex(w => String(w.id) === String(id));
@@ -5342,16 +5399,16 @@ saveState();
 render();
 showToast(`✓ ${name} (${safeKcal} kcal)${addedDrinkNote}`);
 }
-function handleAdd() {
+async function handleAdd() {
 const input = document.getElementById('foodInput');
 const parsed = parseInput(input.value);
 if (!parsed) return;
 if (parsed.unknown) {
-const manual = prompt(`Não encontrei "${parsed.text}" na lista. Quantas calorias (kcal) ele tem?`);
+const manual = await showAppPrompt(`Não encontrei "${parsed.text}" na lista. Quantas calorias (kcal) ele tem?`, '', 'Ex: 250', 'number', 'Calorias do Item');
 if (manual === null) return;
 const val = Math.round(parseFloat(manual.trim().replace(',', '.')));
 if (isNaN(val) || val < 0 || val > 20000) {
-alert('Digite um valor de calorias válido entre 0 e 20.000 kcal.');
+showAppAlert('Digite um valor de calorias válido entre 0 e 20.000 kcal.');
 return;
 }
 addEntry(parsed.text, val, parsed.cat);
@@ -5402,10 +5459,10 @@ showToast('Item restaurado');
 }
 });
 }
-function clearSelectedDay() {
+async function clearSelectedDay() {
 const dayData = getDayData(selectedDateKey);
 if (!dayHasData(dayData)) return;
-if (confirm('Deseja zerar os registros de comida, atividades e água deste dia?')) {
+if (await showAppConfirm('Deseja zerar os registros de comida, atividades e água deste dia?', 'Zerar Dia')) {
 const backupDay = JSON.parse(JSON.stringify(dayData));
 const dateSnap = selectedDateKey;
 delete state.history[dateSnap];
@@ -5923,7 +5980,15 @@ const swVal = parseFloat(String(document.getElementById('profStartWeightInput').
 const twVal = parseFloat(String(document.getElementById('profTargetWeightInput').value).replace(',', '.'));
 const cityVal = (document.getElementById('profCityInput').value || '').trim();
 if (isNaN(hVal) || hVal < 1.0 || hVal > 2.5) {
-alert('Digite uma altura válida em metros (ex: 1.80).');
+showAppAlert('Digite uma altura válida em metros (ex: 1.80).');
+return;
+}
+if (isNaN(swVal) || swVal < 30 || swVal > 400) {
+showAppAlert('Digite um peso inicial válido entre 30 e 400 kg.');
+return;
+}
+if (isNaN(twVal) || twVal < 30 || twVal > 400) {
+showAppAlert('Digite um peso alvo válido entre 30 e 400 kg.');
 return;
 }
 if (isNaN(swVal) || swVal < 30 || swVal > 400) {
@@ -6842,12 +6907,12 @@ function importBackupJson(event) {
 const file = event.target.files && event.target.files[0];
 if (!file) return;
 if (file.size > 5 * 1024 * 1024) {
-alert('Arquivo muito grande para ser um backup do Bleick.');
+showAppAlert('Arquivo muito grande para ser um backup do Bleick.');
 event.target.value = '';
 return;
 }
 const reader = new FileReader();
-reader.onload = function(e) {
+reader.onload = async function(e) {
 try {
 const rawStr = String(e.target.result || '').replace(/^\uFEFF/, '').trim();
 const parsed = JSON.parse(rawStr);
@@ -6878,10 +6943,10 @@ history: histMap
 }
 }
 if (!payloadData || typeof payloadData !== 'object' || typeof payloadData.history !== 'object') {
-alert('Arquivo de backup inválido.');
+showAppAlert('Arquivo de backup inválido.');
 return;
 }
-if (!confirm('Restaurar este backup vai substituir os registros atuais deste aparelho. Deseja continuar?')) {
+if (!(await showAppConfirm('Restaurar este backup vai substituir os registros atuais deste aparelho. Deseja continuar?', 'Restaurar Backup'))) {
 return;
 }
 state = sanitizeLoadedState(payloadData);
@@ -6891,7 +6956,7 @@ render();
 closeGoalModal();
 showToast('✓ Backup restaurado!');
 } catch (err) {
-alert('Não foi possível ler o arquivo de backup.');
+showAppAlert('Não foi possível ler o arquivo de backup.');
 }
 };
 reader.readAsText(file);
@@ -6914,7 +6979,7 @@ showToast(`Meta: ${val} kcal`);
 function saveCustomGoal() {
 const val = parseInt(document.getElementById('customGoalInput').value, 10);
 if (!val || val < 500 || val > 15000) {
-alert('Digite uma meta válida entre 500 e 15.000 kcal.');
+showAppAlert('Digite uma meta válida entre 500 e 15.000 kcal.');
 return;
 }
 setGoal(val);
@@ -6930,7 +6995,7 @@ showToast(`Meta de água: ${(ml / 1000).toFixed(2).replace('.', ',')} L`);
 function saveCustomWaterGoal() {
 const val = parseInt(document.getElementById('customWaterGoalInput').value, 10);
 if (!val || val < 500 || val > 15000) {
-alert('Digite uma meta de água válida entre 500 e 15.000 ml.');
+showAppAlert('Digite uma meta de água válida entre 500 e 15.000 ml.');
 return;
 }
 setWaterGoal(val);
@@ -7376,12 +7441,12 @@ if (e.key === 'Enter') saveCustomWaterGoal();
 });
 document.getElementById('customSunGoalInput').addEventListener('keydown', function(e) {
 if (e.key === 'Enter') saveCustomSunGoal();
-});
-document.getElementById('driveUrlInput').addEventListener('keydown', function(e) {
-if (e.key === 'Enter') saveDriveConfigAndSync();
+document.getElementById('appDialogInput').addEventListener('keydown', function(e) {
+if (e.key === 'Enter') closeAppDialog(document.getElementById('appDialogInput').value);
 });
 document.addEventListener('keydown', function(e) {
 if (e.key === 'Escape') {
+closeAppDialog(null);
 closeGoalModal();
 closeWaterModal();
 closeSunModal();
