@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bleick-v9-54-cache';
+const CACHE_NAME = 'bleick-v9-60-cache';
 const ASSETS = [
   './',
   './index.html',
@@ -12,9 +12,9 @@ const ASSETS = [
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
-      .catch(() => {})
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(ASSETS.map((url) => cache.add(url).catch(() => {})))
+    )
   );
 });
 
@@ -44,7 +44,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(event.request).then((r) => r || caches.match('./index.html')))
+        .catch(() => caches.match(event.request, { ignoreSearch: true }).then((r) => r || caches.match('./index.html')))
     );
     return;
   }

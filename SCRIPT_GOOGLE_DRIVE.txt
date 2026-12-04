@@ -1,5 +1,5 @@
 // =========================================================================
-// SCRIPT DE BACKUP AUTOMÁTICO DO BLEICK NO GOOGLE DRIVE (v9.54)
+// SCRIPT DE BACKUP AUTOMÁTICO DO BLEICK NO GOOGLE DRIVE (v9.60)
 // =========================================================================
 const FOLDER_NAME = 'Bleick_Backups';
 const CURRENT_FILE = 'bleick_dados_atual.json';
@@ -47,16 +47,27 @@ function doPost(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
   try {
-    const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
-    const payload = JSON.parse(raw);
-    const folder = getOrCreateFolder_();
-    const pretty = JSON.stringify(payload, null, 2);
+    const rawBody = (e && e.postData && e.postData.contents) ? e.postData.contents : '';
+    if (!rawBody) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: false, error: 'Corpo da requisição vazio.' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
 
+    const payload = JSON.parse(rawBody);
+    if (!payload || typeof payload !== 'object' || !payload.data) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: false, error: 'Payload de backup inválido.' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    const folder = getOrCreateFolder_();
+    const pretty = JSON.stringify(payload.data, null, 2);
     upsertJsonFile_(folder, CURRENT_FILE, pretty);
 
     const now = new Date();
     const dateStamp = Utilities.formatDate(now, Session.getScriptTimeZone(), 'yyyy-MM-dd');
-    const ver = String(payload.appVersion || '9.54').replace(/[^0-9a-zA-Z._-]/g, '');
+    const ver = String(payload.appVersion || '9.60').replace(/[^0-9a-zA-Z._-]/g, '');
 
     if (payload.reason === 'atualizacao_app' || payload.reason === 'pre_atualizacao_app') {
       const timeStamp = Utilities.formatDate(now, Session.getScriptTimeZone(), 'HHmm');
@@ -70,7 +81,7 @@ function doPost(e) {
     cleanupOldSnapshots_(folder);
 
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v9.54 ativo' }))
+      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v9.60 ativo' }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -100,7 +111,7 @@ function doGet(e) {
     }
 
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v9.54 ativo' }))
+      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v9.60 ativo' }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
