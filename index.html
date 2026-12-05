@@ -13,7 +13,7 @@
   <script>
 (function() {
   try {
-    var TARGET_VER = '9.77';
+    var TARGET_VER = '9.79';
     var seenVer = localStorage.getItem('bleick_sw_purged_ver');
     if (seenVer !== TARGET_VER) {
       localStorage.setItem('bleick_sw_purged_ver', TARGET_VER);
@@ -39,7 +39,7 @@
 })();
   </script>
   <meta name="description" content="Bleick - Controle diário de saldo calórico, perda de peso, vitaminas, suplementos, água e atividades físicas.">
-  <title>Bleick v9.77</title>
+  <title>Bleick v9.79</title>
   <script>
     (function() {
       try {
@@ -1400,7 +1400,7 @@ display: flex;
 }
 .macro-summary-grid {
 display: grid;
-grid-template-columns: repeat(3, 1fr);
+grid-template-columns: repeat(2, 1fr);
 gap: 8px;
 }
 .macro-box {
@@ -2147,7 +2147,7 @@ color: var(--primary-contrast);
 <body>
 <div class="app-container">
 <header>
-<h1><img src="data:image/png;base64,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" decoding="async" alt="Bleick" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);object-fit:cover;"> Bleick <small style="font-size:0.72rem;color:var(--primary);font-weight:700;">v9.77</small></h1>
+<h1><img src="data:image/png;base64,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" decoding="async" alt="Bleick" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);object-fit:cover;"> Bleick <small style="font-size:0.72rem;color:var(--primary);font-weight:700;">v9.79</small></h1>
 <div class="header-actions">
 <button type="button" class="btn-top" id="btnThemeToggle" onclick="toggleTheme()" title="Alternar modo claro/escuro" aria-label="Alternar modo claro e escuro">☀️</button>
 <button type="button" class="btn-top btn-drive" id="btnDriveModal" onclick="openDriveModal()" title="Backup no Google Drive"><span class="drive-dot" id="driveDot"></span>☁️</button>
@@ -2561,6 +2561,13 @@ color: var(--primary-contrast);
 </div>
 <div class="macro-summary-grid">
 <div class="macro-box">
+<small>🥩 Proteínas</small>
+<strong id="nutProteinVal">0,0 g</strong>
+<span id="nutProteinGoalSub">Meta: 130 g (0%)</span>
+<div class="macro-bar-bg"><div class="macro-bar-fill" id="nutProteinBar"></div></div>
+<div class="macro-sources" id="nutProteinSources">Sem fontes hoje</div>
+</div>
+<div class="macro-box">
 <small>🍞 Carboidratos</small>
 <strong id="nutCarbsVal">0,0 g</strong>
 <span id="nutCarbsGoalSub">Meta: 230 g (0%)</span>
@@ -2831,7 +2838,7 @@ color: var(--primary-contrast);
 <div class="drive-status-box">
 <div>Status: <strong id="driveStatusLabel">Não configurado</strong></div>
 <div>Último backup: <strong id="driveLastSyncLabel">Nunca</strong></div>
-<div>Versão atual do app: <strong id="driveAppVersionLabel">v9.77</strong></div>
+<div>Versão atual do app: <strong id="driveAppVersionLabel">v9.79</strong></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:6px;">
 <label for="driveUrlInput" class="hint"><strong>Link do Web App (Google Apps Script):</strong></label>
@@ -3189,8 +3196,8 @@ const FOOD_DB = [
 { cat: 'refeicoes', keys: ['peito de peru'], name: 'Peito de peru defumado (2 fatias - 40g)', kcal: 44 },
 { cat: 'refeicoes', keys: ['salame'], name: 'Salame italiano (5 fatias - 30g)', kcal: 126 },
 { cat: 'refeicoes', keys: ['patinho moido', 'patinho moído'], name: 'Patinho moído refogado (100g)', kcal: 219 },
-{ cat: 'refeicoes', keys: ['contrafile grelhado', 'contra-filé grelhado'], name: 'Contrafilé grelhado (100g)', kcal: 278 },
-{ cat: 'refeicoes', keys: ['alcatra grelhada'], name: 'Alcatra grelhada (100g)', kcal: 241 },
+{ cat: 'refeicoes', keys: ['contrafile', 'contrafile grelhado', 'contra-filé grelhado'], name: 'Contrafilé grelhado (100g)', kcal: 278 },
+{ cat: 'refeicoes', keys: ['alcatra', 'alcatra grelhada'], name: 'Alcatra grelhada (100g)', kcal: 241 },
 { cat: 'refeicoes', keys: ['sobrecoxa sem pele', 'sobrecoxa airfryer'], name: 'Sobrecoxa de frango assada/airfryer sem pele (100g)', kcal: 233 },
 { cat: 'refeicoes', keys: ['coracao grelhado', 'coração grelhado'], name: 'Coração de frango grelhado (100g)', kcal: 207 },
 { cat: 'refeicoes', keys: ['file de tilapia', 'filé de tilápia', 'tilapia airfryer'], name: 'Filé de tilápia grelhado/airfryer (100g)', kcal: 128 },
@@ -4157,7 +4164,7 @@ const FOOD_DB = [
 { cat: 'doces', keys: ['pacoca 30g', '30g pacoca'], name: 'Paçoca (30g)', kcal: 150 },
 { cat: 'doces', keys: ['pacoca 45g', '45g pacoca'], name: 'Paçoca (45g)', kcal: 225 },
 { cat: 'doces', keys: ['pacoca 60g', '60g pacoca'], name: 'Paçoca (60g)', kcal: 300 },
-{ cat: 'doces', keys: ['biscoito recheado 24g', '24g biscoito recheado'], name: 'Biscoito recheado (24g)', kcal: 113 },
+{ cat: 'doces', keys: ['biscoito recheado', 'biscoito recheado 24g', '24g biscoito recheado'], name: 'Biscoito recheado (24g)', kcal: 113 },
 { cat: 'doces', keys: ['biscoito recheado 30g', '30g biscoito recheado'], name: 'Biscoito recheado (30g)', kcal: 142 },
 { cat: 'doces', keys: ['biscoito recheado 48g', '48g biscoito recheado'], name: 'Biscoito recheado (48g)', kcal: 227 },
 { cat: 'doces', keys: ['biscoito recheado 60g', '60g biscoito recheado'], name: 'Biscoito recheado (60g)', kcal: 283 },
@@ -4336,7 +4343,7 @@ const FOOD_DB = [
 { cat: 'suplementos', keys: ['omega 3 5 caps', '5 caps omega 3'], name: 'Ômega 3 (1000mg/cáps) (5 cáps)', kcal: 45, carbs: 0, sugars: 0, fats: 5.0, vitamins: {} },
 { cat: 'suplementos', keys: ['omega 3 6 caps', '6 caps omega 3'], name: 'Ômega 3 (1000mg/cáps) (6 cáps)', kcal: 54, carbs: 0, sugars: 0, fats: 6.0, vitamins: {} },
 { cat: 'refeicoes', keys: ['frango grelhado'], name: 'Frango grelhado (100g)', kcal: 158 },
-{ cat: 'refeicoes', keys: ['carne bovina grelhado 100g'], name: 'Carne bovina grelhado (100g)', kcal: 215 },
+{ cat: 'refeicoes', keys: ['carne bovina', 'carne bovina grelhado 100g'], name: 'Carne bovina grelhado (100g)', kcal: 215 },
 { cat: 'refeicoes', keys: ['peixe grelhado 100g'], name: 'Peixe grelhado (100g)', kcal: 132 },
 { cat: 'refeicoes', keys: ['frango grelhado 150g'], name: 'Frango grelhado (150g)', kcal: 237 },
 { cat: 'refeicoes', keys: ['carne bovina grelhado 150g'], name: 'Carne bovina grelhado (150g)', kcal: 322 },
@@ -4635,12 +4642,14 @@ return dateToKey(new Date());
 function computeWeightScaledNutrientGoals(weightKg) {
 const w = (typeof weightKg === 'number' && !isNaN(weightKg) && weightKg > 30) ? weightKg : 160.0;
 const ratio = w / 160.0;
+const proteinG = Math.max(85, Math.round(135 * ratio));
 const carbsG = Math.max(110, Math.round(230 * ratio));
 const sugarsG = Math.max(25, Math.round(45 * ratio));
 const fatsG = Math.max(40, Math.round(70 * ratio));
 const vitD = Math.max(1000, Math.min(4000, Math.round((2000 * ratio) / 100) * 100));
 return {
 autoByWeight: true,
+proteinG,
 carbsG,
 sugarsG,
 fatsG,
@@ -4677,6 +4686,7 @@ return dynamic;
 }
 const fixed = cloneDefaultNutrientGoals();
 fixed.autoByWeight = false;
+fixed.proteinG = Number(stored.proteinG) >= 20 ? Math.round(Number(stored.proteinG)) : 135;
 fixed.carbsG = Number(stored.carbsG) >= 10 ? Math.round(Number(stored.carbsG)) : 230;
 fixed.sugarsG = Number(stored.sugarsG) >= 5 ? Math.round(Number(stored.sugarsG)) : 45;
 fixed.fatsG = Number(stored.fatsG) >= 10 ? Math.round(Number(stored.fatsG)) : 70;
@@ -4944,6 +4954,7 @@ nutrientGoals: (() => {
 const ng = cloneDefaultNutrientGoals();
 if (parsed.nutrientGoals && typeof parsed.nutrientGoals === 'object') {
 ng.autoByWeight = parsed.nutrientGoals.autoByWeight !== false;
+if (Number(parsed.nutrientGoals.proteinG) >= 20 && Number(parsed.nutrientGoals.proteinG) <= 500) ng.proteinG = Math.round(Number(parsed.nutrientGoals.proteinG));
 if (Number(parsed.nutrientGoals.carbsG) >= 10 && Number(parsed.nutrientGoals.carbsG) <= 1000) ng.carbsG = Math.round(Number(parsed.nutrientGoals.carbsG));
 if (Number(parsed.nutrientGoals.sugarsG) >= 5 && Number(parsed.nutrientGoals.sugarsG) <= 500) ng.sugarsG = Math.round(Number(parsed.nutrientGoals.sugarsG));
 if (Number(parsed.nutrientGoals.fatsG) >= 10 && Number(parsed.nutrientGoals.fatsG) <= 500) ng.fatsG = Math.round(Number(parsed.nutrientGoals.fatsG));
@@ -5107,7 +5118,7 @@ _lastStatsCacheKey = '';
 applyTheme(next);
 showToast(next === 'light' ? '☀️ Modo claro ativado' : '🌙 Modo escuro ativado');
 }
-const APP_VERSION = '9.77';
+const APP_VERSION = '9.79';
 const DRIVE_CFG_KEY = 'bleick_drive_config_v1';
 const LAST_APP_VER_KEY = 'bleick_last_app_version';
 let driveCfg = {
@@ -7077,6 +7088,7 @@ render();
 showToast('Dia zerado', {
 onUndo: () => {
 state.history[dateSnap] = backupDay;
+itemsVersion++;
 if (prevPedo && pedoState.date === dateSnap) {
 pedoState.steps = prevPedo.steps;
 pedoState.autoActId = prevPedo.autoActId;
@@ -7332,12 +7344,12 @@ const safeKcal = Math.max(0, Number(item && item.kcal) || 0);
 const cacheKey = `${(item && item.name) || ''}|${safeKcal}|${(item && item.cat) || 'refeicoes'}`;
 if (_nutCache.has(cacheKey)) {
 const hit = _nutCache.get(cacheKey);
-return { carbs: hit.carbs, sugars: hit.sugars, fats: hit.fats, vitamins: { ...hit.vitamins } };
+return { protein: hit.protein || 0, carbs: hit.carbs, sugars: hit.sugars, fats: hit.fats, vitamins: { ...hit.vitamins } };
 }
 const _nutResult = _computeItemNutritionUncached(item, safeKcal);
 if (_nutCache.size > 400) _nutCache.clear();
 _nutCache.set(cacheKey, _nutResult);
-return { carbs: _nutResult.carbs, sugars: _nutResult.sugars, fats: _nutResult.fats, vitamins: { ..._nutResult.vitamins } };
+return { protein: _nutResult.protein || 0, carbs: _nutResult.carbs, sugars: _nutResult.sugars, fats: _nutResult.fats, vitamins: { ..._nutResult.vitamins } };
 }
 function _computeItemNutritionUncached(item, safeKcal) {
 const rawName = (item && item.name) ? String(item.name) : '';
@@ -7412,10 +7424,21 @@ Object.entries(matchedStructured.vitamins).forEach(([vk, va]) => {
 if (va > 0) outVit[vk] = Math.round(va * doseFactor * 10) / 10;
 });
 }
+const sCarbs = Math.round((Number(matchedStructured.carbs) || 0) * doseFactor * 10) / 10;
+const sSugars = Math.round((Number(matchedStructured.sugars) || 0) * doseFactor * 10) / 10;
+const sFats = Math.round((Number(matchedStructured.fats) || 0) * doseFactor * 10) / 10;
+let sProt = Number(matchedStructured.protein);
+if (isNaN(sProt)) {
+const estProtKcal = Math.max(0, (safeKcal) - (sCarbs * 4) - (sFats * 9));
+sProt = Math.round((estProtKcal / 4) * 10) / 10;
+} else {
+sProt = Math.round(sProt * doseFactor * 10) / 10;
+}
 return {
-carbs: Math.round((Number(matchedStructured.carbs) || 0) * doseFactor * 10) / 10,
-sugars: Math.round((Number(matchedStructured.sugars) || 0) * doseFactor * 10) / 10,
-fats: Math.round((Number(matchedStructured.fats) || 0) * doseFactor * 10) / 10,
+protein: sProt,
+carbs: sCarbs,
+sugars: sSugars,
+fats: sFats,
 vitamins: outVit
 };
 }
@@ -7435,8 +7458,9 @@ if (/vitamina\s*b9\b|folato|acido folico|metilfolato/.test(n)) customVits['Vitam
 if (/vitamina\s*e\b|tocoferol/.test(n)) customVits['Vitamina E'] = numUi > 0 ? Math.round(numUi * 0.67 * 10) / 10 : (numMg > 0 ? Math.round(numMg * 10) / 10 : Math.round(15 * mult));
 if (/vitamina\s*a\b|retinol/.test(n)) customVits['Vitamina A'] = numMcg > 0 ? Math.round(numMcg) : Math.round(900 * mult);
 if (/vitamina\s*k\b|k2|menaquinona/.test(n)) customVits['Vitamina K'] = numMcg > 0 ? Math.round(numMcg) : Math.round(120 * mult);
-return { carbs: 0, sugars: 0, fats: 0, vitamins: customVits };
+return { protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: customVits };
 }
+let protein = 0;
 let carbs = 0;
 let sugars = 0;
 let fats = 0;
@@ -7455,7 +7479,7 @@ addVit('Vitamina B5 (Ác. Pantotênico)', Math.round(5 * scale * 10) / 10);
 addVit('Vitamina B6', Math.round(2 * scale * 10) / 10);
 addVit('Vitamina B2 (Riboflavina)', Math.round(1.4 * scale * 10) / 10);
 addVit('Vitamina B12', Math.round(6 * scale * 10) / 10);
-return { carbs, sugars, fats, vitamins };
+return { protein: Math.round(Math.max(0, protein || ((safeKcal - carbs * 4 - fats * 9) / 4)) * 10) / 10, carbs, sugars, fats, vitamins };
 }
 if (n.includes('red bull') || n.includes('redbull') || n.includes('tnt') || n.includes('baly') || n.includes('fusion') || n.includes('reign')) {
 const isZero = n.includes('zero') || n.includes('sugarfree');
@@ -7466,7 +7490,7 @@ addVit('Vitamina B3 (Niacina)', Math.round(15 * scale * 10) / 10);
 addVit('Vitamina B5 (Ác. Pantotênico)', Math.round(4 * scale * 10) / 10);
 addVit('Vitamina B6', Math.round(2 * scale * 10) / 10);
 addVit('Vitamina B12', Math.round(2.5 * scale * 10) / 10);
-return { carbs, sugars, fats, vitamins };
+return { protein: Math.round(Math.max(0, protein || ((safeKcal - carbs * 4 - fats * 9) / 4)) * 10) / 10, carbs, sugars, fats, vitamins };
 }
 if (cat === 'bebidas') {
 if (!n.includes('agua de coco') && (n.includes('zero') || n.includes('light') || n.includes('diet') || n.includes('h2oh') || n.includes('sem acucar') || n.includes('sem açúcar') || n === 'agua' || n.startsWith('agua '))) {
@@ -7476,7 +7500,7 @@ fats = 0;
 if (n.includes('limao') || n.includes('limão') || n.includes('laranja') || n.includes('acerola') || n.includes('maracuja') || n.includes('maracujá')) {
 addVit('Vitamina C', Math.round(18 * scale * 10) / 10);
 }
-return { carbs, sugars, fats, vitamins };
+return { protein: Math.round(Math.max(0, protein || ((safeKcal - carbs * 4 - fats * 9) / 4)) * 10) / 10, carbs, sugars, fats, vitamins };
 }
 if (n.includes('suco') || n.includes('limonada') || n.includes('garapa') || n.includes('caldo de cana')) {
 sugars = Math.round(((safeKcal * 0.85) / 4) * 10) / 10;
@@ -7489,7 +7513,7 @@ if (n.includes('manga') || n.includes('maracuja') || n.includes('maracujá')) {
 addVit('Vitamina A', Math.round(140 * scale));
 addVit('Vitamina C', Math.round(25 * scale * 10) / 10);
 }
-return { carbs, sugars, fats, vitamins };
+return { protein: Math.round(Math.max(0, protein || ((safeKcal - carbs * 4 - fats * 9) / 4)) * 10) / 10, carbs, sugars, fats, vitamins };
 }
 if (n.includes('leite') || n.includes('achocolatado') || n.includes('nescau') || n.includes('toddy') || n.includes('vitamina de') || n.includes('iogurte') || n.includes('yakult')) {
 sugars = Math.round(((safeKcal * 0.35) / 4) * 10) / 10;
@@ -7497,19 +7521,19 @@ carbs = Math.round(((safeKcal * 0.48) / 4) * 10) / 10;
 fats = Math.round(((safeKcal * 0.32) / 9) * 10) / 10;
 addVit('Vitamina B12', Math.round(0.8 * scale * 10) / 10);
 addVit('Vitamina B2 (Riboflavina)', Math.round(0.3 * scale * 10) / 10);
-return { carbs, sugars, fats, vitamins };
+return { protein: Math.round(Math.max(0, protein || ((safeKcal - carbs * 4 - fats * 9) / 4)) * 10) / 10, carbs, sugars, fats, vitamins };
 }
-sugars = Math.round(((safeKcal * 0.96) / 4) * 10) / 10;
-carbs = Math.round(((safeKcal * 0.98) / 4) * 10) / 10;
+sugars = Math.round(((safeKcal * 0.98) / 4) * 10) / 10;
+carbs = Math.round((safeKcal / 4) * 10) / 10;
 fats = 0;
-return { carbs, sugars, fats, vitamins };
+return { protein: 0, carbs, sugars, fats, vitamins };
 }
 if (cat === 'doces') {
 if (n.includes('zero') || n.includes('diet') || n.includes('sem acucar') || n.includes('sem açúcar')) {
 sugars = 0;
 carbs = Math.round(((safeKcal * 0.25) / 4) * 10) / 10;
 fats = 0;
-return { carbs, sugars, fats, vitamins };
+return { protein: Math.round(Math.max(0, protein || ((safeKcal - carbs * 4 - fats * 9) / 4)) * 10) / 10, carbs, sugars, fats, vitamins };
 }
 sugars = Math.round(((safeKcal * 0.45) / 4) * 10) / 10;
 carbs = Math.round(((safeKcal * 0.56) / 4) * 10) / 10;
@@ -7517,7 +7541,7 @@ fats = Math.round(((safeKcal * 0.38) / 9) * 10) / 10;
 if (n.includes('acai') || n.includes('açaí')) {
 addVit('Vitamina E', Math.round(2.5 * scale * 10) / 10);
 }
-return { carbs, sugars, fats, vitamins };
+return { protein: Math.round(Math.max(0, protein || ((safeKcal - carbs * 4 - fats * 9) / 4)) * 10) / 10, carbs, sugars, fats, vitamins };
 }
 if (cat === 'frutas') {
 sugars = Math.round(((safeKcal * 0.72) / 4) * 10) / 10;
@@ -7538,7 +7562,7 @@ sugars = Math.round(((safeKcal * 0.05) / 4) * 10) / 10;
 carbs = Math.round(((safeKcal * 0.16) / 4) * 10) / 10;
 addVit('Vitamina E', Math.round(2.8 * scale * 10) / 10);
 }
-return { carbs, sugars, fats, vitamins };
+return { protein: Math.round(Math.max(0, protein || ((safeKcal - carbs * 4 - fats * 9) / 4)) * 10) / 10, carbs, sugars, fats, vitamins };
 }
 const isMeatOrEgg = n.includes('frango') || n.includes('bife') || n.includes('picanha') || n.includes('carne') || n.includes('peixe') || n.includes('tilapia') || n.includes('salmao') || n.includes('ovo') || n.includes('costela') || n.includes('costelinha') || n.includes('linguica') || n.includes('linguiça') || n.includes('bacon') || n.includes('figado') || n.includes('fígado') || n.includes('ancho') || n.includes('chorizo') || n.includes('pernil') || n.includes('torresmo');
 if (isMeatOrEgg) {
@@ -7566,12 +7590,15 @@ addVit('Vitamina A', Math.round(140 * scale));
 addVit('Vitamina B2 (Riboflavina)', Math.round(0.45 * scale * 10) / 10);
 addVit('Vitamina B5 (Ác. Pantotênico)', Math.round(1.4 * scale * 10) / 10);
 }
-return { carbs, sugars, fats, vitamins };
+return { protein: Math.round(Math.max(0, protein || ((safeKcal - carbs * 4 - fats * 9) / 4)) * 10) / 10, carbs, sugars, fats, vitamins };
 }
 carbs = Math.round(((safeKcal * 0.65) / 4) * 10) / 10;
 fats = Math.round(((safeKcal * 0.22) / 9) * 10) / 10;
 sugars = Math.round(((safeKcal * 0.06) / 4) * 10) / 10;
-if (n.includes('feijao') || n.includes('feijão') || n.includes('lentilha') || n.includes('grao de bico')) {
+if (n.includes('feijao') || n.includes('feijão') || n.includes('lentilha') || n.includes('grao de bico') || n.includes('soja') || n.includes('tofu') || n.includes('edamame')) {
+protein = Math.round(((safeKcal * 0.26) / 4) * 10) / 10;
+carbs = Math.round(((safeKcal * 0.67) / 4) * 10) / 10;
+fats = Math.round(((safeKcal * 0.07) / 9) * 10) / 10;
 addVit('Vitamina B9 (Folato)', Math.round(110 * scale));
 addVit('Vitamina B6', Math.round(0.2 * scale * 10) / 10);
 }
@@ -7587,7 +7614,7 @@ if (n.includes('batata')) {
 addVit('Vitamina C', Math.round(14 * scale * 10) / 10);
 addVit('Vitamina B6', Math.round(0.3 * scale * 10) / 10);
 }
-return { carbs, sugars, fats, vitamins };
+return { protein: Math.round(Math.max(0, protein || ((safeKcal - carbs * 4 - fats * 9) / 4)) * 10) / 10, carbs, sugars, fats, vitamins };
 }
 let activeProfileSubTab = 'metas';
 function openSupplementQuickAdd() {
@@ -7642,6 +7669,7 @@ const wb = normalizeWaterBreakdown(dObj);
 const waterMl = wb.total;
 const sleepMin = (dObj.sleep && dObj.sleep.durationMin > 0) ? dObj.sleep.durationMin : 0;
 const nut = getDayNutritionTotals(k);
+const proteinG = nut.totalProtein || 0;
 const carbsG = nut.totalCarbs;
 let vitPctSum = 0;
 let vitMet = 0;
@@ -7656,7 +7684,7 @@ const vitAvgPct = Math.round(vitPctSum / vitKeys.length);
 const tlInfo = tl[k] || { dayDeltaKg: 0, hasActivityOrFood: false };
 const deltaGrams = tlInfo.hasActivityOrFood ? Math.round(tlInfo.dayDeltaKg * 1000) : null;
 return {
-key: k, hasFood, kcal, actKm, actKcal, waterMl, sleepMin, carbsG,
+key: k, hasFood, kcal, actKm, actKcal, waterMl, sleepMin, proteinG, carbsG,
 vitAvgPct, vitMet, deltaGrams, hasActOrFood: tlInfo.hasActivityOrFood
 };
 });
@@ -7665,6 +7693,7 @@ const foodRows = rows.filter(r => r.hasFood);
 const deltaRows = rows.filter(r => r.deltaGrams !== null);
 const sleepRows = rows.filter(r => r.sleepMin > 0);
 const avgKcal = avgOf(foodRows.map(r => r.kcal));
+const avgProt = avgOf(foodRows.map(r => r.proteinG));
 const avgCarbs = avgOf(foodRows.map(r => r.carbsG));
 const avgDeltaG = avgOf(deltaRows.map(r => r.deltaGrams));
 const avgActKm = avgOf(rows.map(r => r.actKm));
@@ -7681,6 +7710,7 @@ avgBox.innerHTML = `
 <div>⚖️ Peso/dia: <strong>${deltaRows.length ? fmtSignedG(avgDeltaG) : '--'}</strong></div>
 <div>🏃 Ativ.: <strong>${formatKm(avgActKm)} km (+${Math.round(avgActKcal)})</strong></div>
 <div>💧 Líquidos: <strong>${(avgWaterMl / 1000).toFixed(2).replace('.', ',')} L</strong></div>
+<div>🥩 Proteína: <strong>${avgProt.toFixed(1).replace('.', ',')} g</strong></div>
 <div>🍞 Carbos: <strong>${avgCarbs.toFixed(1).replace('.', ',')} g</strong></div>
 <div>💊 Vitaminas: <strong>${Math.round(avgVitPct)}% das metas</strong></div>
 <div style="grid-column:span 2;">😴 Sono médio: <strong>${sleepRows.length ? formatSleepDuration(avgSleepMin) : 'Sem registros'}</strong></div>
@@ -7710,6 +7740,7 @@ const cKcal = r.hasFood ? cmpInfo(r.kcal, avgKcal, Math.max(80, avgKcal * 0.06),
 const cWeight = cmpWeight(r.deltaGrams, avgDeltaG);
 const cAct = cmpInfo(r.actKm, avgActKm, Math.max(0.2, avgActKm * 0.1), true);
 const cWater = cmpInfo(r.waterMl, avgWaterMl, Math.max(150, avgWaterMl * 0.06), true);
+const cProt = r.hasFood ? cmpInfo(r.proteinG, avgProt, Math.max(8, avgProt * 0.08), true) : { label: '➖ Sem refeições', cls: 'mid' };
 const cCarbs = r.hasFood ? cmpInfo(r.carbsG, avgCarbs, Math.max(10, avgCarbs * 0.08), false) : { label: '➖ Sem refeições', cls: 'mid' };
 const cVit = cmpInfo(r.vitAvgPct, avgVitPct, 6, true);
 const cSleep = r.sleepMin > 0 ? cmpInfo(r.sleepMin, avgSleepMin, 20, true) : { label: '➖ Não registrado', cls: 'mid' };
@@ -7724,9 +7755,10 @@ return `
 <div class="prof-cmp-cell"><small>⚖️ Peso (Estim.)</small><strong>${r.deltaGrams !== null ? fmtSignedG(r.deltaGrams) : '--'}</strong><span class="cmp-tag ${cWeight.cls}">${cWeight.label}</span></div>
 <div class="prof-cmp-cell"><small>🏃 Atividade</small><strong>${formatKm(r.actKm)} km (+${r.actKcal})</strong><span class="cmp-tag ${cAct.cls}">${cAct.label}</span></div>
 <div class="prof-cmp-cell"><small>💧 Líquidos</small><strong>${(r.waterMl / 1000).toFixed(2).replace('.', ',')} L</strong><span class="cmp-tag ${cWater.cls}">${cWater.label}</span></div>
+<div class="prof-cmp-cell"><small>🥩 Proteínas</small><strong>${r.proteinG.toFixed(1).replace('.', ',')} g</strong><span class="cmp-tag ${cProt.cls}">${cProt.label}</span></div>
 <div class="prof-cmp-cell"><small>🍞 Carboidratos</small><strong>${r.carbsG.toFixed(1).replace('.', ',')} g</strong><span class="cmp-tag ${cCarbs.cls}">${cCarbs.label}</span></div>
 <div class="prof-cmp-cell"><small>💊 Vitaminas</small><strong>${r.vitAvgPct}% (${r.vitMet}/${vitKeys.length})</strong><span class="cmp-tag ${cVit.cls}">${cVit.label}</span></div>
-<div class="prof-cmp-cell" style="grid-column:span 2;"><small>😴 Sono</small><strong>${r.sleepMin > 0 ? formatSleepDuration(r.sleepMin) : 'Não registrado'}</strong><span class="cmp-tag ${cSleep.cls}">${cSleep.label}</span></div>
+<div class="prof-cmp-cell"><small>😴 Sono</small><strong>${r.sleepMin > 0 ? formatSleepDuration(r.sleepMin) : 'Não registrado'}</strong><span class="cmp-tag ${cSleep.cls}">${cSleep.label}</span></div>
 </div>
 </div>
 `;
@@ -7760,7 +7792,7 @@ introEl.textContent = `Protocolo personalizado baseado em ${recentKeys.length} $
 const nDays = recentKeys.length;
 const avgVit = {};
 Object.keys(VITAMIN_DAILY_REF).forEach(v => { avgVit[v] = 0; });
-let sumKcal = 0, sumActKcal = 0, sumWater = 0, sumPureWater = 0, sumSugars = 0, sumSunMin = 0, sumSleepMin = 0, sleepDays = 0;
+let sumKcal = 0, sumActKcal = 0, sumWater = 0, sumPureWater = 0, sumProtein = 0, sumSugars = 0, sumSunMin = 0, sumSleepMin = 0, sleepDays = 0;
 let proteinDays = 0, omegaDays = 0, magDays = 0, lateEatingItems = 0;
 let earliestMealMin = 24 * 60, latestMealMin = -1;
 let avgWakeMinSum = 0, wakeCount = 0;
@@ -7797,6 +7829,7 @@ if (tMin >= 21 * 60) lateEatingItems++;
 if (dayHasProteinBase(dObj)) proteinDays++;
 const dNut = getDayNutritionTotals(k);
 sumSugars += dNut.totalSugars;
+sumProtein += (dNut.totalProtein || 0);
 Object.keys(VITAMIN_DAILY_REF).forEach(v => { avgVit[v] += (dNut.vitTotals[v] || 0); });
 const joinedNames = items.map(x => normalizeText(x.name || '')).join(' | ');
 if (/omega\s*3|krill|oleo de peixe/.test(joinedNames)) omegaDays++;
@@ -7811,6 +7844,7 @@ const avgBurn = todayMaintKcal + (sumActKcal / nDays);
 const avgDeficit = avgBurn - avgKcal;
 const avgWaterMl = sumWater / nDays;
 const avgPureMl = sumPureWater / nDays;
+const avgProtG = sumProtein / nDays;
 const avgSugars = sumSugars / nDays;
 const waterGoal = state.waterGoalMl || 3500;
 const avgSleepMin = sleepDays > 0 ? Math.round(sumSleepMin / sleepDays) : 0;
@@ -7913,7 +7947,7 @@ if (proteinDays < Math.ceil(nDays * 0.6)) {
 findings.push({
 warn: true,
 title: '🥩 Proteína / Whey (Distribuir no Almoço e Jantar)',
-status: `${proteinDays}/${nDays} dias`,
+status: `${Math.round(avgProtG)}g / ${nGoals.proteinG || 135}g (${proteinDays}/${nDays}d)`,
 text: `Segundo a <strong>Harvard T.H. Chan</strong>, proteína adequada retarda o esvaziamento gástrico (mais saciedade), estabiliza a glicemia, exige mais calorias para digestão e <strong>preserva massa muscular</strong> durante o emagrecimento.`,
 studyUrl: 'https://nutritionsource.hsph.harvard.edu/2014/02/14/protein-carbs-and-weight-loss/',
 studyLabel: 'Ver guia Harvard Proteína'
@@ -8100,7 +8134,7 @@ const wb = normalizeWaterBreakdown(dayData);
 const sunMin = dayData.sunMin || 0;
 const sunGoal = state.sunGoalMin || 20;
 const dayNutSummary = getDayNutritionTotals(selectedDateKey);
-const { totalCarbs, totalSugars, totalFats, vitTotals } = dayNutSummary;
+const { totalProtein, totalCarbs, totalSugars, totalFats, vitTotals } = dayNutSummary;
 const nGoals = getEffectiveNutrientGoals(curW);
 const checks = [];
 const hasFood = items.length > 0;
@@ -8124,6 +8158,11 @@ checks.push({
 label: '😴 Meta de Sono',
 detail: daySleep ? `${formatSleepDuration(daySleep.durationMin)} / ${formatSleepDuration(SLEEP_GOAL_MIN)}` : `Não registrado (meta ${formatSleepDuration(SLEEP_GOAL_MIN)})`,
 done: Boolean(daySleep && daySleep.durationMin >= 420)
+});
+checks.push({
+label: '🥩 Meta de Proteínas',
+detail: `${(totalProtein || 0).toFixed(1).replace('.', ',')} / ${nGoals.proteinG || 135} g`,
+done: (totalProtein || 0) >= (nGoals.proteinG || 135)
 });
 checks.push({
 label: '🍞 Meta de Carboidratos',
@@ -8181,6 +8220,8 @@ const wFmt = curW.toFixed(2).replace('.', ',');
 const hint = document.getElementById('nutModalWeightHint');
 if (chk && chk.checked) {
 const dyn = computeWeightScaledNutrientGoals(curW);
+const pIn = document.getElementById('ngProtInput');
+if (pIn) pIn.value = dyn.proteinG;
 const cIn = document.getElementById('ngCarbsInput');
 const sIn = document.getElementById('ngSugarsInput');
 const fIn = document.getElementById('ngFatsInput');
@@ -8211,6 +8252,10 @@ hint.innerHTML = nGoals.autoByWeight !== false
 const box = document.getElementById('nutGoalsFormList');
 if (box) {
 let rowsHtml = `
+<div class="nut-goal-row">
+<label for="ngProtInput">🥩 Proteínas (g/dia)</label>
+<input type="number" inputmode="numeric" min="20" max="500" id="ngProtInput" value="${nGoals.proteinG || 135}">
+</div>
 <div class="nut-goal-row">
 <label for="ngCarbsInput">🍞 Carboidratos (g/dia)</label>
 <input type="number" inputmode="numeric" min="10" max="1000" id="ngCarbsInput" value="${nGoals.carbsG}">
@@ -8247,19 +8292,22 @@ const autoMode = chk ? chk.checked : true;
 const baseForW = computeWeightScaledNutrientGoals(curW);
 const next = {
 autoByWeight: autoMode,
+proteinG: baseForW.proteinG,
 carbsG: baseForW.carbsG,
 sugarsG: baseForW.sugarsG,
 fatsG: baseForW.fatsG,
 vitamins: { ...baseForW.vitamins },
 customVitamins: {}
 };
+const pVal = parseFloat(String(document.getElementById('ngProtInput').value).replace(',', '.'));
+if (!isNaN(pVal) && pVal >= 20 && pVal <= 500) next.proteinG = Math.round(pVal);
 const cVal = parseFloat(String(document.getElementById('ngCarbsInput').value).replace(',', '.'));
 const sVal = parseFloat(String(document.getElementById('ngSugarsInput').value).replace(',', '.'));
 const fVal = parseFloat(String(document.getElementById('ngFatsInput').value).replace(',', '.'));
 if (!isNaN(cVal) && cVal >= 10 && cVal <= 1000) next.carbsG = Math.round(cVal);
 if (!isNaN(sVal) && sVal >= 5 && sVal <= 500) next.sugarsG = Math.round(sVal);
 if (!isNaN(fVal) && fVal >= 10 && fVal <= 500) next.fatsG = Math.round(fVal);
-if (next.carbsG !== baseForW.carbsG || next.sugarsG !== baseForW.sugarsG || next.fatsG !== baseForW.fatsG) {
+if (next.proteinG !== baseForW.proteinG || next.carbsG !== baseForW.carbsG || next.sugarsG !== baseForW.sugarsG || next.fatsG !== baseForW.fatsG) {
 next.autoByWeight = false;
 }
 document.querySelectorAll('#nutGoalsFormList input[data-vit-key]').forEach(inp => {
@@ -8302,12 +8350,14 @@ return _cachedDayNut;
 const dayData = getDayData(dateKey);
 const items = Array.isArray(dayData.items) ? dayData.items : [];
 const daySunMin = (dayData && typeof dayData.sunMin === 'number') ? dayData.sunMin : 0;
+let totalProtein = 0;
 let totalCarbs = 0;
 let totalSugars = 0;
 let totalFats = 0;
 const vitTotals = {};
 const perItem = items.map(item => {
 const nut = getItemNutrition(item);
+totalProtein += (nut.protein || 0);
 totalCarbs += nut.carbs;
 totalSugars += nut.sugars;
 totalFats += nut.fats;
@@ -8323,6 +8373,7 @@ _cachedDayNut = {
 dayData,
 items,
 daySunMin,
+totalProtein,
 totalCarbs,
 totalSugars,
 totalFats,
@@ -8340,9 +8391,10 @@ if (dateLbl) dateLbl.textContent = selectedDateKey === todayKey ? 'Hoje' : info.
 const nutNextBtn = document.getElementById('btnNutNextDay');
 if (nutNextBtn) nutNextBtn.disabled = (selectedDateKey >= todayKey);
 const dayNut = getDayNutritionTotals(selectedDateKey);
-const { items, daySunMin, totalCarbs, totalSugars, totalFats, vitTotals, perItem } = dayNut;
+const { items, daySunMin, totalProtein, totalCarbs, totalSugars, totalFats, vitTotals, perItem } = dayNut;
 const cntEl = document.getElementById('nutItemsCount');
 if (cntEl) cntEl.textContent = `${items.length} ${items.length === 1 ? 'item' : 'itens'}`;
+const protSourceMap = new Map();
 const carbSourceMap = new Map();
 const sugarSourceMap = new Map();
 const fatSourceMap = new Map();
@@ -8366,6 +8418,7 @@ mapObj.set(label, (mapObj.get(label) || 0) + val);
 perItem.forEach(({ item, nut }) => {
 const kindIcon = getSourceKindTag(item);
 const labeledSource = `${kindIcon} ${item.name}`;
+addMacroSource(protSourceMap, labeledSource, nut.protein || 0);
 addMacroSource(carbSourceMap, labeledSource, nut.carbs);
 addMacroSource(sugarSourceMap, labeledSource, nut.sugars);
 addMacroSource(fatSourceMap, labeledSource, nut.fats);
@@ -8380,6 +8433,7 @@ vitSummaryParts.push(`${vName}: ${amtFmt} ${ref.unit}`);
 });
 perItemRows.push({
 name: labeledSource,
+protein: nut.protein || 0,
 carbs: nut.carbs,
 sugars: nut.sugars,
 fats: nut.fats,
@@ -8393,6 +8447,7 @@ if (!vitSourceMaps['Vitamina D (Sol)']) vitSourceMaps['Vitamina D (Sol)'] = new 
 vitSourceMaps['Vitamina D (Sol)'].set(sunLabel, (vitSourceMaps['Vitamina D (Sol)'].get(sunLabel) || 0) + sunVitUi);
 perItemRows.unshift({
 name: sunLabel,
+protein: 0,
 carbs: 0,
 sugars: 0,
 fats: 0,
@@ -8401,6 +8456,7 @@ vitText: `Vitamina D (Sol): ${sunVitUi.toLocaleString('pt-BR')} UI sintetizadas`
 }
 const curW = getCurrentWeightForCalc();
 const nGoals = getEffectiveNutrientGoals(curW);
+const protGoal = nGoals.proteinG || 135;
 const carbGoal = nGoals.carbsG || 230;
 const sugarLimit = nGoals.sugarsG || 45;
 const fatGoal = nGoals.fatsG || 70;
@@ -8411,9 +8467,17 @@ syncHintEl.innerHTML = nGoals.autoByWeight
 ? `⚖️ Metas atualizadas automaticamente pelo peso do dia (<strong>${wFmt} kg</strong>).`
 : `📌 Metas fixas personalizadas (peso atual: <strong>${wFmt} kg</strong>).`;
 }
+const protPct = protGoal > 0 ? Math.round((totalProtein / protGoal) * 100) : 0;
 const carbPct = carbGoal > 0 ? Math.round((totalCarbs / carbGoal) * 100) : 0;
 const sugarPct = sugarLimit > 0 ? Math.round((totalSugars / sugarLimit) * 100) : 0;
 const fatPct = fatGoal > 0 ? Math.round((totalFats / fatGoal) * 100) : 0;
+document.getElementById('nutProteinVal').textContent = `${totalProtein.toFixed(1).replace('.', ',')} g`;
+document.getElementById('nutProteinGoalSub').textContent = `Meta: ${protGoal} g (${protPct}%${protPct >= 100 ? ' ✓' : ''})`;
+const protBar = document.getElementById('nutProteinBar');
+if (protBar) {
+protBar.style.width = `${Math.min(100, protPct)}%`;
+protBar.style.backgroundColor = protPct >= 100 ? 'var(--primary)' : 'var(--activity-accent)';
+}
 document.getElementById('nutCarbsVal').textContent = `${totalCarbs.toFixed(1).replace('.', ',')} g`;
 document.getElementById('nutCarbsGoalSub').textContent = `Meta: ${carbGoal} g (${carbPct}%)`;
 const carbsBar = document.getElementById('nutCarbsBar');
@@ -8444,6 +8508,8 @@ const share = totalVal > 0 ? Math.round((val / totalVal) * 100) : 0;
 return `<div>• ${escapeHtml(lbl)} <strong>(${vFmt} • ${share}%)</strong></div>`;
 }).join('');
 };
+const protSrcEl = document.getElementById('nutProteinSources');
+if (protSrcEl) protSrcEl.innerHTML = formatMacroSourcesHtml(protSourceMap, totalProtein);
 const carbsSrcEl = document.getElementById('nutCarbsSources');
 if (carbsSrcEl) carbsSrcEl.innerHTML = formatMacroSourcesHtml(carbSourceMap, totalCarbs);
 const sugarsSrcEl = document.getElementById('nutSugarsSources');
@@ -8502,7 +8568,7 @@ detailEl.innerHTML = perItemRows.map(r => `
 <div class="vit-row">
 <div class="vit-row-top">
 <span>${escapeHtml(r.name)}</span>
-<span style="color:var(--text);font-size:0.76rem;">Carb ${r.carbs.toFixed(1).replace('.', ',')}g • Açúc ${r.sugars.toFixed(1).replace('.', ',')}g • Gord ${r.fats.toFixed(1).replace('.', ',')}g</span>
+<span style="color:var(--text);font-size:0.76rem;">Prot ${(r.protein || 0).toFixed(1).replace('.', ',')}g • Carb ${r.carbs.toFixed(1).replace('.', ',')}g • Açúc ${r.sugars.toFixed(1).replace('.', ',')}g • Gord ${r.fats.toFixed(1).replace('.', ',')}g</span>
 </div>
 <div class="vit-sources">${escapeHtml(r.vitText)}</div>
 </div>
@@ -9204,7 +9270,7 @@ return { title: `Hoje • ${ddmm.slice(0, 5)}`, sub: `${WEEKDAYS_PT[d.getDay()]}
 }
 return { title: `${WEEKDAYS_PT[d.getDay()]} • ${ddmm}`, sub: 'Toque aqui para voltar a Hoje' };
 }
-const PROTEIN_BASE_RE = /\b(?:frango|coxa|sobrecoxa|tulipa|asinha|drumete|moela|coracao|steak|peru|pernil|bife|picanha|maminha|fraldinha|file mignon|carne|patinho|acem|musculo|alcatra|contrafile|cupim|costela|costelinha|figado|almondega|quibe|kibe|ancho|chorizo|t-bone|tbone|lagarto|rosbife|hamburguer|burger|peixe|tilapia|merluza|salmao|sardinha|atum|camarao|bacalhau|moqueca|cacao|pintado|truta|manjuba|lula|ceviche|feijao|feijoada|tutu|baiao de dois|dobradinha|lentilha|grao de bico|grao-de-bico|ovo|ovos|omelete|whey)\b/;
+const PROTEIN_BASE_RE = /\b(?:frango|coxa|sobrecoxa|tulipa|asinha|drumete|moela|coracao|steak|peru|pernil|bife|picanha|maminha|fraldinha|file mignon|carne|patinho|acem|musculo|alcatra|contrafile|cupim|costela|costelinha|figado|almondega|quibe|kibe|ancho|chorizo|t-bone|tbone|lagarto|rosbife|hamburguer|burger|lombo|bisteca|linguica|calabresa|paio|presunto|mortadela|salame|peixe|tilapia|merluza|salmao|sardinha|atum|camarao|bacalhau|moqueca|cacao|pintado|truta|manjuba|lula|ceviche|polvo|ostra|mexilhao|siri|feijao|feijoada|tutu|baiao de dois|dobradinha|lentilha|grao de bico|grao-de-bico|soja|tofu|edamame|ovo|ovos|omelete|clara|crepioca|whey|albumina|caseina|proteina|proteica|proteico|yopro|iogurte|kefir|queijo|mussarela|cottage|ricota|requeijao|strogonoff|estrogonofe|parmegiana|escondidinho|galinhada|yakisoba|lasanha|marmita|prato feito|cordeiro|pato|ossobuco|rabada|vaca atolada|x-salada|x-bacon|cheeseburger)\b/;
 function isProteinBaseItem(item) {
 if (!item || !item.name) return false;
 return PROTEIN_BASE_RE.test(normalizeText(item.name));
