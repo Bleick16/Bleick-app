@@ -13,7 +13,7 @@
   <script>
 (function() {
   try {
-    var TARGET_VER = '9.82';
+    var TARGET_VER = '9.89';
     var seenVer = localStorage.getItem('bleick_sw_purged_ver');
     if (seenVer !== TARGET_VER) {
       localStorage.setItem('bleick_sw_purged_ver', TARGET_VER);
@@ -39,7 +39,7 @@
 })();
   </script>
   <meta name="description" content="Bleick - Controle diário de saldo calórico, perda de peso, vitaminas, suplementos, água e atividades físicas.">
-  <title>Bleick v9.82</title>
+  <title>Bleick v9.89</title>
   <script>
     (function() {
       try {
@@ -2147,7 +2147,7 @@ color: var(--primary-contrast);
 <body>
 <div class="app-container">
 <header>
-<h1><img src="data:image/png;base64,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" decoding="async" alt="Bleick" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);object-fit:cover;"> Bleick <small style="font-size:0.72rem;color:var(--primary);font-weight:700;">v9.82</small></h1>
+<h1><img src="data:image/png;base64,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" decoding="async" alt="Bleick" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);object-fit:cover;"> Bleick <small style="font-size:0.72rem;color:var(--primary);font-weight:700;">v9.89</small></h1>
 <div class="header-actions">
 <button type="button" class="btn-top" id="btnThemeToggle" onclick="toggleTheme()" title="Alternar modo claro/escuro" aria-label="Alternar modo claro e escuro">☀️</button>
 <button type="button" class="btn-top btn-drive" id="btnDriveModal" onclick="openDriveModal()" title="Backup no Google Drive"><span class="drive-dot" id="driveDot"></span>☁️</button>
@@ -2847,7 +2847,7 @@ color: var(--primary-contrast);
 <div class="drive-status-box">
 <div>Status: <strong id="driveStatusLabel">Não configurado</strong></div>
 <div>Último backup: <strong id="driveLastSyncLabel">Nunca</strong></div>
-<div>Versão atual do app: <strong id="driveAppVersionLabel">v9.82</strong></div>
+<div>Versão atual do app: <strong id="driveAppVersionLabel">v9.89</strong></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:6px;">
 <label for="driveUrlInput" class="hint"><strong>Link do Web App (Google Apps Script):</strong></label>
@@ -4500,6 +4500,518 @@ const FOOD_DB = [
 { cat: 'doces', keys: ['bolo caseiro 150g'], name: 'Bolo caseiro simples (150g)', kcal: 472 },
 { cat: 'doces', keys: ['torta doce 150g'], name: 'Torta doce recheada (150g)', kcal: 495 },
 { cat: 'doces', keys: ['mousse 150g'], name: 'Mousse tradicional (150g)', kcal: 382 },
+{ cat: 'bebidas', keys: ['fanta uva zero', 'fanta uva diet'], name: 'Fanta Uva Zero Açúcar (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['fanta guarana zero', 'fanta guaraná zero'], name: 'Fanta Guaraná Zero Açúcar (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['fanta maracuja', 'fanta maracujá'], name: 'Fanta Maracujá Normal (lata 350ml)', kcal: 138 },
+{ cat: 'bebidas', keys: ['fanta maracuja zero', 'fanta maracujá zero'], name: 'Fanta Maracujá Zero (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['fanta misterios', 'fanta mistérios'], name: 'Fanta Mistérios Zero (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['sukita zero', 'sukita laranja zero'], name: 'Sukita Laranja Zero Açúcar (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['sukita uva'], name: 'Sukita Uva Normal (lata 350ml)', kcal: 148 },
+{ cat: 'bebidas', keys: ['guarana jesus', 'guaraná jesus'], name: 'Guaraná Jesus Original (lata 350ml)', kcal: 145 },
+{ cat: 'bebidas', keys: ['guarana jesus zero', 'guaraná jesus zero'], name: 'Guaraná Jesus Zero Açúcar (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['pepsi black limao', 'pepsi black limão'], name: 'Pepsi Black Twist Limão Zero (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['sprite lemon fresh', 'lemon fresh'], name: 'Sprite Lemon Fresh Zero (510ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['h2oh limoneto', 'h2oh limao'], name: 'H2OH! Limão / Limoneto Zero (500ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['aquarius fresh'], name: 'Aquarius Fresh Limão Zero (510ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['del valle kapo', 'kapo'], name: 'Suco Del Valle Kapo (caixinha 200ml)', kcal: 82 },
+{ cat: 'bebidas', keys: ['del valle uva', 'suco del valle uva'], name: 'Suco Del Valle Néctar Uva (lata 290ml)', kcal: 135 },
+{ cat: 'bebidas', keys: ['del valle pessego', 'del valle pêssego'], name: 'Suco Del Valle Néctar Pêssego (lata 290ml)', kcal: 128 },
+{ cat: 'bebidas', keys: ['del valle maracuja', 'del valle maracujá'], name: 'Suco Del Valle Néctar Maracujá (lata 290ml)', kcal: 122 },
+{ cat: 'bebidas', keys: ['ades original', 'ades soja'], name: 'AdeS Bebida de Soja Original (200ml)', kcal: 82 },
+{ cat: 'bebidas', keys: ['ades zero', 'ades maca zero'], name: 'AdeS Zero Açúcar Sabores (200ml)', kcal: 42 },
+{ cat: 'bebidas', keys: ['toddynho zero'], name: 'Toddynho Zero Açúcar (200ml)', kcal: 118 },
+{ cat: 'bebidas', keys: ['nescau pronto', 'nescau caixinha'], name: 'Nescau Prontinho (caixinha 200ml)', kcal: 168 },
+{ cat: 'bebidas', keys: ['pirakids'], name: 'Achocolatado Pirakids Piracanjuba (200ml)', kcal: 164 },
+{ cat: 'bebidas', keys: ['italacinho'], name: 'Achocolatado Italacinho (200ml)', kcal: 162 },
+{ cat: 'bebidas', keys: ['itambé nolac', 'itambe zero lactose'], name: 'Leite Itambé Zero Lactose Semidesnatado (200ml)', kcal: 86 },
+{ cat: 'bebidas', keys: ['piracanjuba whey', 'whey piracanjuba'], name: 'Piracanjuba Whey Bebida Láctea 23g Proteína (250ml)', kcal: 148, protein: 23.0, carbs: 8.5, sugars: 6.0, fats: 2.2, vitamins: {} },
+{ cat: 'bebidas', keys: ['itambe pro', 'itambé pro'], name: 'Itambé PRO Bebida Láctea 26g Proteína (250ml)', kcal: 155, protein: 26.0, carbs: 9.0, sugars: 6.5, fats: 1.5, vitamins: {} },
+{ cat: 'bebidas', keys: ['verde campo natural whey', 'natural whey'], name: 'Verde Campo Natural Whey 14g/24g (250ml)', kcal: 142, protein: 20.0, carbs: 10.0, sugars: 8.0, fats: 2.0, vitamins: {} },
+{ cat: 'bebidas', keys: ['monster zero ultra', 'monster white'], name: 'Monster Energy Ultra Zero White (lata 473ml)', kcal: 10 },
+{ cat: 'bebidas', keys: ['monster ultra sunrise'], name: 'Monster Ultra Sunrise Laranja Zero (lata 473ml)', kcal: 12 },
+{ cat: 'bebidas', keys: ['monster ultra strawberry', 'monster morango zero'], name: 'Monster Ultra Strawberry Dreams Zero (lata 473ml)', kcal: 10 },
+{ cat: 'bebidas', keys: ['red bull zero acucar', 'red bull zero açúcar'], name: 'Red Bull Zero Açúcar Cinza (lata 250ml)', kcal: 6 },
+{ cat: 'bebidas', keys: ['red bull morango pessego'], name: 'Red Bull Summer Morango e Pêssego (lata 250ml)', kcal: 115 },
+{ cat: 'bebidas', keys: ['red bull maracuja melao', 'red bull maracujá'], name: 'Red Bull Editions Maracujá & Melão (lata 250ml)', kcal: 115 },
+{ cat: 'bebidas', keys: ['baly maca verde', 'baly maçã verde'], name: 'Energético Baly Maçã Verde (lata 473ml)', kcal: 215 },
+{ cat: 'bebidas', keys: ['baly melancia zero'], name: 'Energético Baly Melancia Zero Açúcar (lata 473ml)', kcal: 12 },
+{ cat: 'bebidas', keys: ['starbucks frappuccino garrafa'], name: 'Starbucks Frappuccino Garrafa Vidro (281ml)', kcal: 200 },
+{ cat: 'bebidas', keys: ['nescafe dolce gusto cappuccino'], name: 'Nescafé Dolce Gusto Cappuccino (200ml)', kcal: 86 },
+{ cat: 'bebidas', keys: ['nescafe dolce gusto espresso'], name: 'Nescafé Dolce Gusto Espresso (50ml)', kcal: 2 },
+{ cat: 'bebidas', keys: ['3 coracoes cappuccino', 'três corações cappuccino'], name: 'Cappuccino 3 Corações Clássico (200ml)', kcal: 92 },
+{ cat: 'bebidas', keys: ['guaraviton', 'guaravita'], name: 'Guaravita / Guaraviton Tradicional (290ml)', kcal: 115 },
+{ cat: 'bebidas', keys: ['tubaína', 'tubaina'], name: 'Tubaína Funada / Ferráspari (350ml)', kcal: 142 },
+{ cat: 'bebidas', keys: ['brahma duplo malte'], name: 'Cerveja Brahma Duplo Malte (lata 350ml)', kcal: 155 },
+{ cat: 'bebidas', keys: ['spaten'], name: 'Cerveja Spaten Munich (lata 350ml)', kcal: 148 },
+{ cat: 'bebidas', keys: ['amstel'], name: 'Cerveja Amstel Lager (lata 350ml)', kcal: 138 },
+{ cat: 'bebidas', keys: ['michelob ultra'], name: 'Cerveja Michelob Ultra Low Carb (long neck 330ml)', kcal: 79 },
+{ cat: 'bebidas', keys: ['budweiser zero'], name: 'Cerveja Budweiser Zero Álcool (lata 350ml)', kcal: 52 },
+{ cat: 'bebidas', keys: ['heineken 0.0', 'heineken zero'], name: 'Cerveja Heineken 0.0 Zero Álcool (lata 330ml)', kcal: 69 },
+{ cat: 'bebidas', keys: ['smirnoff ice'], name: 'Smirnoff Ice Original (long neck 275ml)', kcal: 188 },
+{ cat: 'bebidas', keys: ['skol beats gt', 'skol beats sops', 'skol beats'], name: 'Skol Beats Senses / GT (lata 269ml)', kcal: 175 },
+{ cat: 'doces', keys: ['cacau show trufa', 'trufa cacau show'], name: 'Trufa Tradicional Cacau Show (1 un - 30g)', kcal: 155 },
+{ cat: 'doces', keys: ['cacau show lanut', 'lanut'], name: 'Tablete / Bombom Cacau Show laNut Avelã (30g)', kcal: 168 },
+{ cat: 'doces', keys: ['cacau show lacreme', 'lacreme'], name: 'Chocolate Cacau Show laCreme ao Leite (25g)', kcal: 139 },
+{ cat: 'doces', keys: ['kopenhagen lingua de gato', 'lingua de gato'], name: 'Língua de Gato Kopenhagen (3 unidades - 25g)', kcal: 138 },
+{ cat: 'doces', keys: ['kopenhagen nhá benta', 'nha benta'], name: 'Nhá Benta Kopenhagen Tradicional (1 un - 50g)', kcal: 198 },
+{ cat: 'doces', keys: ['lindt lindor', 'lindor'], name: 'Bombom Lindt Lindor ao Leite (1 unidade - 12,5g)', kcal: 78 },
+{ cat: 'doces', keys: ['milka bubbly'], name: 'Chocolate Milka Bubbly Aerado (barra 90g)', kcal: 480 },
+{ cat: 'doces', keys: ['milka caramel'], name: 'Chocolate Milka Caramel (barra 100g)', kcal: 495 },
+{ cat: 'doces', keys: ['milka daim'], name: 'Chocolate Milka Daim Crocante (barra 100g)', kcal: 525 },
+{ cat: 'doces', keys: ['lacta ao leite'], name: 'Chocolate Lacta ao Leite (barra 80g)', kcal: 424 },
+{ cat: 'doces', keys: ['lacta meio amargo'], name: 'Chocolate Lacta Meio Amargo 40% (barra 80g)', kcal: 415 },
+{ cat: 'doces', keys: ['lacta sonho de valsa barra'], name: 'Barra Lacta Sonho de Valsa (98g)', kcal: 520 },
+{ cat: 'doces', keys: ['lacta ouro branco barra'], name: 'Barra Lacta Ouro Branco (98g)', kcal: 525 },
+{ cat: 'doces', keys: ['lacta 5 star', '5star'], name: 'Chocolate Lacta 5Star (1 unidade - 40g)', kcal: 194 },
+{ cat: 'doces', keys: ['garoto crocante', 'crocante garoto'], name: 'Bombom / Barra Garoto Crocante (25g)', kcal: 128 },
+{ cat: 'doces', keys: ['garoto opereta', 'opereta'], name: 'Chocolate Branco Garoto Opereta (25g)', kcal: 134 },
+{ cat: 'doces', keys: ['garoto talo', 'talento diet'], name: 'Chocolate Garoto Talento Diet Zero Açúcar (25g)', kcal: 118 },
+{ cat: 'doces', keys: ['nestle crunch unidade', 'crunch 25g'], name: 'Chocolate Nestlé Crunch (25g)', kcal: 134 },
+{ cat: 'doces', keys: ['nestle galak barra'], name: 'Chocolate Nestlé Galak Branco (barra 80g)', kcal: 432 },
+{ cat: 'doces', keys: ['nestle classic meio amargo'], name: 'Chocolate Nestlé Classic Meio Amargo (barra 80g)', kcal: 416 },
+{ cat: 'doces', keys: ['bauducco panetone', 'bauducco chocotone'], name: 'Panetone / Chocotone Bauducco (1 fatia - 80g)', kcal: 298 },
+{ cat: 'doces', keys: ['bauducco wafer'], name: 'Wafer Bauducco Chocolate / Morango (4 un - 30g)', kcal: 154 },
+{ cat: 'doces', keys: ['bauducco cookie'], name: 'Cookie Bauducco Gotas de Chocolate (40g)', kcal: 192 },
+{ cat: 'doces', keys: ['bauducco bolinho'], name: 'Bolinho Bauducco Duplo Chocolate / Laranja (40g)', kcal: 148 },
+{ cat: 'doces', keys: ['ana maria', 'bolinho ana maria'], name: 'Bolinho Pullman Ana Maria (1 unidade - 35g)', kcal: 132 },
+{ cat: 'doces', keys: ['piraque maltado', 'piraque leite maltado'], name: 'Biscoito Piraquê Leite Maltado (5 un - 30g)', kcal: 136 },
+{ cat: 'doces', keys: ['piraque goiabinha'], name: 'Biscoito Piraquê Goiabinha (3 unidades - 35g)', kcal: 145 },
+{ cat: 'doces', keys: ['toddy cookie', 'cookie toddy'], name: 'Cookie Toddy Original (4 unidades - 40g)', kcal: 196 },
+{ cat: 'doces', keys: ['oreo golden'], name: 'Biscoito Oreo Golden Baunilha (3 unidades - 36g)', kcal: 172 },
+{ cat: 'doces', keys: ['kinder bueno dark'], name: 'Kinder Bueno Dark (1 pacote 2 un - 43g)', kcal: 242 },
+{ cat: 'doces', keys: ['kinder maxi'], name: 'Kinder Chocolate Maxi (1 barra - 21g)', kcal: 119 },
+{ cat: 'doces', keys: ['nutella b-ready', 'b-ready'], name: 'Nutella B-ready (1 unidade - 22g)', kcal: 115 },
+{ cat: 'doces', keys: ['baccio di latte', 'bacio di latte'], name: 'Sorvete Bacio di Latte (copo P - 120g)', kcal: 260 },
+{ cat: 'doces', keys: ['haagen dazs', 'haagen-dazs'], name: 'Sorvete Häagen-Dazs Macadâmia / Doce de Leite (100g)', kcal: 285 },
+{ cat: 'doces', keys: ['ben and jerrys', 'ben & jerrys'], name: 'Sorvete Ben & Jerry\'s (100g)', kcal: 275 },
+{ cat: 'doces', keys: ['kibon tabuada', 'kibon magnum'], name: 'Sorvete Kibon Magnum Pote (100g)', kcal: 295 },
+{ cat: 'doces', keys: ['kibon cornetto'], name: 'Sorvete Kibon Cornetto Clássico (1 un - 85g)', kcal: 225 },
+{ cat: 'doces', keys: ['kibon fruttare'], name: 'Picolé Kibon Fruttare Limão / Uva / Morango (60g)', kcal: 65 },
+{ cat: 'doces', keys: ['mentos rainbow', 'mentos fruta'], name: 'Mentos Fruit / Rainbow (5 balas - 14g)', kcal: 54 },
+{ cat: 'doces', keys: ['tic tac'], name: 'Tic Tac Menta / Laranja (10 pastilhas - 5g)', kcal: 19 },
+{ cat: 'doces', keys: ['fini tubes'], name: 'Fini Tubes Morango / Uva (porção 30g)', kcal: 110 },
+{ cat: 'doces', keys: ['fini minhoca'], name: 'Fini Minhocas Cítricas (porção 30g)', kcal: 104 },
+{ cat: 'doces', keys: ['trento massimo'], name: 'Chocolate Trento Massimo (1 unidade - 30g)', kcal: 158 },
+{ cat: 'doces', keys: ['trento bites'], name: 'Chocolate Trento Bites (porção 30g)', kcal: 156 },
+{ cat: 'refeicoes', keys: ['sadia lasanha', 'lasanha sadia'], name: 'Lasanha à Bolonhesa Sadia (meia caixa - 300g)', kcal: 420 },
+{ cat: 'refeicoes', keys: ['perdigao lasanha', 'lasanha perdigao'], name: 'Lasanha Perdigão Bolonhesa / 4 Queijos (300g)', kcal: 435 },
+{ cat: 'refeicoes', keys: ['sadia hot pocket', 'hot pocket'], name: 'Hot Pocket Sadia X-Burguer / Calabresa (1 un - 145g)', kcal: 385 },
+{ cat: 'refeicoes', keys: ['seara nature', 'seara gourmet'], name: 'Hambúrguer Seara Gourmet Angus (1 unidade - 120g)', kcal: 285 },
+{ cat: 'refeicoes', keys: ['sadia nuggets', 'tekitos'], name: 'Nuggets Sadia / Tekitos Seara (5 unidades - 100g)', kcal: 265 },
+{ cat: 'refeicoes', keys: ['perdigao linguica', 'linguica perdigao'], name: 'Linguiça Toscana Perdigão Na Brasa (100g)', kcal: 280 },
+{ cat: 'refeicoes', keys: ['swift picanha', 'picanha swift'], name: 'Picanha Bovina Swift Assada (150g)', kcal: 365 },
+{ cat: 'refeicoes', keys: ['swift file de frango', 'frango swift'], name: 'Filé de Peito de Frango Swift Grelhado (150g)', kcal: 238 },
+{ cat: 'refeicoes', keys: ['swift tilapia', 'tilapia swift'], name: 'Filé de Tilápia Swift Grelhado (150g)', kcal: 192 },
+{ cat: 'refeicoes', keys: ['mcchicken'], name: 'McChicken McDonald\'s (1 unidade)', kcal: 410 },
+{ cat: 'refeicoes', keys: ['mcnuggets 6'], name: 'Chicken McNuggets McDonald\'s (6 unidades)', kcal: 255 },
+{ cat: 'refeicoes', keys: ['mcnuggets 10'], name: 'Chicken McNuggets McDonald\'s (10 unidades)', kcal: 425 },
+{ cat: 'refeicoes', keys: ['mcfritas media', 'mcfritas média'], name: 'McFritas Média McDonald\'s (1 unidade)', kcal: 315 },
+{ cat: 'refeicoes', keys: ['whopper'], name: 'Whopper Burger King (1 unidade)', kcal: 660 },
+{ cat: 'refeicoes', keys: ['whopper jr'], name: 'Whopper Jr. Burger King (1 unidade)', kcal: 340 },
+{ cat: 'refeicoes', keys: ['bk stacker duplo'], name: 'Stacker Duplo Bacon Burger King (1 unidade)', kcal: 680 },
+{ cat: 'refeicoes', keys: ['subway frango teriyaki 15'], name: 'Subway Sanduíche 15cm Frango Teriyaki (1 un)', kcal: 345 },
+{ cat: 'refeicoes', keys: ['subway bmt 15'], name: 'Subway Sanduíche 15cm Italiano B.M.T. (1 un)', kcal: 410 },
+{ cat: 'refeicoes', keys: ['subway carne e queijo 15'], name: 'Subway Sanduíche 15cm Carne e Queijo (1 un)', kcal: 390 },
+{ cat: 'refeicoes', keys: ['outback ribs', 'costela outback'], name: 'Ribs on the Barbie Outback (meia porção - 300g)', kcal: 780 },
+{ cat: 'refeicoes', keys: ['outback bloomin onion'], name: 'Bloomin\' Onion Outback (porção individual - 150g)', kcal: 420 },
+{ cat: 'refeicoes', keys: ['outback pao australiano'], name: 'Pão Australiano Outback com Manteiga (1 un - 120g)', kcal: 380 },
+{ cat: 'refeicoes', keys: ['habibs kibe', 'kibe habibs'], name: 'Kibe Frito Habib\'s (1 unidade - 85g)', kcal: 215 },
+{ cat: 'refeicoes', keys: ['habibs pastel de belem'], name: 'Pastel de Belém Habib\'s (1 unidade - 60g)', kcal: 195 },
+{ cat: 'refeicoes', keys: ['dominos pepperoni', 'pizza dominos'], name: 'Pizza Domino\'s Pepperoni Média (1 fatia)', kcal: 275 },
+{ cat: 'refeicoes', keys: ['pizza hut pan'], name: 'Pizza Hut Massa Pan Mussarela / Calabresa (1 fatia)', kcal: 340 },
+{ cat: 'refeicoes', keys: ['nissin cup noodles'], name: 'Cup Noodles Nissin Galinha Caipira / Carne (69g)', kcal: 310 },
+{ cat: 'refeicoes', keys: ['nissin miojo turma da monica'], name: 'Miojo Nissin Turma da Mônica Tomate/Galinha (85g)', kcal: 378 },
+{ cat: 'refeicoes', keys: ['bauducco pao de forma', 'pullman pao de forma'], name: 'Pão de Forma Tradicional Pullman / Wickbold (2 fatias - 50g)', kcal: 132 },
+{ cat: 'refeicoes', keys: ['wickbold grao sabor', 'wickbold integral'], name: 'Pão Integral Wickbold Grão Sabor (2 fatias - 50g)', kcal: 128 },
+{ cat: 'refeicoes', keys: ['visconti torrada'], name: 'Torrada Tradicional Bauducco / Visconti (3 fatias - 30g)', kcal: 114 },
+{ cat: 'refeicoes', keys: ['polenguinho'], name: 'Queijo Processado Polenguinho Original (1 un - 17g)', kcal: 54 },
+{ cat: 'refeicoes', keys: ['philadelphia cream cheese'], name: 'Cream Cheese Philadelphia Tradicional (30g)', kcal: 82 },
+{ cat: 'refeicoes', keys: ['vigor grego', 'iogurte grego vigor'], name: 'Iogurte Grego Vigor Tradicional (1 pote - 90g)', kcal: 118, protein: 4.5, carbs: 13.0, sugars: 11.0, fats: 5.2, vitamins: {} },
+{ cat: 'refeicoes', keys: ['danone activia'], name: 'Iogurte Activia Danone Ameixa / Natural (170g)', kcal: 145, protein: 5.5, carbs: 21.0, sugars: 18.0, fats: 4.2, vitamins: {} },
+{ cat: 'refeicoes', keys: ['nestle grego'], name: 'Iogurte Nestlé Grego Tradicional (90g)', kcal: 122, protein: 4.2, carbs: 14.0, sugars: 12.0, fats: 5.4, vitamins: {} },
+{ cat: 'refeicoes', keys: ['catupiry original'], name: 'Requeijão Catupiry Original (1 colher sopa - 30g)', kcal: 84 },
+{ cat: 'refeicoes', keys: ['tirolez queijo minas'], name: 'Queijo Minas Frescal Tirolez (2 fatias - 50g)', kcal: 126 },
+{ cat: 'refeicoes', keys: ['president brie', 'queijo president'], name: 'Queijo Brie Président (30g)', kcal: 101 },
+{ cat: 'refeicoes', keys: ['seara peito de peru'], name: 'Peito de Peru Defumado Seara / Sadia (2 fatias - 40g)', kcal: 44 },
+{ cat: 'refeicoes', keys: ['ceratti mortadela'], name: 'Mortadela Bologna Ceratti (2 fatias - 40g)', kcal: 115 },
+{ cat: 'refeicoes', keys: ['hellmanns maionese'], name: 'Maionese Hellmann\'s Tradicional (1 colher sopa - 12g)', kcal: 40 },
+{ cat: 'refeicoes', keys: ['heinz ketchup'], name: 'Ketchup Heinz Tradicional (1 colher sopa - 15g)', kcal: 18 },
+{ cat: 'refeicoes', keys: ['heinz barbecue'], name: 'Molho Barbecue Heinz (1 colher sopa - 20g)', kcal: 32 },
+{ cat: 'suplementos', keys: ['max titanium top whey 3w', 'top whey 3w'], name: 'Top Whey 3W Max Titanium (40g - 2 scoops)', kcal: 156, protein: 31.0, carbs: 4.4, sugars: 2.0, fats: 1.6, vitamins: {} },
+{ cat: 'suplementos', keys: ['integralmedica whey 100', '100 pure whey'], name: 'Whey 100% Pure Integralmedica (30g - 2 scoops)', kcal: 122, protein: 21.0, carbs: 4.9, sugars: 2.5, fats: 2.0, vitamins: {} },
+{ cat: 'suplementos', keys: ['dux whey concentrado'], name: 'Whey Protein Concentrado DUX Nutrition (30g - 1 scoop)', kcal: 120, protein: 20.0, carbs: 4.8, sugars: 2.5, fats: 2.2, vitamins: {} },
+{ cat: 'suplementos', keys: ['dux whey isolado'], name: 'Whey Protein Isolado DUX Nutrition (30g - 1 scoop)', kcal: 112, protein: 24.0, carbs: 1.8, sugars: 0.8, fats: 0.8, vitamins: {} },
+{ cat: 'suplementos', keys: ['growth medium whey'], name: 'Medium Whey Protein Growth (30g)', kcal: 122, protein: 18.0, carbs: 6.5, sugars: 3.0, fats: 2.5, vitamins: {} },
+{ cat: 'suplementos', keys: ['gold standard whey', 'optimum nutrition whey'], name: 'Whey Gold Standard Optimum Nutrition (30,4g - 1 scoop)', kcal: 120, protein: 24.0, carbs: 3.0, sugars: 1.0, fats: 1.5, vitamins: {} },
+{ cat: 'suplementos', keys: ['soldiers creatina', 'creatina soldiers'], name: 'Creatina Monohidratada Soldiers Nutrition (3g)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['max titanium creatina', 'creatina max'], name: 'Creatina Monohidratada Max Titanium (3g)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['black skull caveira preta'], name: 'Creatina Caveira Preta Black Skull (3g)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['puravida alpha men', 'puravida multi'], name: 'Puravida Multivitamínico Alpha / Daily (2 cáps)', kcal: 8, protein: 0, carbs: 0, sugars: 0, fats: 0.8, vitamins: { 'Vitamina A': 600, 'Vitamina C': 90, 'Vitamina D (Sol)': 2000, 'Vitamina E': 15, 'Vitamina K': 120, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.7, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['equaliv multi', 'multivitaminico equaliv'], name: 'Equaliv Multivitamínico A-Z (1 cáps)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 2000, 'Vitamina E': 10, 'Vitamina K': 65, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['ocean drop multivitaminico', 'ocean drop spirulina'], name: 'Ocean Drop Spirulina / Multivitamínico (4 comp)', kcal: 8, protein: 1.5, carbs: 0.4, sugars: 0, fats: 0.1, vitamins: { 'Vitamina A': 200, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['now foods vitamina d3', 'now vitamina d'], name: 'NOW Foods Vitamina D-3 2.000 UI (1 softgel)', kcal: 2, protein: 0, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 2000 } },
+{ cat: 'suplementos', keys: ['now foods omega 3', 'now omega 3'], name: 'NOW Foods Ultra Omega-3 (1 softgel)', kcal: 10, protein: 0, carbs: 0, sugars: 0, fats: 1.0, vitamins: {} },
+{ cat: 'suplementos', keys: ['sundown vitamina c'], name: 'Sundown Naturals Vitamina C 500mg (1 comp)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 500 } },
+{ cat: 'suplementos', keys: ['sundown vitamina d3'], name: 'Sundown Naturals Vitamina D3 2.000 UI (1 cáps)', kcal: 2, protein: 0, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 2000 } },
+{ cat: 'suplementos', keys: ['one a day', 'bayer one a day'], name: 'One A Day Bayer Homem / Mulher (1 comp)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 90, 'Vitamina D (Sol)': 1000, 'Vitamina E': 15, 'Vitamina K': 30, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.7, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['gerovital'], name: 'Gerovital EMS Polivitamínico + Ginseng (1 cáps)', kcal: 4, protein: 0, carbs: 0.2, sugars: 0, fats: 0.3, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['centrum select'], name: 'Centrum Select 50+ (1 comp)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 400, 'Vitamina E': 15, 'Vitamina K': 25, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.7, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['lavitan cdzse', 'lavitan imunidade'], name: 'Lavitan CDZSE Imunidade (Vit C + D + Zinco + Selênio + E)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 500, 'Vitamina D (Sol)': 2000, 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['lavitan cabelo e unha', 'lavitan hair'], name: 'Lavitan Mais Hair Cabelos e Unhas (1 cáps)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 1.3 } },
+{ cat: 'suplementos', keys: ['bio-c', 'bio c', 'bio c 1g'], name: 'Bio-C União Química Vitamina C 1g (1 comp eferv.)', kcal: 8, protein: 0, carbs: 1.5, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000 } },
+{ cat: 'suplementos', keys: ['energil c'], name: 'Energil C EMS Vitamina C 1g (1 comp eferv.)', kcal: 8, protein: 0, carbs: 1.5, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 1000 } },
+{ cat: 'suplementos', keys: ['neurobion'], name: 'Neurobion P&G Complexo B B1+B6+B12 (1 comp)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 100, 'Vitamina B12': 5000 } },
+{ cat: 'suplementos', keys: ['benerva'], name: 'Benerva Bayer Vitamina B1 300mg (1 comp)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['depura 2000', 'doss 2000'], name: 'Vitamina D3 2.000 UI Depura / Doss (1 cáps)', kcal: 2, protein: 0, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 2000 } },
+{ cat: 'suplementos', keys: ['vitafor magnesio', 'magnesio dimalato vitafor'], name: 'Magnésio Dimalato Vitafor (2 cáps)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['essential magnesio', 'magnesio essential'], name: 'Magnésio Essential Nutrition (2 cáps)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['puravida bio omega', 'omega 3 puravida'], name: 'Ômega 3 Puravida Bio Ômega (2 cáps)', kcal: 18, protein: 0, carbs: 0, sugars: 0, fats: 2.0, vitamins: { 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['vitafor coq10', 'coq10 vitafor'], name: 'Coenzima Q10 Vitafor 100mg (1 cáps)', kcal: 5, protein: 0, carbs: 0, sugars: 0, fats: 0.5, vitamins: { 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['dux pre treino', 'fresh dux'], name: 'Pré-Treino DUX Nutrition (1 scoop - 8g)', kcal: 15, protein: 0, carbs: 3.5, sugars: 0, fats: 0, vitamins: { 'Vitamina B3 (Niacina)': 16, 'Vitamina B6': 1.3 } },
+{ cat: 'suplementos', keys: ['max titanium horus', 'horus max'], name: 'Pré-Treino Hórus Max Titanium (1 scoop - 8,4g)', kcal: 16, protein: 0, carbs: 3.8, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['integralmedica evora', 'evora pw'], name: 'Pré-Treino Évora PW Integralmedica (1 scoop - 5g)', kcal: 10, protein: 0, carbs: 2.2, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['bold bar', 'barra bold'], name: 'Barra de Proteína Bold Bar (60g)', kcal: 225, protein: 20.0, carbs: 18.0, sugars: 3.0, fats: 8.5, vitamins: {} },
+{ cat: 'suplementos', keys: ['nutrata proto bar', 'proto bar'], name: 'Barra de Proteína Nutrata Proto Bar (70g)', kcal: 260, protein: 21.0, carbs: 22.0, sugars: 4.0, fats: 9.5, vitamins: {} },
+{ cat: 'suplementos', keys: ['growth barra de proteina', 'barra growth'], name: 'Barra de Proteína Growth Supplements (30g)', kcal: 110, protein: 10.0, carbs: 9.0, sugars: 1.5, fats: 3.8, vitamins: {} },
+{ cat: 'suplementos', keys: ['dr peanut avela', 'dr peanut bueno'], name: 'Pasta de Amendoim Dr. Peanut Sabores (15g)', kcal: 88, protein: 3.6, carbs: 3.5, sugars: 1.0, fats: 7.0, vitamins: { 'Vitamina E': 1.2 } },
+{ cat: 'bebidas', keys: ['fanta uva normal'], name: 'Fanta Uva Normal (lata 350ml)', kcal: 147 },
+{ cat: 'bebidas', keys: ['fanta laranja 200', 'fanta caculinha'], name: 'Fanta Laranja Caçulinha (200ml)', kcal: 76 },
+{ cat: 'bebidas', keys: ['coca cola cafe', 'coca cafe', 'coca-cola café'], name: 'Coca-Cola Plus Café Espresso (lata 220ml)', kcal: 48 },
+{ cat: 'bebidas', keys: ['coca cola sem cafeina'], name: 'Coca-Cola Sem Cafeína / Zero (lata 350ml)', kcal: 0 },
+{ cat: 'bebidas', keys: ['schweppes ginger ale'], name: 'Schweppes Ginger Ale (lata 350ml)', kcal: 115 },
+{ cat: 'bebidas', keys: ['schweppes tonica rose', 'schweppes tônica rosé'], name: 'Schweppes Tônica Rosé / Botanical (lata 350ml)', kcal: 110 },
+{ cat: 'bebidas', keys: ['dolly laranja'], name: 'Dolly Laranja (lata 350ml)', kcal: 140 },
+{ cat: 'bebidas', keys: ['dolly limao'], name: 'Dolly Limão (lata 350ml)', kcal: 135 },
+{ cat: 'bebidas', keys: ['monster aussie lemonade'], name: 'Monster Energy Aussie Lemonade (lata 473ml)', kcal: 190 },
+{ cat: 'bebidas', keys: ['red bull winter', 'red bull figo maca', 'red bull pera canela'], name: 'Red Bull Winter Edition (lata 250ml)', kcal: 115 },
+{ cat: 'bebidas', keys: ['red bull summer', 'red bull melancia sem acucar'], name: 'Red Bull Summer Edition (lata 250ml)', kcal: 112 },
+{ cat: 'bebidas', keys: ['tnt focus'], name: 'Energético TNT Focus Zero (lata 269ml)', kcal: 10 },
+{ cat: 'bebidas', keys: ['baly morango pessego'], name: 'Energético Baly Morango e Pêssego (lata 473ml)', kcal: 215 },
+{ cat: 'bebidas', keys: ['baly tropical'], name: 'Energético Baly Tropical (lata 473ml)', kcal: 210 },
+{ cat: 'bebidas', keys: ['yakult', 'yakult tradicional'], name: 'Leite Fermentado Yakult Tradicional (1 frasco - 80g)', kcal: 51, protein: 1.6, carbs: 11.0, sugars: 10.5, fats: 0, vitamins: {} },
+{ cat: 'bebidas', keys: ['yakult 40'], name: 'Leite Fermentado Yakult 40 (1 frasco - 80g)', kcal: 50, protein: 1.6, carbs: 10.8, sugars: 10.0, fats: 0, vitamins: {} },
+{ cat: 'bebidas', keys: ['chamyto'], name: 'Leite Fermentado Chamyto Nestlé (1 frasco - 75g)', kcal: 54, protein: 1.5, carbs: 12.0, sugars: 11.0, fats: 0, vitamins: {} },
+{ cat: 'bebidas', keys: ['danoninho para beber'], name: 'Danoninho Para Beber (garrafinha 100g)', kcal: 88, protein: 2.5, carbs: 14.0, sugars: 12.0, fats: 2.2, vitamins: { 'Vitamina D (Sol)': 60 } },
+{ cat: 'bebidas', keys: ['toddynho levinho'], name: 'Toddynho Levinho Menos Açúcar (200ml)', kcal: 124 },
+{ cat: 'bebidas', keys: ['ovomaltine pronto'], name: 'Bebida Láctea Ovomaltine Pronta (260ml)', kcal: 210 },
+{ cat: 'bebidas', keys: ['natural one laranja'], name: 'Suco Natural One Laranja 100% (300ml)', kcal: 132 },
+{ cat: 'bebidas', keys: ['natural one uva'], name: 'Suco Natural One Uva e Maçã 100% (300ml)', kcal: 150 },
+{ cat: 'bebidas', keys: ['natural one pink lemonade'], name: 'Suco Natural One Pink Lemonade (300ml)', kcal: 114 },
+{ cat: 'bebidas', keys: ['natural one verde'], name: 'Suco Natural One Veggi Verde (300ml)', kcal: 110 },
+{ cat: 'bebidas', keys: ['do bem laranja'], name: 'Suco Do Bem Laranja Integral (200ml)', kcal: 88 },
+{ cat: 'bebidas', keys: ['maguary uva'], name: 'Suco Maguary Néctar Uva (200ml)', kcal: 96 },
+{ cat: 'bebidas', keys: ['sufresh laranja'], name: 'Suco Sufresh Laranja (330ml)', kcal: 142 },
+{ cat: 'bebidas', keys: ['leao fuze', 'leão fuze', 'cha leao'], name: 'Chá Gelado Leão Fuze Pêssego / Limão (300ml)', kcal: 78 },
+{ cat: 'bebidas', keys: ['lipton ice tea'], name: 'Lipton Ice Tea Limão / Pêssego (340ml)', kcal: 90 },
+{ cat: 'bebidas', keys: ['pilao cafe', 'cafe melitta'], name: 'Café Pilão / Melitta Coado s/ Açúcar (200ml)', kcal: 4 },
+{ cat: 'bebidas', keys: ['nescafe tradicional'], name: 'Nescafé Solúvel Preto s/ Açúcar (150ml)', kcal: 3 },
+{ cat: 'bebidas', keys: ['eisenbahn pilsen'], name: 'Cerveja Eisenbahn Pilsen (lata 350ml)', kcal: 149 },
+{ cat: 'bebidas', keys: ['eisenbahn ipa'], name: 'Cerveja Eisenbahn American IPA (lata 350ml)', kcal: 175 },
+{ cat: 'bebidas', keys: ['bohemia pilsen'], name: 'Cerveja Bohemia Puro Malte (lata 350ml)', kcal: 146 },
+{ cat: 'bebidas', keys: ['original cerveja', 'antarctica original'], name: 'Cerveja Antarctica Original (lata 350ml)', kcal: 150 },
+{ cat: 'bebidas', keys: ['colorado appia'], name: 'Cerveja Colorado Appia Trigo e Mel (long neck 355ml)', kcal: 188 },
+{ cat: 'bebidas', keys: ['corona cero'], name: 'Cerveja Corona Cero Zero Álcool (long neck 330ml)', kcal: 56 },
+{ cat: 'bebidas', keys: ['stella pure gold'], name: 'Cerveja Stella Artois Pure Gold Sem Glúten (330ml)', kcal: 118 },
+{ cat: 'bebidas', keys: ['pergola vinho', 'vinho pergola'], name: 'Vinho Tinto Suave Pérgola (taça 150ml)', kcal: 148 },
+{ cat: 'bebidas', keys: ['casillero del diablo', 'concha y toro'], name: 'Vinho Tinto Seco Casillero del Diablo (taça 150ml)', kcal: 122 },
+{ cat: 'doces', keys: ['neugebauer 1891'], name: 'Chocolate Neugebauer 1891 55% / 70% Cacau (25g)', kcal: 135 },
+{ cat: 'doces', keys: ['stikadinho'], name: 'Chocolate Stikadinho Morango Neugebauer (1 un - 12,3g)', kcal: 58 },
+{ cat: 'doces', keys: ['bibs chocolate', 'bibs'], name: 'Bib\'s Neugebauer Amendoim / Crocante (pacote 40g)', kcal: 205 },
+{ cat: 'doces', keys: ['tortuguita'], name: 'Chocolate Tortuguita Arcor (1 unidade - 18g)', kcal: 96 },
+{ cat: 'doces', keys: ['bon o bon'], name: 'Bombom Bon o Bon Arcor (1 unidade - 15g)', kcal: 82 },
+{ cat: 'doces', keys: ['butter toffees'], name: 'Bala Butter Toffees Arcor (3 unidades - 18g)', kcal: 82 },
+{ cat: 'doces', keys: ['7belo', 'sete belo'], name: 'Bala 7Belo Framboesa Arcor (3 unidades - 15g)', kcal: 59 },
+{ cat: 'doces', keys: ['freegells'], name: 'Bala Freegells Tradicional (3 unidades - 9g)', kcal: 35 },
+{ cat: 'doces', keys: ['yogurte 100'], name: 'Bala Yogurte 100 Dori (3 unidades - 15g)', kcal: 58 },
+{ cat: 'doces', keys: ['gomets'], name: 'Bala de Goma Gomets Dori (porção 30g)', kcal: 104 },
+{ cat: 'doces', keys: ['blong'], name: 'Chiclete Blong Recheado (1 unidade - 5g)', kcal: 16 },
+{ cat: 'doces', keys: ['kinder ovo'], name: 'Kinder Ovo Surpresa (1 unidade - 20g)', kcal: 110 },
+{ cat: 'doces', keys: ['schoko-bons', 'schoko bons'], name: 'Kinder Schoko-Bons (3 unidades - 17,4g)', kcal: 100 },
+{ cat: 'doces', keys: ['hersheys special dark', 'special dark'], name: 'Chocolate Hershey\'s Special Dark 60% / 73% (25g)', kcal: 134 },
+{ cat: 'doces', keys: ['hersheys mais'], name: 'Wafer Hershey\'s Mais Chocolate / Branco (1 un - 102g)', kcal: 520 },
+{ cat: 'doces', keys: ['toblerone branco'], name: 'Chocolate Toblerone Branco (25g)', kcal: 135 },
+{ cat: 'doces', keys: ['toblerone dark'], name: 'Chocolate Toblerone Dark Meio Amargo (25g)', kcal: 130 },
+{ cat: 'doces', keys: ['mm crispy', 'm&m crispy'], name: 'M&M\'s Crispy Crocante (pacote 36g)', kcal: 175 },
+{ cat: 'doces', keys: ['snickers dark'], name: 'Snickers Dark Meio Amargo (1 un - 42g)', kcal: 205 },
+{ cat: 'doces', keys: ['twix dark'], name: 'Twix Dark (1 pacote 2 barras - 40g)', kcal: 192 },
+{ cat: 'doces', keys: ['oreo chocolate'], name: 'Biscoito Oreo Recheio Chocolate (3 unidades - 36g)', kcal: 169 },
+{ cat: 'doces', keys: ['oreo morango'], name: 'Biscoito Oreo Recheio Morango (3 unidades - 36g)', kcal: 171 },
+{ cat: 'doces', keys: ['negresco eclipse'], name: 'Biscoito Negresco Eclipse (3 unidades - 36g)', kcal: 170 },
+{ cat: 'doces', keys: ['passatempo chocomix'], name: 'Biscoito Passatempo ChocoMix (3 unidades - 36g)', kcal: 168 },
+{ cat: 'doces', keys: ['toddy wafer'], name: 'Wafer Toddy Chocolate (4 unidades - 30g)', kcal: 152 },
+{ cat: 'doces', keys: ['moca cremosa', 'moça cremosa', 'leite condensado moca'], name: 'Leite Condensado Moça Nestlé (1 colher sopa - 20g)', kcal: 65 },
+{ cat: 'doces', keys: ['doce de leite moca'], name: 'Doce de Leite Moça Cremoso Nestlé (1 col. sopa - 20g)', kcal: 64 },
+{ cat: 'doces', keys: ['nestle alpino dark', 'alpino black'], name: 'Chocolate Nestlé Alpino Dark (25g)', kcal: 134 },
+{ cat: 'doces', keys: ['nestle prestigio dark'], name: 'Prestígio Dark Meio Amargo (1 unidade - 33g)', kcal: 155 },
+{ cat: 'doces', keys: ['lacta bis morango'], name: 'Bis Morango Lacta (1 unidade)', kcal: 38 },
+{ cat: 'doces', keys: ['lacta bis limao'], name: 'Bis Limão Lacta (1 unidade)', kcal: 38 },
+{ cat: 'doces', keys: ['lacta laka diamante negro'], name: 'Barra Lacta Laka + Diamante Negro (90g)', kcal: 482 },
+{ cat: 'doces', keys: ['garoto talento avela'], name: 'Garoto Talento Avelãs (barra 85g)', kcal: 465 },
+{ cat: 'doces', keys: ['garoto serenata barra'], name: 'Barra Garoto Serenata de Amor (90g)', kcal: 480 },
+{ cat: 'doces', keys: ['kibon eskibon'], name: 'Kibon Eskibon Mini Bombom Sorvete (3 unidades - 33g)', kcal: 105 },
+{ cat: 'doces', keys: ['kibon chicabon'], name: 'Picolé Kibon Chicabon (1 unidade - 64g)', kcal: 142 },
+{ cat: 'doces', keys: ['kibon la frutta'], name: 'Picolé Kibon La Frutta Morango / Coco (60g)', kcal: 68 },
+{ cat: 'doces', keys: ['jundia sorvete', 'sorvete jundia'], name: 'Sorvete Jundiá Napolitano / Creme (2 bolas - 120g)', kcal: 235 },
+{ cat: 'doces', keys: ['oggi sorvete', 'sorvete oggi'], name: 'Sorvete Oggi Pote / Picolé Cremoso (120g)', kcal: 240 },
+{ cat: 'doces', keys: ['bobs ovomaltine', 'milkshake bobs'], name: 'Milk-shake Ovomaltine Bob\'s Médio (400ml)', kcal: 540 },
+{ cat: 'doces', keys: ['chiquinho sorvetes', 'shake mix chiquinho'], name: 'Shake Mix / Cascão Chiquinho Sorvetes (250g)', kcal: 420 },
+{ cat: 'doces', keys: ['cacau show bendito cacao'], name: 'Chocolate Cacau Show Bendito Cacao 70% (25g)', kcal: 136 },
+{ cat: 'doces', keys: ['cacau show bytes'], name: 'Drageado Cacau Show Bytes Ao Leite (porção 40g)', kcal: 215 },
+{ cat: 'doces', keys: ['kopenhagen cherry brandy', 'cherry brandy'], name: 'Bombom Cherry Brandy Kopenhagen (1 un - 18g)', kcal: 76 },
+{ cat: 'doces', keys: ['bauducco panettone gotas'], name: 'Mini Chocotone Bauducco (1 unidade - 80g)', kcal: 305 },
+{ cat: 'refeicoes', keys: ['elma chips ruffles', 'ruffles original'], name: 'Batata Chips Ruffles Elma Chips (pacote 45g)', kcal: 238 },
+{ cat: 'refeicoes', keys: ['elma chips doritos', 'doritos queijo nacho'], name: 'Doritos Queijo Nacho Elma Chips (porção 50g)', kcal: 248 },
+{ cat: 'refeicoes', keys: ['doritos sweet chili'], name: 'Doritos Sweet Chili Elma Chips (porção 50g)', kcal: 244 },
+{ cat: 'refeicoes', keys: ['cheetos requeijao', 'cheetos onda'], name: 'Cheetos Onda Requeijão Elma Chips (porção 45g)', kcal: 220 },
+{ cat: 'refeicoes', keys: ['cheetos lua'], name: 'Cheetos Lua Parmesão Elma Chips (porção 45g)', kcal: 218 },
+{ cat: 'refeicoes', keys: ['baconzitos'], name: 'Baconzitos Elma Chips (porção 45g)', kcal: 225 },
+{ cat: 'refeicoes', keys: ['cebolitos'], name: 'Cebolitos Elma Chips (porção 45g)', kcal: 215 },
+{ cat: 'refeicoes', keys: ['sensacoes peito de peru', 'batata sensacoes'], name: 'Batata Sensações Elma Chips (porção 40g)', kcal: 212 },
+{ cat: 'refeicoes', keys: ['torcida pimenta', 'salgadinho torcida'], name: 'Salgadinho Torcida Elma Chips (pacote 45g)', kcal: 225 },
+{ cat: 'refeicoes', keys: ['pringles original'], name: 'Pringles Original (porção 50g / ~20 batatas)', kcal: 265 },
+{ cat: 'refeicoes', keys: ['pringles creme e cebola', 'pringles sour cream'], name: 'Pringles Creme e Cebola (porção 50g)', kcal: 260 },
+{ cat: 'refeicoes', keys: ['club social original'], name: 'Biscoito Club Social Original (1 pacotinho - 24g)', kcal: 114 },
+{ cat: 'refeicoes', keys: ['club social integral'], name: 'Biscoito Club Social Integral (1 pacotinho - 24g)', kcal: 108 },
+{ cat: 'refeicoes', keys: ['sadia salamitos'], name: 'Salamitos Sadia Tradicional (pacotinho 36g)', kcal: 135 },
+{ cat: 'refeicoes', keys: ['sadia mortadela defumada'], name: 'Mortadela Defumada Sadia (2 fatias - 40g)', kcal: 108 },
+{ cat: 'refeicoes', keys: ['perdigao chester'], name: 'Chester Assado Fatiado Perdigão (150g)', kcal: 215 },
+{ cat: 'refeicoes', keys: ['perdigao mortadela ouro'], name: 'Mortadela Ouro Perdigão (2 fatias - 40g)', kcal: 114 },
+{ cat: 'refeicoes', keys: ['aurora linguica calabresa', 'calabresa aurora'], name: 'Linguiça Calabresa Aurora (100g)', kcal: 320 },
+{ cat: 'refeicoes', keys: ['seara chicken crispy'], name: 'Seara Chicken Crispy / Empanado (100g)', kcal: 240 },
+{ cat: 'refeicoes', keys: ['seara hamburguer texas'], name: 'Hambúrguer Bovino Seara Texas (1 unidade - 56g)', kcal: 132 },
+{ cat: 'refeicoes', keys: ['swift costela minga'], name: 'Costela Minga Swift Assada (150g)', kcal: 430 },
+{ cat: 'refeicoes', keys: ['friboi 1953'], name: 'Bife Ancho / Contrafilé Friboi 1953 Grelhado (150g)', kcal: 340 },
+{ cat: 'refeicoes', keys: ['barilla espaguete', 'macarrao barilla'], name: 'Macarrão Barilla cozido s/ molho (150g)', kcal: 232 },
+{ cat: 'refeicoes', keys: ['yoki farofa pronta'], name: 'Farofa Pronta Temperada Yoki (1 col. sopa - 15g)', kcal: 62 },
+{ cat: 'refeicoes', keys: ['yoki pipoca manteiga'], name: 'Pipoca de Micro-ondas Yoki Manteiga (50g estourada)', kcal: 242 },
+{ cat: 'refeicoes', keys: ['cheddar mcmelt mcdonalds'], name: 'Cheddar McMelt McDonald\'s (1 unidade)', kcal: 475 },
+{ cat: 'refeicoes', keys: ['quarteirao com queijo', 'quarteirão mcdonalds'], name: 'Quarterão com Queijo McDonald\'s (1 unidade)', kcal: 525 },
+{ cat: 'refeicoes', keys: ['bk rodeio'], name: 'BK Rodeio Burger King (1 unidade)', kcal: 395 },
+{ cat: 'refeicoes', keys: ['bk chicken'], name: 'BK Chicken Sandwich Burger King (1 unidade)', kcal: 435 },
+{ cat: 'refeicoes', keys: ['bk onion rings'], name: 'Onion Rings Burger King Média (1 porção)', kcal: 315 },
+{ cat: 'refeicoes', keys: ['kfc balde frango', 'frango kfc'], name: 'Frango Frito Crocante KFC (2 pedaços médios - 200g)', kcal: 490 },
+{ cat: 'refeicoes', keys: ['kfc crunch'], name: 'Sanduíche Kentucky Chicken / Crunch KFC (1 un)', kcal: 480 },
+{ cat: 'refeicoes', keys: ['popeyes frango'], name: 'Sanduíche The Sandwich Popeyes Clássico (1 un)', kcal: 540 },
+{ cat: 'refeicoes', keys: ['china in box yakisoba'], name: 'Yakisoba Clássico China in Box (box médio - 400g)', kcal: 580 },
+{ cat: 'refeicoes', keys: ['china in box frango xadrez'], name: 'Frango Xadrez China in Box (box médio - 350g)', kcal: 460 },
+{ cat: 'refeicoes', keys: ['ragazzo coxinha'], name: 'Coxinha de Frango Ragazzo (2 unidades - 100g)', kcal: 265 },
+{ cat: 'refeicoes', keys: ['giraffas prato feito', 'giraffas bife'], name: 'Prato Giraffas Bife/Frango + Arroz + Feijão + Fritas', kcal: 690 },
+{ cat: 'refeicoes', keys: ['taeq pao integral'], name: 'Pão Integral Taeq (2 fatias - 50g)', kcal: 120 },
+{ cat: 'refeicoes', keys: ['qualita requeijao'], name: 'Requeijão Cremoso Qualitá (1 colher sopa - 30g)', kcal: 78 },
+{ cat: 'refeicoes', keys: ['itambe queijo coalho'], name: 'Queijo Coalho Itambé Espeto (1 unidade - 65g)', kcal: 215 },
+{ cat: 'suplementos', keys: ['vitafor isofort'], name: 'Isofort Whey Isolado Vitafor (30g - 1 scoop)', kcal: 108, protein: 27.0, carbs: 0.7, sugars: 0.3, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['vitafor glutamax'], name: 'Glutamax L-Glutamina Vitafor (5g - 1 sachê/scoop)', kcal: 20, protein: 5.0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['vitafor imunomult'], name: 'Imunomult Vitafor Vitamina C + D + Zinco (1 cáps)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 500, 'Vitamina D (Sol)': 2000, 'Vitamina A': 600, 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['vitafor boron'], name: 'Boron Boro Quelato Vitafor (1 cáps)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['essential cacao whey'], name: 'Cacao Whey Essential Nutrition (30g - 1 scoop)', kcal: 106, protein: 22.0, carbs: 2.5, sugars: 0, fats: 0.8, vitamins: {} },
+{ cat: 'suplementos', keys: ['essential vanilla whey'], name: 'Vanilla Whey Essential Nutrition (30g - 1 scoop)', kcal: 104, protein: 22.0, carbs: 2.2, sugars: 0, fats: 0.6, vitamins: {} },
+{ cat: 'suplementos', keys: ['essential beef protein'], name: 'Beef Protein Essential Nutrition (30g - 1 scoop)', kcal: 110, protein: 23.0, carbs: 2.8, sugars: 0, fats: 0.8, vitamins: {} },
+{ cat: 'suplementos', keys: ['essential d3 k2'], name: 'Vitamina D3 + K2 Essential Nutrition (1 cáps)', kcal: 2, protein: 0, carbs: 0, sugars: 0, fats: 0.2, vitamins: { 'Vitamina D (Sol)': 2000, 'Vitamina K': 120 } },
+{ cat: 'suplementos', keys: ['puravida alpha women', 'alpha women'], name: 'Puravida Alpha Women Multivitamínico (2 cáps)', kcal: 8, protein: 0, carbs: 0, sugars: 0, fats: 0.8, vitamins: { 'Vitamina A': 600, 'Vitamina C': 90, 'Vitamina D (Sol)': 2000, 'Vitamina E': 15, 'Vitamina K': 120, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.7, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 9.9 } },
+{ cat: 'suplementos', keys: ['puravida sleep'], name: 'Puravida Sleep Magnésio + Triptofano + Melatonina (2 cáps)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina B6': 1.3 } },
+{ cat: 'suplementos', keys: ['puravida coq10'], name: 'Puravida CoQ10 100mg + Vitamina E (1 cáps)', kcal: 5, protein: 0, carbs: 0, sugars: 0, fats: 0.5, vitamins: { 'Vitamina E': 10 } },
+{ cat: 'suplementos', keys: ['growth soy protein', 'proteina de soja growth'], name: 'Soy Protein Growth Supplements (30g)', kcal: 114, protein: 26.0, carbs: 1.5, sugars: 0, fats: 0.6, vitamins: {} },
+{ cat: 'suplementos', keys: ['growth rice protein'], name: 'Rice Protein Proteína do Arroz Growth (30g)', kcal: 118, protein: 24.0, carbs: 2.8, sugars: 0, fats: 1.0, vitamins: {} },
+{ cat: 'suplementos', keys: ['growth pea protein'], name: 'Pea Protein Proteína da Ervilha Growth (30g)', kcal: 116, protein: 24.0, carbs: 1.8, sugars: 0, fats: 1.5, vitamins: {} },
+{ cat: 'suplementos', keys: ['growth hot termogenico', 'hot growth'], name: 'Termogênico HOT Growth Supplements (2 comp)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['growth haze', 'haze pre treino'], name: 'Pré-Treino Haze Hardcore Growth (1 scoop - 15g)', kcal: 20, protein: 0, carbs: 4.5, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['dux fresh whey'], name: 'Fresh Whey DUX Nutrition Sabores Frutas (30g)', kcal: 118, protein: 20.0, carbs: 5.2, sugars: 2.8, fats: 1.8, vitamins: {} },
+{ cat: 'suplementos', keys: ['dux recharge'], name: 'Recharge Pós-Treino DUX Nutrition (40g)', kcal: 148, protein: 15.0, carbs: 21.0, sugars: 12.0, fats: 0.5, vitamins: {} },
+{ cat: 'suplementos', keys: ['max titanium femini whey'], name: 'Femini Whey Max Titanium (40g - 2 scoops)', kcal: 152, protein: 27.0, carbs: 6.8, sugars: 3.0, fats: 1.8, vitamins: { 'Vitamina C': 22, 'Vitamina E': 5, 'Vitamina B6': 0.65, 'Vitamina B9 (Folato)': 120 } },
+{ cat: 'suplementos', keys: ['max titanium iso whey'], name: 'Iso Whey Max Titanium (30g - 2 scoops)', kcal: 110, protein: 26.0, carbs: 1.0, sugars: 0.5, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['max titanium 2hot'], name: 'Termogênico 2Hot Max Titanium (1 scoop - 6g)', kcal: 12, protein: 0, carbs: 3.0, sugars: 0, fats: 0, vitamins: { 'Vitamina C': 45, 'Vitamina B3 (Niacina)': 16 } },
+{ cat: 'suplementos', keys: ['integralmedica nutri whey'], name: 'Nutri Whey Protein Integralmedica (120g - 2 scoops)', kcal: 456, protein: 30.0, carbs: 80.0, sugars: 18.0, fats: 1.8, vitamins: {} },
+{ cat: 'suplementos', keys: ['atlhetica best whey'], name: 'Best Whey Atlhetica Nutrition (35g - 2 scoops)', kcal: 135, protein: 25.0, carbs: 4.5, sugars: 2.0, fats: 2.0, vitamins: {} },
+{ cat: 'suplementos', keys: ['atlhetica best whey bar'], name: 'Best Whey Bar Atlhetica (1 barra - 32g)', kcal: 112, protein: 10.0, carbs: 9.0, sugars: 1.0, fats: 4.2, vitamins: {} },
+{ cat: 'suplementos', keys: ['probiotica 100 pure whey'], name: '100% Pure Whey Probiótica (30g - 2 scoops)', kcal: 122, protein: 21.0, carbs: 5.0, sugars: 2.5, fats: 2.0, vitamins: {} },
+{ cat: 'suplementos', keys: ['adaptogen tasty whey'], name: 'Tasty Whey Adaptogen Science (35g - 2 scoops)', kcal: 137, protein: 24.0, carbs: 5.3, sugars: 2.5, fats: 2.2, vitamins: {} },
+{ cat: 'suplementos', keys: ['adaptogen panic'], name: 'Pré-Treino Panic Adaptogen (1 scoop - 10g)', kcal: 12, protein: 0, carbs: 3.0, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['black skull whey 4hd'], name: 'Whey 4HD Black Skull (30g)', kcal: 121, protein: 21.0, carbs: 4.5, sugars: 2.0, fats: 2.1, vitamins: {} },
+{ cat: 'suplementos', keys: ['black skull bope'], name: 'Pré-Treino B.O.P.E. Black Skull (1 scoop - 5g)', kcal: 10, protein: 0, carbs: 2.5, sugars: 0, fats: 0, vitamins: {} },
+{ cat: 'suplementos', keys: ['soldiers whey'], name: 'Whey Protein Concentrado Soldiers Nutrition (30g)', kcal: 120, protein: 24.0, carbs: 3.0, sugars: 1.5, fats: 1.5, vitamins: {} },
+{ cat: 'suplementos', keys: ['lavitan mulher'], name: 'Lavitan Mulher A-Z + Ácido Fólico (1 comp)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['lavitan calcio d3', 'lavitan cálcio'], name: 'Lavitan Cálcio + Vitamina D3 (1 comp)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina D (Sol)': 400 } },
+{ cat: 'suplementos', keys: ['neo quimica centrotabs', 'centrotabs'], name: 'Centrotabs Polivitamínico Neo Química (1 comp)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina K': 25, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['catarinense polivitaminico', 'polivitaminico catarinense'], name: 'Polivitamínico A-Z Catarinense Pharma (1 cáps)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 45, 'Vitamina D (Sol)': 200, 'Vitamina E': 10, 'Vitamina K': 65, 'Vitamina B2 (Riboflavina)': 1.3, 'Vitamina B3 (Niacina)': 16, 'Vitamina B5 (Ác. Pantotênico)': 5, 'Vitamina B6': 1.3, 'Vitamina B9 (Folato)': 240, 'Vitamina B12': 2.4 } },
+{ cat: 'suplementos', keys: ['centrum energia', 'centrum performance'], name: 'Centrum Energia / Performance (1 comp)', kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: { 'Vitamina A': 600, 'Vitamina C': 90, 'Vitamina D (Sol)': 400, 'Vitamina E': 15, 'Vitamina K': 25, 'Vitamina B2 (Riboflavina)': 1.7, 'Vitamina B3 (Niacina)': 20, 'Vitamina B5 (Ác. Pantotênico)': 10, 'Vitamina B6': 2.0, 'Vitamina B9 (Folato)': 400, 'Vitamina B12': 6.0 } }
+,
+{ cat: 'refeicoes', keys: ["marmita p", "marmita pequena", "marmitex pequena", "marmita 350g"], name: "Marmita / Marmitex Pequena (350g)", kcal: 470, protein: 28, carbs: 52, sugars: 2, fats: 15 },
+{ cat: 'refeicoes', keys: ["marmita m", "marmita media", "marmitex media", "marmita 500g"], name: "Marmita / Marmitex Média (500g)", kcal: 680, protein: 40, carbs: 75, sugars: 3, fats: 22 },
+{ cat: 'refeicoes', keys: ["marmita g", "marmita grande", "marmitex grande", "marmita 700g"], name: "Marmita / Marmitex Grande (700g)", kcal: 950, protein: 55, carbs: 105, sugars: 4, fats: 31 },
+{ cat: 'refeicoes', keys: ["marmita fit p", "marmita fitness pequena", "marmita fit 300g"], name: "Marmita Fit Pequena (300g)", kcal: 340, protein: 32, carbs: 35, sugars: 2, fats: 8 },
+{ cat: 'refeicoes', keys: ["marmita fit g", "marmita fitness grande", "marmita fit 450g"], name: "Marmita Fit Grande (450g)", kcal: 510, protein: 46, carbs: 52, sugars: 3, fats: 12 },
+{ cat: 'refeicoes', keys: ["arroz branco p", "arroz branco 60g", "arroz colher de servir"], name: "Arroz branco cozido P / 1 colher servir (60g)", kcal: 77, protein: 1.5, carbs: 16.8, sugars: 0, fats: 0.2 },
+{ cat: 'refeicoes', keys: ["arroz branco m", "arroz branco 150g"], name: "Arroz branco cozido M (150g)", kcal: 192, protein: 3.8, carbs: 42.0, sugars: 0.1, fats: 0.4 },
+{ cat: 'refeicoes', keys: ["arroz branco g"], name: "Arroz branco cozido G (250g)", kcal: 320, protein: 6.3, carbs: 70.0, sugars: 0.2, fats: 0.7 },
+{ cat: 'refeicoes', keys: ["arroz integral p", "arroz integral 60g"], name: "Arroz integral cozido P (60g)", kcal: 74, protein: 1.6, carbs: 15.5, sugars: 0.2, fats: 0.6 },
+{ cat: 'refeicoes', keys: ["arroz integral g", "arroz integral 200g"], name: "Arroz integral cozido G (200g)", kcal: 248, protein: 5.2, carbs: 51.6, sugars: 0.6, fats: 2.0 },
+{ cat: 'refeicoes', keys: ["feijao p", "feijao concha pequena", "feijao 80g"], name: "Feijão carioca cozido P / 1 concha (80g)", kcal: 61, protein: 3.8, carbs: 10.9, sugars: 0.3, fats: 0.4 },
+{ cat: 'refeicoes', keys: ["feijao g", "feijao 200g", "feijao prato"], name: "Feijão carioca cozido G / 2 conchas (200g)", kcal: 152, protein: 9.6, carbs: 27.2, sugars: 0.8, fats: 1.0 },
+{ cat: 'refeicoes', keys: ["file de frango p", "peito de frango 100g"], name: "Filé de frango grelhado P (100g)", kcal: 159, protein: 32.0, carbs: 0, sugars: 0, fats: 3.2 },
+{ cat: 'refeicoes', keys: ["file de frango g", "peito de frango 200g"], name: "Filé de frango grelhado G (200g)", kcal: 318, protein: 64.0, carbs: 0, sugars: 0, fats: 6.4 },
+{ cat: 'refeicoes', keys: ["file de frango xl", "peito de frango 300g"], name: "Filé de frango grelhado XL (300g)", kcal: 477, protein: 96.0, carbs: 0, sugars: 0, fats: 9.6 },
+{ cat: 'refeicoes', keys: ["patinho moido 100g", "patinho grelhado 100g"], name: "Patinho moído / grelhado P (100g)", kcal: 219, protein: 35.9, carbs: 0, sugars: 0, fats: 7.3 },
+{ cat: 'refeicoes', keys: ["patinho grelhado 200g"], name: "Patinho moído / grelhado G (200g)", kcal: 438, protein: 71.8, carbs: 0, sugars: 0, fats: 14.6 },
+{ cat: 'refeicoes', keys: ["contra file", "contra file 100g", "contrafile p", "bife p"], name: "Contra-filé grelhado P (100g)", kcal: 240, protein: 29.0, carbs: 0, sugars: 0, fats: 13.0 },
+{ cat: 'refeicoes', keys: ["contra file 200g", "contrafile g", "bife g"], name: "Contra-filé grelhado G (200g)", kcal: 480, protein: 58.0, carbs: 0, sugars: 0, fats: 26.0 },
+{ cat: 'refeicoes', keys: ["salmao p"], name: "Salmão grelhado P (100g)", kcal: 208, protein: 20.4, carbs: 0, sugars: 0, fats: 13.4 },
+{ cat: 'refeicoes', keys: ["salmao g"], name: "Salmão grelhado G (200g)", kcal: 416, protein: 40.8, carbs: 0, sugars: 0, fats: 26.8 },
+{ cat: 'refeicoes', keys: ["tilapia grelhada 100g", "tilapia p"], name: "Filé de tilápia grelhado P (100g)", kcal: 128, protein: 26.0, carbs: 0, sugars: 0, fats: 2.7 },
+{ cat: 'refeicoes', keys: ["tilapia g"], name: "Filé de tilápia grelhado G (200g)", kcal: 256, protein: 52.0, carbs: 0, sugars: 0, fats: 5.4 },
+{ cat: 'refeicoes', keys: ["pizza mussarela 2 fatias", "pizza mucarela 2 fatias"], name: "Pizza Mussarela — 2 fatias (220g)", kcal: 580, protein: 24, carbs: 62, sugars: 4, fats: 26 },
+{ cat: 'refeicoes', keys: ["pizza mussarela broto", "pizza broto mussarela"], name: "Pizza Mussarela Broto inteira (320g)", kcal: 845, protein: 35, carbs: 90, sugars: 6, fats: 38 },
+{ cat: 'refeicoes', keys: ["pizza calabresa 2 fatias"], name: "Pizza Calabresa — 2 fatias (230g)", kcal: 620, protein: 24, carbs: 60, sugars: 4, fats: 31 },
+{ cat: 'refeicoes', keys: ["pizza calabresa broto", "pizza broto calabresa"], name: "Pizza Calabresa Broto inteira (340g)", kcal: 910, protein: 36, carbs: 88, sugars: 6, fats: 45 },
+{ cat: 'refeicoes', keys: ["pizza portuguesa 2 fatias"], name: "Pizza Portuguesa — 2 fatias (250g)", kcal: 610, protein: 26, carbs: 62, sugars: 4, fats: 28 },
+{ cat: 'refeicoes', keys: ["pizza frango catupiry 2 fatias"], name: "Pizza Frango com Catupiry — 2 fatias (240g)", kcal: 600, protein: 28, carbs: 58, sugars: 4, fats: 28 },
+{ cat: 'refeicoes', keys: ["mcfritas p", "mcfritas pequena", "batata mcdonalds p"], name: "McFritas Pequena — McDonald's (70g)", kcal: 212, protein: 2.7, carbs: 26, sugars: 0.2, fats: 10 },
+{ cat: 'refeicoes', keys: ["mcfritas m", "mcfritas media", "batata mcdonalds m"], name: "McFritas Média — McDonald's (103g)", kcal: 312, protein: 4.0, carbs: 39, sugars: 0.3, fats: 15 },
+{ cat: 'refeicoes', keys: ["mcfritas g", "mcfritas grande", "batata mcdonalds g"], name: "McFritas Grande — McDonald's (145g)", kcal: 438, protein: 5.6, carbs: 54, sugars: 0.4, fats: 21 },
+{ cat: 'refeicoes', keys: ["batata frita bk p", "batata burger king p"], name: "Batata Frita Pequena — Burger King (75g)", kcal: 215, protein: 2.8, carbs: 28, sugars: 0.3, fats: 10 },
+{ cat: 'refeicoes', keys: ["batata frita bk g", "batata burger king g"], name: "Batata Frita Grande — Burger King (150g)", kcal: 430, protein: 5.5, carbs: 56, sugars: 0.6, fats: 20 },
+{ cat: 'refeicoes', keys: ["whopper duplo", "bk whopper duplo"], name: "Whopper Duplo — Burger King (360g)", kcal: 895, protein: 48, carbs: 49, sugars: 11, fats: 56 },
+{ cat: 'refeicoes', keys: ["whopper junior"], name: "Whopper Jr. — Burger King (148g)", kcal: 345, protein: 15, carbs: 29, sugars: 6, fats: 19 },
+{ cat: 'refeicoes', keys: ["coxinha mini", "coxinha festa", "coxinha 25g"], name: "Coxinha Mini / Festa (25g)", kcal: 72, protein: 2.5, carbs: 7.5, sugars: 0.4, fats: 3.5 },
+{ cat: 'refeicoes', keys: ["coxinha grande", "coxinha gig", "coxinha 150g"], name: "Coxinha Grande de Lanchonete (150g)", kcal: 425, protein: 15.0, carbs: 45.0, sugars: 2.0, fats: 20.5 },
+{ cat: 'refeicoes', keys: ["pao de queijo mini", "pao de queijo 15g", "pao de queijo coquetel"], name: "Pão de Queijo Mini / Coquetel (15g)", kcal: 49, protein: 1.1, carbs: 5.5, sugars: 0.3, fats: 2.5 },
+{ cat: 'refeicoes', keys: ["pao de queijo grande", "pao de queijo 80g"], name: "Pão de Queijo Grande de Padaria (80g)", kcal: 264, protein: 6.0, carbs: 29.0, sugars: 1.5, fats: 13.5 },
+{ cat: 'refeicoes', keys: ["acai 200ml", "acai copo 200ml"], name: "Açaí tradicional no copo P (200ml)", kcal: 220, protein: 2.4, carbs: 34, sugars: 22, fats: 8.0 },
+{ cat: 'refeicoes', keys: ["acai 300ml", "acai copo 300ml"], name: "Açaí tradicional no copo M (300ml)", kcal: 330, protein: 3.6, carbs: 51, sugars: 33, fats: 12.0 },
+{ cat: 'refeicoes', keys: ["acai 500ml", "acai copo 500ml"], name: "Açaí tradicional no copo G (500ml)", kcal: 550, protein: 6.0, carbs: 85, sugars: 55, fats: 20.0 },
+{ cat: 'refeicoes', keys: ["acai 700ml", "acai tigela 700ml"], name: "Açaí tradicional tigela GG (700ml)", kcal: 770, protein: 8.4, carbs: 119, sugars: 77, fats: 28.0 },
+{ cat: 'refeicoes', keys: ["acai zero 300ml", "acai sem acucar 300ml"], name: "Açaí Zero Açúcar no copo M (300ml)", kcal: 195, protein: 3.5, carbs: 15, sugars: 2.0, fats: 13.5 },
+{ cat: 'refeicoes', keys: ["acai zero 500ml", "acai sem acucar 500ml"], name: "Açaí Zero Açúcar no copo G (500ml)", kcal: 325, protein: 5.8, carbs: 25, sugars: 3.3, fats: 22.5 },
+{ cat: 'refeicoes', keys: ["yakisoba p", "yakisoba pequeno", "yakisoba 350g"], name: "Yakisoba Misto Pequeno (350g)", kcal: 460, protein: 22, carbs: 56, sugars: 7, fats: 16 },
+{ cat: 'refeicoes', keys: ["yakisoba g", "yakisoba grande", "yakisoba 650g"], name: "Yakisoba Misto Grande (650g)", kcal: 855, protein: 41, carbs: 104, sugars: 13, fats: 30 },
+{ cat: 'bebidas', keys: ["copo de agua 200ml"], name: "Água mineral / pura — Copo (200ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["agua 310ml", "agua garrafinha 310ml"], name: "Água mineral — Garrafinha (310ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["agua 1l", "agua 1000ml", "agua garrafa 1l"], name: "Água mineral — Garrafa (1L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["agua 1,5l", "agua 1.5l", "agua 1500ml"], name: "Água mineral — Garrafa (1,5L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["coca cola zero 220ml", "coca zero mini", "coca zero 220ml"], name: "Coca-Cola Zero Açúcar Mini Lata (220ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["coca cola zero 600ml", "coca zero 600ml"], name: "Coca-Cola Zero Açúcar Garrafa (600ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["coca cola zero 1l"], name: "Coca-Cola Zero Açúcar Garrafa (1L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["coca cola zero 1,5l", "coca zero 1,5l", "coca zero 1.5l"], name: "Coca-Cola Zero Açúcar Garrafa (1,5L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["coca cola zero 2l", "coca zero 2l"], name: "Coca-Cola Zero Açúcar Garrafa (2L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["coca cola 220ml", "coca mini 220ml"], name: "Coca-Cola Original Mini Lata (220ml)", kcal: 94, protein: 0, carbs: 23.3, sugars: 23.3, fats: 0 },
+{ cat: 'bebidas', keys: ["coca cola 600ml", "coca 600ml"], name: "Coca-Cola Original Garrafa (600ml)", kcal: 255, protein: 0, carbs: 63.6, sugars: 63.6, fats: 0 },
+{ cat: 'bebidas', keys: ["coca cola 1l", "coca 1l"], name: "Coca-Cola Original Garrafa (1L)", kcal: 425, protein: 0, carbs: 106, sugars: 106, fats: 0 },
+{ cat: 'bebidas', keys: ["coca cola 2l", "coca 2l"], name: "Coca-Cola Original Garrafa (2L)", kcal: 850, protein: 0, carbs: 212, sugars: 212, fats: 0 },
+{ cat: 'bebidas', keys: ["guarana zero 220ml", "guarana antarctica zero 220ml"], name: "Guaraná Antarctica Zero Mini Lata (220ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["guarana zero 600ml", "guarana antarctica zero 600ml"], name: "Guaraná Antarctica Zero Garrafa (600ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["guarana zero 1l", "guarana antarctica zero 1l"], name: "Guaraná Antarctica Zero Garrafa (1L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["guarana zero 1,5l", "guarana antarctica zero 1,5l", "guarana zero 1.5l"], name: "Guaraná Antarctica Zero Garrafa (1,5L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["guarana zero 2l", "guarana antarctica zero 2l"], name: "Guaraná Antarctica Zero Garrafa (2L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["guarana antarctica 220ml", "guarana 220ml"], name: "Guaraná Antarctica Mini Lata (220ml)", kcal: 88, protein: 0, carbs: 22.0, sugars: 22.0, fats: 0 },
+{ cat: 'bebidas', keys: ["guarana antarctica 600ml", "guarana 600ml"], name: "Guaraná Antarctica Garrafa (600ml)", kcal: 240, protein: 0, carbs: 60.0, sugars: 60.0, fats: 0 },
+{ cat: 'bebidas', keys: ["guarana antarctica 2l", "guarana 2l"], name: "Guaraná Antarctica Garrafa (2L)", kcal: 800, protein: 0, carbs: 200, sugars: 200, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta uva zero 220ml", "fanta uva zero mini"], name: "Fanta Uva Zero Açúcar Mini Lata (220ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta uva zero 600ml"], name: "Fanta Uva Zero Açúcar Garrafa (600ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta uva zero 1l"], name: "Fanta Uva Zero Açúcar Garrafa (1L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta uva zero 1,5l", "fanta uva zero 1.5l"], name: "Fanta Uva Zero Açúcar Garrafa (1,5L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta uva zero 2l"], name: "Fanta Uva Zero Açúcar Garrafa (2L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta uva 220ml", "fanta uva mini"], name: "Fanta Uva Tradicional Mini Lata (220ml)", kcal: 112, protein: 0, carbs: 27.5, sugars: 27.5, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta uva 600ml"], name: "Fanta Uva Tradicional Garrafa (600ml)", kcal: 306, protein: 0, carbs: 75.0, sugars: 75.0, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta uva 2l"], name: "Fanta Uva Tradicional Garrafa (2L)", kcal: 1020, protein: 0, carbs: 250, sugars: 250, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta laranja zero 220ml"], name: "Fanta Laranja Zero Açúcar Mini Lata (220ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta laranja zero 600ml"], name: "Fanta Laranja Zero Açúcar Garrafa (600ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta laranja zero 2l"], name: "Fanta Laranja Zero Açúcar Garrafa (2L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta laranja 220ml"], name: "Fanta Laranja Tradicional Mini Lata (220ml)", kcal: 70, protein: 0, carbs: 17.6, sugars: 17.6, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta laranja 600ml"], name: "Fanta Laranja Tradicional Garrafa (600ml)", kcal: 192, protein: 0, carbs: 48.0, sugars: 48.0, fats: 0 },
+{ cat: 'bebidas', keys: ["fanta laranja 2l"], name: "Fanta Laranja Tradicional Garrafa (2L)", kcal: 640, protein: 0, carbs: 160, sugars: 160, fats: 0 },
+{ cat: 'bebidas', keys: ["pepsi black 220ml", "pepsi zero 220ml"], name: "Pepsi Black Zero Mini Lata (220ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["pepsi black 600ml", "pepsi zero 600ml"], name: "Pepsi Black Zero Garrafa (600ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["pepsi black 1l", "pepsi zero 1l"], name: "Pepsi Black Zero Garrafa (1L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["pepsi black 2l", "pepsi zero 2l"], name: "Pepsi Black Zero Garrafa (2L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["sprite lemon fresh 510ml"], name: "Sprite Lemon Fresh Zero Garrafa (510ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["sprite lemon fresh 1,5l", "sprite lemon fresh 1.5l"], name: "Sprite Lemon Fresh Zero Garrafa (1,5L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["schweppes citrus 220ml"], name: "Schweppes Citrus Mini Lata (220ml)", kcal: 84, protein: 0, carbs: 21, sugars: 21, fats: 0 },
+{ cat: 'bebidas', keys: ["schweppes citrus 1,5l", "schweppes citrus 1.5l"], name: "Schweppes Citrus Garrafa (1,5L)", kcal: 570, protein: 0, carbs: 143, sugars: 143, fats: 0 },
+{ cat: 'bebidas', keys: ["h2oh 500ml", "h2oh limao 500ml"], name: "H2OH! Limão / Limoneto Zero Garrafa (500ml)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["h2oh 1,5l", "h2oh 1.5l"], name: "H2OH! Limão / Limoneto Zero Garrafa (1,5L)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["red bull 355ml", "redbull 355ml"], name: "Red Bull Energy Drink Lata Média (355ml)", kcal: 160, protein: 0, carbs: 39, sugars: 39, fats: 0, vitamins: {"Vitamina B3 (Niacina)": 28.4, "Vitamina B5 (Ác. Pantotênico)": 7.1, "Vitamina B6": 7.1, "Vitamina B12": 1.4} },
+{ cat: 'bebidas', keys: ["red bull 473ml", "redbull 473ml"], name: "Red Bull Energy Drink Latão (473ml)", kcal: 213, protein: 0, carbs: 52, sugars: 52, fats: 0, vitamins: {"Vitamina B3 (Niacina)": 37.8, "Vitamina B5 (Ác. Pantotênico)": 9.5, "Vitamina B6": 9.5, "Vitamina B12": 1.9} },
+{ cat: 'bebidas', keys: ["red bull sugarfree 355ml", "red bull zero 355ml"], name: "Red Bull Sugarfree Lata Média (355ml)", kcal: 11, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina B3 (Niacina)": 28.4, "Vitamina B5 (Ác. Pantotênico)": 7.1, "Vitamina B6": 7.1, "Vitamina B12": 1.4} },
+{ cat: 'bebidas', keys: ["monster ultra 269ml", "monster zero 269ml"], name: "Monster Ultra Zero Lata Palito (269ml)", kcal: 6, protein: 0, carbs: 1.2, sugars: 0, fats: 0, vitamins: {"Vitamina B3 (Niacina)": 18.0, "Vitamina B5 (Ác. Pantotênico)": 5.0, "Vitamina B6": 1.3, "Vitamina B12": 2.4} },
+{ cat: 'bebidas', keys: ["gatorade 350ml"], name: "Gatorade Isotônico Garrafinha (350ml)", kcal: 84, protein: 0, carbs: 21, sugars: 21, fats: 0 },
+{ cat: 'bebidas', keys: ["gatorade 1l", "gatorade 1000ml"], name: "Gatorade Isotônico Garrafa (1L)", kcal: 240, protein: 0, carbs: 60, sugars: 60, fats: 0 },
+{ cat: 'bebidas', keys: ["natural one laranja 300ml", "suco natural one 300ml"], name: "Suco Natural One Laranja Garrafinha (300ml)", kcal: 129, protein: 2.1, carbs: 29, sugars: 26, fats: 0, vitamins: {"Vitamina C": 90} },
+{ cat: 'bebidas', keys: ["natural one laranja 1,5l", "suco natural one 1,5l"], name: "Suco Natural One Laranja Garrafa (1,5L)", kcal: 645, protein: 10.5, carbs: 145, sugars: 130, fats: 0, vitamins: {"Vitamina C": 450} },
+{ cat: 'bebidas', keys: ["del valle", "del valle 200ml", "suco del valle caixinha"], name: "Suco Del Valle Caixinha (200ml)", kcal: 84, protein: 0, carbs: 21, sugars: 20, fats: 0, vitamins: {"Vitamina C": 30} },
+{ cat: 'bebidas', keys: ["del valle 1l", "suco del valle 1l"], name: "Suco Del Valle Caixa (1L)", kcal: 420, protein: 0, carbs: 105, sugars: 100, fats: 0, vitamins: {"Vitamina C": 150} },
+{ cat: 'bebidas', keys: ["cafe espresso 50ml", "cafe expresso 50ml"], name: "Café Expresso / Curto sem açúcar (50ml)", kcal: 2, protein: 0.1, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["cafe coado 150ml", "cafe xicara 150ml"], name: "Café Coado sem açúcar — Xícara Média (150ml)", kcal: 4, protein: 0.2, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["cafe caneca 250ml", "cafe grande 250ml"], name: "Café Coado sem açúcar — Caneca Grande (250ml)", kcal: 6, protein: 0.3, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["heineken 250ml", "heineken shot 250ml"], name: "Cerveja Heineken Shot / Garrafinha (250ml)", kcal: 105, protein: 0.8, carbs: 8.0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["heineken 350ml", "heineken lata 350ml"], name: "Cerveja Heineken Lata (350ml)", kcal: 147, protein: 1.2, carbs: 11.2, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["heineken 473ml", "heineken latao 473ml"], name: "Cerveja Heineken Latão (473ml)", kcal: 199, protein: 1.6, carbs: 15.1, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["heineken 600ml", "heineken garrafa 600ml"], name: "Cerveja Heineken Garrafa (600ml)", kcal: 252, protein: 2.0, carbs: 19.2, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["heineken zero 350ml", "heineken 0.0 lata 350ml"], name: "Cerveja Heineken 0.0 Zero Álcool Lata (350ml)", kcal: 74, protein: 0.7, carbs: 16.8, sugars: 4.6, fats: 0 },
+{ cat: 'bebidas', keys: ["brahma 269ml", "brahma palito 269ml"], name: "Cerveja Brahma Chopp Lata Palito (269ml)", kcal: 113, protein: 0.9, carbs: 9.4, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["brahma 473ml", "brahma latao 473ml"], name: "Cerveja Brahma Chopp Latão (473ml)", kcal: 199, protein: 1.6, carbs: 16.5, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["brahma 600ml", "brahma garrafa 600ml"], name: "Cerveja Brahma Chopp Garrafa (600ml)", kcal: 252, protein: 2.0, carbs: 21.0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["spaten 269ml", "spaten palito"], name: "Cerveja Spaten Lata Palito (269ml)", kcal: 124, protein: 1.0, carbs: 10.2, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["spaten 473ml", "spaten latao"], name: "Cerveja Spaten Latão (473ml)", kcal: 218, protein: 1.8, carbs: 18.0, sugars: 0, fats: 0 },
+{ cat: 'bebidas', keys: ["nescau", "nescau garrafinha", "nescau 270ml", "nescau garrafinha 270ml"], name: "Nescau Prontinho Garrafinha (270ml)", kcal: 210, protein: 5.4, carbs: 35, sugars: 28, fats: 5.1 },
+{ cat: 'doces', keys: ["lacta mini", "lacta ao leite 20g", "lacta mini 20g"], name: "Chocolate Lacta ao Leite Mini Barra (20g)", kcal: 106, protein: 1.2, carbs: 12.0, sugars: 11.2, fats: 5.8 },
+{ cat: 'doces', keys: ["lacta familia", "lacta ao leite 165g", "lacta familia 165g"], name: "Chocolate Lacta ao Leite Barra Família (165g)", kcal: 875, protein: 9.9, carbs: 99.0, sugars: 92.4, fats: 47.8 },
+{ cat: 'doces', keys: ["diamante negro 20g", "diamante negro mini"], name: "Chocolate Diamante Negro Lacta Mini (20g)", kcal: 105, protein: 1.1, carbs: 12.6, sugars: 11.6, fats: 5.5 },
+{ cat: 'doces', keys: ["diamante negro 165g", "diamante negro familia"], name: "Chocolate Diamante Negro Lacta Barra Família (165g)", kcal: 866, protein: 9.1, carbs: 104.0, sugars: 95.7, fats: 45.4 },
+{ cat: 'doces', keys: ["laka 20g", "laka mini"], name: "Chocolate Branco Laka Lacta Mini (20g)", kcal: 109, protein: 1.2, carbs: 11.8, sugars: 11.2, fats: 6.4 },
+{ cat: 'doces', keys: ["laka 165g", "laka familia"], name: "Chocolate Branco Laka Lacta Barra Família (165g)", kcal: 899, protein: 9.9, carbs: 97.4, sugars: 92.4, fats: 52.8 },
+{ cat: 'doces', keys: ["bis 1 unidade", "1 bis", "bis unitario"], name: "Chocolate Bis Lacta — 1 unidade (6,3g)", kcal: 32, protein: 0.4, carbs: 4.0, sugars: 3.0, fats: 1.6 },
+{ cat: 'doces', keys: ["bis caixa", "bis 100g", "caixa de bis"], name: "Chocolate Bis Lacta — Caixa inteira 16 un (100,8g)", kcal: 512, protein: 6.4, carbs: 64.0, sugars: 48.0, fats: 25.6 },
+{ cat: 'doces', keys: ["sonho de valsa 2 unidades", "2 sonho de valsa"], name: "Bombom Sonho de Valsa — 2 unidades (40g)", kcal: 212, protein: 2.4, carbs: 24.0, sugars: 20.0, fats: 11.6 },
+{ cat: 'doces', keys: ["ouro branco 2 unidades", "2 ouro branco"], name: "Bombom Ouro Branco — 2 unidades (40g)", kcal: 216, protein: 2.4, carbs: 24.0, sugars: 20.4, fats: 12.0 },
+{ cat: 'doces', keys: ["kitkat 2 fingers", "kitkat mini 20g"], name: "KitKat Nestlé — 2 fingers / Mini (20g)", kcal: 104, protein: 1.4, carbs: 12.8, sugars: 10.0, fats: 5.2 },
+{ cat: 'doces', keys: ["kinder bueno 1 barra", "kinder bueno metade"], name: "Kinder Bueno — 1 barra individual (21,5g)", kcal: 122, protein: 1.9, carbs: 10.6, sugars: 8.9, fats: 8.0 },
+{ cat: 'doces', keys: ["chocolate 70 5g", "chocolate 70 1 quadradinho", "1 quadrado chocolate 70"], name: "Chocolate Amargo 70% Cacau — 1 quadradinho (5g)", kcal: 28, protein: 0.4, carbs: 1.7, sugars: 1.3, fats: 2.2 },
+{ cat: 'doces', keys: ["chocolate 70 25g", "chocolate 70 barra pequena"], name: "Chocolate Amargo 70% Cacau — Barra Pequena (25g)", kcal: 140, protein: 2.0, carbs: 8.5, sugars: 6.5, fats: 11.0 },
+{ cat: 'doces', keys: ["chocolate 70 90g", "chocolate 70 barra"], name: "Chocolate Amargo 70% Cacau — Barra (90g)", kcal: 504, protein: 7.2, carbs: 30.6, sugars: 23.4, fats: 39.6 },
+{ cat: 'doces', keys: ["nutella 15g", "nutella colher cha"], name: "Nutella — 1 colher de chá (15g)", kcal: 81, protein: 0.9, carbs: 8.6, sugars: 8.4, fats: 4.6 },
+{ cat: 'doces', keys: ["nutella 140g", "nutella pote pequeno"], name: "Nutella — Pote Pequeno (140g)", kcal: 755, protein: 8.8, carbs: 80.5, sugars: 78.8, fats: 43.3 },
+{ cat: 'doces', keys: ["pacoca 15g", "pacoca rolha"], name: "Paçoca Rolha Pequena (15g)", kcal: 76, protein: 2.3, carbs: 6.6, sugars: 5.2, fats: 4.5 },
+{ cat: 'doces', keys: ["pacoca 30g", "pacoca grande"], name: "Paçoca Quadrada Grande (30g)", kcal: 152, protein: 4.6, carbs: 13.2, sugars: 10.4, fats: 9.0 },
+{ cat: 'doces', keys: ["sorvete 1 bola", "sorvete massa 60g"], name: "Sorvete de massa — 1 bola (60g)", kcal: 126, protein: 2.1, carbs: 15.0, sugars: 12.6, fats: 6.4 },
+{ cat: 'doces', keys: ["sorvete massa 120g"], name: "Sorvete de massa — 2 bolas (120g)", kcal: 252, protein: 4.2, carbs: 30.0, sugars: 25.2, fats: 12.8 },
+{ cat: 'doces', keys: ["ruffles 32g", "ruffles pequeno"], name: "Batata Ruffles — Pacote Pequeno (32g)", kcal: 173, protein: 1.9, carbs: 16.0, sugars: 0.3, fats: 11.2 },
+{ cat: 'doces', keys: ["ruffles 134g", "ruffles familia", "ruffles grande"], name: "Batata Ruffles — Pacote Família (134g)", kcal: 724, protein: 8.0, carbs: 67.0, sugars: 1.3, fats: 46.9 },
+{ cat: 'doces', keys: ["doritos 32g", "doritos pequeno"], name: "Salgadinho Doritos — Pacote Pequeno (32g)", kcal: 159, protein: 2.2, carbs: 19.2, sugars: 0.5, fats: 8.3 },
+{ cat: 'doces', keys: ["doritos 140g", "doritos familia", "doritos grande"], name: "Salgadinho Doritos — Pacote Família (140g)", kcal: 694, protein: 9.8, carbs: 84.0, sugars: 2.1, fats: 36.4 },
+{ cat: 'doces', keys: ["cheetos 40g", "cheetos pequeno"], name: "Salgadinho Cheetos — Pacote Pequeno (40g)", kcal: 198, protein: 2.4, carbs: 26.0, sugars: 1.2, fats: 9.4 },
+{ cat: 'doces', keys: ["cheetos 125g", "cheetos familia", "cheetos grande"], name: "Salgadinho Cheetos — Pacote Família (125g)", kcal: 619, protein: 7.5, carbs: 81.2, sugars: 3.8, fats: 29.4 },
+{ cat: 'doces', keys: ["pringles", "pringles 40g", "pringles pequeno", "pringles mini"], name: "Batata Pringles — Tubo Pequeno (40g)", kcal: 212, protein: 1.8, carbs: 21.0, sugars: 0.5, fats: 13.6 },
+{ cat: 'suplementos', keys: ["whey 15g", "meio scoop whey", "1/2 scoop whey"], name: "Whey Protein Concentrado — 1/2 scoop (15g)", kcal: 60, protein: 12.0, carbs: 1.5, sugars: 0.8, fats: 0.9 },
+{ cat: 'suplementos', keys: ["whey 45g", "1.5 scoop whey", "1,5 scoop whey"], name: "Whey Protein Concentrado — 1,5 scoop (45g)", kcal: 180, protein: 36.0, carbs: 4.5, sugars: 2.4, fats: 2.7 },
+{ cat: 'suplementos', keys: ["whey 60g", "2 scoops whey", "dose dupla whey"], name: "Whey Protein Concentrado — 2 scoops (60g)", kcal: 240, protein: 48.0, carbs: 6.0, sugars: 3.2, fats: 3.6 },
+{ cat: 'suplementos', keys: ["whey isolado 15g", "meio scoop whey isolado"], name: "Whey Protein Isolado — 1/2 scoop (15g)", kcal: 55, protein: 13.5, carbs: 0.4, sugars: 0.2, fats: 0.2 },
+{ cat: 'suplementos', keys: ["whey isolado 45g", "1,5 scoop whey isolado"], name: "Whey Protein Isolado — 1,5 scoop (45g)", kcal: 165, protein: 40.5, carbs: 1.2, sugars: 0.6, fats: 0.5 },
+{ cat: 'suplementos', keys: ["whey isolado 60g", "2 scoops whey isolado"], name: "Whey Protein Isolado — 2 scoops (60g)", kcal: 220, protein: 54.0, carbs: 1.6, sugars: 0.8, fats: 0.6 },
+{ cat: 'suplementos', keys: ["creatina 3g", "creatina dose 3g"], name: "Creatina Monohidratada — Dose padrão (3g)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'suplementos', keys: ["creatina 5g", "creatina dose 5g"], name: "Creatina Monohidratada — Dose reforçada (5g)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'suplementos', keys: ["creatina 10g", "creatina saturacao 10g"], name: "Creatina Monohidratada — Dose dupla / saturação (10g)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'suplementos', keys: ["barra proteica 30g", "mini barra proteica"], name: "Barra Proteica Mini / Snack (30g)", kcal: 115, protein: 10.0, carbs: 9.0, sugars: 1.5, fats: 4.2 },
+{ cat: 'suplementos', keys: ["barra proteica 45g", "barra de proteina 45g"], name: "Barra Proteica Padrão (45g)", kcal: 175, protein: 15.0, carbs: 14.0, sugars: 2.0, fats: 6.5 },
+{ cat: 'suplementos', keys: ["barra proteica 90g", "barra proteica grande 90g"], name: "Barra Proteica Grande / Pro (90g)", kcal: 350, protein: 30.0, carbs: 28.0, sugars: 4.0, fats: 13.0 },
+{ cat: 'suplementos', keys: ["vitamina d 1000", "vitamina d3 1000ui"], name: "Vitamina D3 1.000 UI (1 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina D (Sol)": 1000} },
+{ cat: 'suplementos', keys: ["vitamina d", "vitamina d 2000"], name: "Vitamina D3 2.000 UI (1 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina D (Sol)": 2000} },
+{ cat: 'suplementos', keys: ["vitamina d 5000"], name: "Vitamina D3 5.000 UI (1 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina D (Sol)": 5000} },
+{ cat: 'suplementos', keys: ["vitamina d 7000", "vitamina d3 7000ui"], name: "Vitamina D3 7.000 UI (1 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina D (Sol)": 7000} },
+{ cat: 'suplementos', keys: ["vitamina d3 10000ui"], name: "Vitamina D3 10.000 UI (1 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina D (Sol)": 10000} },
+{ cat: 'suplementos', keys: ["vitamina d 50000", "vitamina d3 50000ui"], name: "Vitamina D3 50.000 UI Semanal (1 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina D (Sol)": 50000} },
+{ cat: 'suplementos', keys: ["vitamina c 250mg", "vitamina c 250"], name: "Vitamina C 250mg (1 comp)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina C": 250} },
+{ cat: 'suplementos', keys: ["vitamina c 500"], name: "Vitamina C 500mg (1 comp)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina C": 500} },
+{ cat: 'suplementos', keys: ["vitamina c 2g", "vitamina c 2000mg"], name: "Vitamina C 2g / 2.000mg (2 comp)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina C": 2000} },
+{ cat: 'suplementos', keys: ["omega 3 1 caps", "omega 3 1000mg"], name: "Ômega 3 — 1 cápsula (1.000mg)", kcal: 9, protein: 0, carbs: 0, sugars: 0, fats: 1.0 },
+{ cat: 'suplementos', keys: ["omega 3 2 caps", "omega 3 2000mg"], name: "Ômega 3 — 2 cápsulas (2.000mg)", kcal: 18, protein: 0, carbs: 0, sugars: 0, fats: 2.0 },
+{ cat: 'suplementos', keys: ["omega 3 3 caps", "omega 3 3000mg"], name: "Ômega 3 — 3 cápsulas (3.000mg)", kcal: 27, protein: 0, carbs: 0, sugars: 0, fats: 3.0 },
+{ cat: 'suplementos', keys: ["magnesio", "magnesio 1 caps", "magnesio dimalato 1 caps"], name: "Magnésio Dimalato / Quelato — 1 cápsula (130mg)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'suplementos', keys: ["magnesio 2 caps", "magnesio dimalato 2 caps"], name: "Magnésio Dimalato / Quelato — 2 cápsulas (260mg)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'suplementos', keys: ["vitamina b12 500mcg", "b12 500mcg"], name: "Vitamina B12 Metilcobalamina 500mcg (1 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina B12": 500} },
+{ cat: 'suplementos', keys: ["vitamina b12 1000mcg", "b12 1000mcg"], name: "Vitamina B12 Metilcobalamina 1.000mcg (1 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0, vitamins: {"Vitamina B12": 1000} },
+{ cat: 'suplementos', keys: ["zinco 15mg"], name: "Zinco Quelato 15mg (1 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'suplementos', keys: ["zinco 30mg"], name: "Zinco Quelato 30mg (1 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'suplementos', keys: ["coq10 100mg", "coenzima q10 100mg"], name: "Coenzima Q10 100mg (1 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 },
+{ cat: 'suplementos', keys: ["coq10 200mg", "coenzima q10 200mg"], name: "Coenzima Q10 200mg (2 cáps)", kcal: 0, protein: 0, carbs: 0, sugars: 0, fats: 0 }
 ];
 const QUICK_CHIPS_BY_CAT = {
 refeicoes: [
@@ -4583,6 +5095,7 @@ bebidas: [
 { label: 'Schweppes Citrus Zero', kcal: 0 },
 { label: 'Cappuccino (200ml)', kcal: 125 },
 { label: 'Vinho Seco (150ml)', kcal: 125 },
+{ label: 'Fanta Uva Zero (350ml)', kcal: 0 },
 { label: 'Sprite Zero (350ml)', kcal: 0 },
 { label: 'Sprite Normal (350ml)', kcal: 140 },
 { label: 'Guaraná Zero (350ml)', kcal: 0 },
@@ -4778,24 +5291,23 @@ return String(str)
 .normalize("NFD")
 .replace(/[\u0300-\u036f]/g, "")
 .replace(/(\d)\.(?=\d{3}(?:\D|$))/g, "$1")
+.replace(/(\d)\s+ui\b/g, "$1ui")
 .replace(/\bpaes\b/g, "pao")
 .trim();
 }
 const INDEXED_FOOD_DB = FOOD_DB.map((entry, idx) => {
-const um = entry.name.match(/(\d+(?:[.,]\d+)?)\s*(g|ml|comp|cáps|caps|gotas?|scoops?|doses?)\b/i);
-const refAmount = um ? parseFloat(um[1].replace(',', '.')) : null;
+const um = entry.name.match(/(\d+(?:[.,]\d+)?)\s*(g|ml|l|comp|cáps|caps|gotas?|scoops?|doses?)\b/i);
 const rawRefU = um ? normalizeText(um[2]) : null;
-const refUnit = rawRefU ? (rawRefU.startsWith('cap') ? 'caps' : (rawRefU.startsWith('comp') ? 'comp' : (rawRefU.startsWith('gota') ? 'gota' : (rawRefU.startsWith('scoop') ? 'scoop' : (rawRefU.startsWith('dose') ? 'dose' : rawRefU))))) : null;
+const refAmount = um ? parseFloat(um[1].replace(',', '.')) * (rawRefU === 'l' ? 1000 : 1) : null;
+const refUnit = rawRefU ? (rawRefU === 'l' ? 'ml' : (rawRefU.startsWith('cap') ? 'caps' : (rawRefU.startsWith('comp') ? 'comp' : (rawRefU.startsWith('gota') ? 'gota' : (rawRefU.startsWith('scoop') ? 'scoop' : (rawRefU.startsWith('dose') ? 'dose' : rawRefU)))))) : null;
 const baseName = entry.name.replace(/\s*\([^)]*\)\s*$/, '').trim();
-const normKeys = entry.keys.map(k => normalizeText(k));
-const keyRules = normKeys.map(nk => {
-const escaped = nk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-return {
+const normKeys = Array.from(new Set(entry.keys.map(k => normalizeText(k)).filter(Boolean)));
+const keyRules = normKeys.map(nk => ({
 nk,
 len: nk.length,
-wordRe: new RegExp(`(?:^|\\s)${escaped}s?(?:$|\\s)`)
-};
-});
+wordRe: null
+}));
+const finalBase = baseName || entry.name;
 return {
 ...entry,
 _idx: idx,
@@ -4804,9 +5316,29 @@ _normKeys: normKeys,
 _keyRules: keyRules,
 _refAmount: refAmount,
 _refUnit: refUnit,
-_baseName: baseName || entry.name
+_baseName: finalBase,
+_normBaseName: normalizeText(finalBase)
 };
 });
+const EXACT_KEY_MAP = new Map();
+const STRUCTURED_NAME_MAP = new Map();
+for (const entry of INDEXED_FOOD_DB) {
+for (const rule of entry._keyRules) {
+const prev = EXACT_KEY_MAP.get(rule.nk);
+if (!prev) EXACT_KEY_MAP.set(rule.nk, entry);
+}
+if (entry.vitamins || entry.carbs !== undefined || entry.fats !== undefined) {
+if (!STRUCTURED_NAME_MAP.has(entry._normName)) STRUCTURED_NAME_MAP.set(entry._normName, entry);
+if (!STRUCTURED_NAME_MAP.has(entry._normBaseName)) STRUCTURED_NAME_MAP.set(entry._normBaseName, entry);
+}
+}
+function getWordRe(rule) {
+if (!rule.wordRe) {
+const escaped = rule.nk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+rule.wordRe = new RegExp(`(?:^|\\s)${escaped}s?(?:$|\\s)`);
+}
+return rule.wordRe;
+}
 let _toastTimer = null;
 let _undoCallback = null;
 function showToast(msg, options = {}) {
@@ -5127,7 +5659,7 @@ _lastStatsCacheKey = '';
 applyTheme(next);
 showToast(next === 'light' ? '☀️ Modo claro ativado' : '🌙 Modo escuro ativado');
 }
-const APP_VERSION = '9.82';
+const APP_VERSION = '9.89';
 const DRIVE_CFG_KEY = 'bleick_drive_config_v1';
 const LAST_APP_VER_KEY = 'bleick_last_app_version';
 let driveCfg = {
@@ -6196,7 +6728,7 @@ const meta = ACT_META[type] || ACT_META.caminhada;
 let kcal = Math.round(cleanKm * getCurrentWeightForCalc() * meta.perKgKm);
 if (isBike && !isNaN(bikePanelKcal) && bikePanelKcal > 0 && bikePanelKcal <= 5000) {
 kcal = bikePanelKcal;
-} else if (isBike && !isNaN(bikeMin) && bikeMin > 0 && isNaN(parseFloat(String(kmInput.value).replace(',', '.')))) {
+} else if (isBike && !isNaN(bikeMin) && bikeMin > 0 && !(parseFloat(String(kmInput.value).replace(',', '.')) > 0)) {
 kcal = Math.round((bikeMin / 60) * getCurrentWeightForCalc() * 5.8);
 }
 const minTag = (isBike && !isNaN(bikeMin) && bikeMin > 0) ? ` • ${bikeMin} min` : '';
@@ -6590,6 +7122,10 @@ const bedEl = document.getElementById('sleepBedInput');
 const wakeEl = document.getElementById('sleepWakeInput');
 const bedTime = bedEl ? bedEl.value : '';
 const wakeTime = wakeEl ? wakeEl.value : '';
+if (!bedTime || !wakeTime) {
+showAppAlert('Informe horários válidos para dormir e acordar.');
+return;
+}
 if (bedTime === wakeTime) {
 showAppAlert('O horário de dormir e o de acordar não podem ser iguais.');
 return;
@@ -6889,7 +7425,16 @@ reqDisplay = reqAmount >= 1000 && reqAmount % 100 === 0
 }
 if (reqAmount === null) {
 const fracMatch = query.match(/^(?:(1\/2|1\/3|2\/3|1\/4|3\/4|meia|meio)\s+(?:de\s+)?)(.+)$/i);
-if (fracMatch) {
+const trailFracMatch = !fracMatch ? query.match(/^(.+?)\s+(1\/2|1\/3|2\/3|1\/4|3\/4|meia|meio)$/i) : null;
+if (trailFracMatch) {
+const tok = trailFracMatch[2].toLowerCase();
+if (tok === '1/2' || tok === 'meia' || tok === 'meio') mult = 0.5;
+else if (tok === '1/4') mult = 0.25;
+else if (tok === '3/4') mult = 0.75;
+else if (tok === '1/3') mult = 0.333;
+else if (tok === '2/3') mult = 0.667;
+query = trailFracMatch[1].trim();
+} else if (fracMatch) {
 const tok = fracMatch[1].toLowerCase();
 if (tok === '1/2' || tok === 'meia' || tok === 'meio') mult = 0.5;
 else if (tok === '1/4') mult = 0.25;
@@ -6973,19 +7518,19 @@ const query = mods.query;
 let bestMatch = null;
 let bestScore = -1;
 if (query.length > 0) {
+const exactHit = EXACT_KEY_MAP.get(query);
+if (exactHit) {
+bestMatch = exactHit;
+bestScore = 1000 + query.length;
+} else {
 for (const entry of INDEXED_FOOD_DB) {
 for (const rule of entry._keyRules) {
-let score = -1;
-if (query === rule.nk) {
-score = 1000 + rule.len;
-} else if (rule.wordRe.test(query)) {
-score = 500 + rule.len;
-} else if (rule.len >= 4 && query.includes(rule.nk)) {
-score = 100 + rule.len;
-}
+if (!query.includes(rule.nk)) continue;
+const score = getWordRe(rule).test(query) ? (500 + rule.len) : (rule.len >= 4 ? (100 + rule.len) : -1);
 if (score > bestScore) {
 bestScore = score;
 bestMatch = entry;
+}
 }
 }
 }
@@ -7427,19 +7972,21 @@ if (!isNaN(gV) && gV > 0) volFactor = gV / 100;
 }
 const scale = mult * volFactor;
 const baseCleanNorm = normalizeText(rawName.replace(/^\d+(?:[.,]\d+)?\s*x\s+/i, '').replace(/\s*\([^)]*\)\s*$/, ''));
-let matchedStructured = null;
-let matchedStructScore = -1;
+let matchedStructured = STRUCTURED_NAME_MAP.get(n) || STRUCTURED_NAME_MAP.get(baseCleanNorm) || null;
+let matchedStructScore = matchedStructured ? 2000 : -1;
+if (!matchedStructured) {
 for (const entry of INDEXED_FOOD_DB) {
 if (!entry.vitamins && entry.carbs === undefined && entry.fats === undefined) continue;
-const entryBaseNorm = normalizeText(entry._baseName);
+const entryBaseNorm = entry._normBaseName;
 let s = -1;
 if (baseCleanNorm === entryBaseNorm || n === entry._normName) {
 s = 2000 + entryBaseNorm.length;
 } else {
 for (const rule of entry._keyRules) {
+if (!baseCleanNorm.includes(rule.nk)) continue;
 if (baseCleanNorm === rule.nk) s = Math.max(s, 1500 + rule.len);
-else if (rule.wordRe.test(baseCleanNorm)) s = Math.max(s, 900 + rule.len);
-else if (rule.len >= 6 && baseCleanNorm.includes(rule.nk)) s = Math.max(s, 500 + rule.len);
+else if (getWordRe(rule).test(baseCleanNorm)) s = Math.max(s, 900 + rule.len);
+else if (rule.len >= 6) s = Math.max(s, 500 + rule.len);
 }
 }
 if (s > matchedStructScore) {
@@ -7447,13 +7994,14 @@ matchedStructScore = s;
 matchedStructured = entry;
 }
 }
+}
 if (matchedStructured) {
 let doseFactor = mult;
 if (matchedStructured._refUnit === 'g' && matchedStructured._refAmount > 0 && gM) {
 const gVal = parseFloat(gM[1].replace(',', '.'));
 if (!isNaN(gVal) && gVal > 0) doseFactor = mult * (gVal / matchedStructured._refAmount);
-} else if (matchedStructured._refUnit === 'ml' && matchedStructured._refAmount > 0 && mlM) {
-const mlVal = parseFloat(mlM[1].replace(',', '.'));
+} else if (matchedStructured._refUnit === 'ml' && matchedStructured._refAmount > 0 && (mlM || lM)) {
+const mlVal = mlM ? parseFloat(mlM[1].replace(',', '.')) : (parseFloat(lM[1].replace(',', '.')) * 1000);
 if (!isNaN(mlVal) && mlVal > 0) doseFactor = mult * (mlVal / matchedStructured._refAmount);
 } else {
 const doseM = rawName.match(/\((\d+(?:[.,]\d+)?)\s*(?:comp|cáps|caps|gotas?|scoops?|doses?)\b/i);
@@ -9292,7 +9840,7 @@ if (entry._normName.startsWith(q)) best = 250;
 else if (best < 100 && entry._normName.includes(q)) best = 100;
 }
 if (best > 0) {
-const freqHits = Math.max(freqStats.globalByNorm.get(entry._normName) || 0, freqStats.globalByBaseNorm.get(normalizeText(entry._baseName)) || 0);
+const freqHits = Math.max(freqStats.globalByNorm.get(entry._normName) || 0, freqStats.globalByBaseNorm.get(entry._normBaseName) || 0);
 scored.push({ entry, score: best, freqHits });
 }
 }
