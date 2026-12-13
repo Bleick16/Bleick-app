@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bleick-v10-00-cache';
+const CACHE_NAME = 'bleick-v10-01-cache';
 const ASSETS = [
   './',
   './index.html',
@@ -40,11 +40,22 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+            const copyCanonical = url.search ? res.clone() : null;
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => {
+                const writes = [cache.put(event.request, copy)];
+                if (copyCanonical) writes.push(cache.put('./index.html', copyCanonical));
+                return Promise.all(writes);
+              }).catch(() => {})
+            );
           }
           return res;
         })
-        .catch(() => caches.match(event.request, { ignoreSearch: true }).then((r) => r || caches.match('./index.html')))
+        .catch(() =>
+          caches.match(event.request, { ignoreSearch: true })
+            .then((r) => r || caches.match('./index.html'))
+            .then((r) => r || new Response('Offline', { status: 503, statusText: 'Offline', headers: { 'Content-Type': 'text/plain; charset=utf-8' } }))
+        )
     );
     return;
   }
@@ -59,8 +70,12 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => cached);
-      return cached || networkFetch;
+        .catch(() => cached || new Response('', { status: 503, statusText: 'Offline' }));
+      if (cached) {
+        event.waitUntil(networkFetch.catch(() => {}));
+        return cached;
+      }
+      return networkFetch;
     })
   );
 });

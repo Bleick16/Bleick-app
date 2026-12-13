@@ -1,5 +1,5 @@
 // =========================================================================
-// SCRIPT DE BACKUP AUTOMÁTICO DO BLEICK NO GOOGLE DRIVE (v10.00)
+// SCRIPT DE BACKUP AUTOMÁTICO DO BLEICK NO GOOGLE DRIVE (v10.01)
 // =========================================================================
 const FOLDER_NAME = 'Bleick_Backups';
 const CURRENT_FILE = 'bleick_dados_atual.json';
@@ -11,12 +11,31 @@ function getOrCreateFolder_() {
   return DriveApp.createFolder(FOLDER_NAME);
 }
 
-function upsertJsonFile_(folder, fileName, content) {
+function getLatestFileByName_(folder, fileName) {
   const files = folder.getFilesByName(fileName);
-  if (files.hasNext()) {
-    const file = files.next();
-    file.setContent(content);
-    return file;
+  const matches = [];
+  while (files.hasNext()) {
+    const f = files.next();
+    matches.push({ file: f, time: f.getLastUpdated().getTime() });
+  }
+  if (matches.length === 0) return { latest: null, duplicates: [] };
+  if (matches.length > 1) {
+    matches.sort(function(a, b) { return b.time - a.time; });
+  }
+  return {
+    latest: matches[0].file,
+    duplicates: matches.slice(1).map(function(m) { return m.file; })
+  };
+}
+
+function upsertJsonFile_(folder, fileName, content) {
+  const found = getLatestFileByName_(folder, fileName);
+  if (found.latest) {
+    found.latest.setContent(content);
+    for (var i = 0; i < found.duplicates.length; i++) {
+      found.duplicates[i].setTrashed(true);
+    }
+    return found.latest;
   }
   return folder.createFile(fileName, content, MimeType.PLAIN_TEXT);
 }
@@ -67,12 +86,12 @@ function doPost(e) {
 
     const now = new Date();
     const dateStamp = Utilities.formatDate(now, Session.getScriptTimeZone(), 'yyyy-MM-dd');
-    const ver = String(payload.appVersion || '10.00').replace(/[^0-9a-zA-Z._-]/g, '');
+    const ver = String(payload.appVersion || '10.01').replace(/[^0-9a-zA-Z._-]/g, '');
 
     if (payload.reason === 'atualizacao_app' || payload.reason === 'pre_atualizacao_app') {
       const timeStamp = Utilities.formatDate(now, Session.getScriptTimeZone(), 'HHmm');
       const updateFile = 'bleick_atualizacao_v' + ver + '_' + dateStamp + '_' + timeStamp + '.json';
-      folder.createFile(updateFile, pretty, MimeType.PLAIN_TEXT);
+      upsertJsonFile_(folder, updateFile, pretty);
     } else {
       const dailyFile = 'bleick_dia_' + dateStamp + '_v' + ver + '.json';
       upsertJsonFile_(folder, dailyFile, pretty);
@@ -81,7 +100,7 @@ function doPost(e) {
     cleanupOldSnapshots_(folder);
 
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v10.00 ativo' }))
+      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v10.01 ativo' }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
@@ -98,20 +117,20 @@ function doGet(e) {
     const folder = getOrCreateFolder_();
 
     if (action === 'restore') {
-      const files = folder.getFilesByName(CURRENT_FILE);
-      if (!files.hasNext()) {
+      const found = getLatestFileByName_(folder, CURRENT_FILE);
+      if (!found.latest) {
         return ContentService
           .createTextOutput(JSON.stringify({ ok: false, error: 'Nenhum backup encontrado na pasta Bleick_Backups.' }))
           .setMimeType(ContentService.MimeType.JSON);
       }
-      const content = files.next().getBlob().getDataAsString('UTF-8');
+      const content = found.latest.getBlob().getDataAsString('UTF-8');
       return ContentService
         .createTextOutput(content)
         .setMimeType(ContentService.MimeType.JSON);
     }
 
     return ContentService
-      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v10.00 ativo' }))
+      .createTextOutput(JSON.stringify({ ok: true, status: 'Bleick Drive Backup v10.01 ativo' }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
