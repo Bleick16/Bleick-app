@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bleick-v10-17-cache';
+const CACHE_NAME = 'bleick-v10-19-cache';
 const ASSETS = [
   './',
   './index.html',
