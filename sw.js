@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bleick-v10-21-cache';
+const CACHE_NAME = 'bleick-v10-28-cache';
 const ASSETS = [
   './',
   './index.html',
@@ -66,7 +66,9 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {})
+            );
           }
           return res;
         })
