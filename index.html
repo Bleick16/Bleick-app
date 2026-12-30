@@ -13,7 +13,7 @@
   <script>
 (function() {
   try {
-    var TARGET_VER = '10.28';
+    var TARGET_VER = '10.29';
     var seenVer = localStorage.getItem('bleick_sw_purged_ver');
     if (seenVer !== TARGET_VER) {
       localStorage.setItem('bleick_sw_purged_ver', TARGET_VER);
@@ -39,7 +39,7 @@
 })();
   </script>
   <meta name="description" content="Bleick - Controle diário de saldo calórico, perda de peso, vitaminas, suplementos, água e atividades físicas.">
-  <title>Bleick v10.28</title>
+  <title>Bleick v10.29</title>
   <script>
     (function() {
       try {
@@ -2244,6 +2244,7 @@ color: var(--primary-contrast);
 </div>
 <div class="input-group">
 <input type="text" id="foodInput" placeholder="Ex: 350, 2 ovos, arroz, DUX, Vitamina D..." autocomplete="off">
+<button type="button" class="btn-top" style="padding:0 12px;font-size:1.05rem;min-width:44px;border-color:var(--primary);color:var(--primary);" title="Buscar online (Open Food Facts)" aria-label="Buscar online na Open Food Facts" onclick="openOffSearchModal()">🌐</button>
 <button type="button" class="btn-add" onclick="handleAdd()">+</button>
 </div>
 <div class="hint" id="catHint">Categoria ativa: <strong>🍽️ Almoço e Jantar</strong>. Digite calorias ou o nome do item, ou toque nos atalhos:</div>
@@ -2808,6 +2809,26 @@ color: var(--primary-contrast);
 </div>
 </div>
 </div></div>
+<div class="modal-backdrop" id="offSearchModal" onclick="if(event.target===this)closeOffSearchModal()">
+<div class="modal" style="max-height:88dvh;display:flex;flex-direction:column;">
+<h3 style="margin-bottom:4px;">🌐 Buscar no Open Food Facts</h3>
+<p class="hint" style="margin-bottom:10px;font-size:0.75rem;">Base gratuita com produtos reais do Brasil. Ao adicionar, o item fica salvo offline no seu Bleick.</p>
+<div class="input-group" style="margin-bottom:8px;">
+<input type="text" id="offQueryInput" placeholder="Ex: barra bold, iogurte grego, suco..." autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();runOffSearch();}">
+<button type="button" class="btn-add" style="width:auto;padding:0 14px;font-size:0.85rem;" onclick="runOffSearch()">Buscar</button>
+</div>
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:0.8rem;">
+<label for="offGramsInput" style="color:var(--muted);white-space:nowrap;">Porção (g/ml):</label>
+<input type="number" id="offGramsInput" value="100" min="1" max="5000" step="1" inputmode="decimal" style="width:84px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
+<span style="color:var(--muted);font-size:0.72rem;">Padrão: 100 g/ml</span>
+</div>
+<div id="offResultsBox" style="overflow-y:auto;max-height:46dvh;display:flex;flex-direction:column;gap:8px;padding-right:2px;"></div>
+<div class="modal-actions" style="margin-top:12px;">
+<button type="button" class="btn-top" id="offManualFallbackBtn" style="flex:1;" onclick="useOffManualFallback()">Digitar kcal manual</button>
+<button type="button" class="btn-top" onclick="closeOffSearchModal()">Fechar</button>
+</div>
+</div>
+</div>
 <div class="modal-backdrop" id="goalModal" onclick="if(event.target===this)closeGoalModal()">
 <div class="modal">
 <h3>Configurar Meta Diária de Calorias</h3>
@@ -2913,7 +2934,7 @@ color: var(--primary-contrast);
 <div class="drive-status-box">
 <div>Status: <strong id="driveStatusLabel">Não configurado</strong></div>
 <div>Último backup: <strong id="driveLastSyncLabel">Nunca</strong></div>
-<div>Versão atual do app: <strong id="driveAppVersionLabel">v10.28</strong></div>
+<div>Versão atual do app: <strong id="driveAppVersionLabel">v10.29</strong></div>
 </div>
 <div style="display:flex;flex-direction:column;gap:6px;">
 <label for="driveUrlInput" class="hint"><strong>Link do Web App (Google Apps Script):</strong></label>
@@ -5489,6 +5510,43 @@ rule.wordRe = new RegExp(`(?:^|\\s)${escaped}s?(?:$|\\s)`);
 }
 return rule.wordRe;
 }
+function buildIndexedEntry(entry, idx) {
+const normKeys = Array.from(new Set((entry.keys || []).map(k => normalizeText(k)).filter(Boolean)));
+const keyRules = normKeys.map(nk => ({ nk, len: nk.length, wordRe: null }));
+const baseName = String(entry.name || '').replace(/\s*\([^)]*\)\s*$/, '').trim() || String(entry.name || '');
+return {
+...entry,
+_idx: idx,
+_normName: normalizeText(entry.name),
+_normKeys: normKeys,
+_keyRules: keyRules,
+_refAmount: 100,
+_refUnit: (entry.cat === 'bebidas') ? 'ml' : 'g',
+_refCount: null,
+_refCountUnit: null,
+_baseName: baseName,
+_normBaseName: normalizeText(baseName)
+};
+}
+function registerCustomFoodInIndex(entry) {
+if (!entry || !entry.name || typeof entry.kcal !== 'number') return;
+const normN = normalizeText(entry.name);
+if (INDEXED_FOOD_DB.some(e => e._normName === normN && e._isCustom)) return;
+const indexed = buildIndexedEntry(entry, INDEXED_FOOD_DB.length);
+indexed._isCustom = true;
+INDEXED_FOOD_DB.push(indexed);
+for (const rule of indexed._keyRules) {
+if (!EXACT_KEY_MAP.has(rule.nk)) EXACT_KEY_MAP.set(rule.nk, indexed);
+}
+STRUCTURED_ENTRIES.push(indexed);
+if (!STRUCTURED_NAME_MAP.has(indexed._normName)) STRUCTURED_NAME_MAP.set(indexed._normName, indexed);
+if (!STRUCTURED_NAME_MAP.has(indexed._normBaseName)) STRUCTURED_NAME_MAP.set(indexed._normBaseName, indexed);
+if (typeof _parseInputCache !== 'undefined' && _parseInputCache.clear) _parseInputCache.clear();
+}
+function syncAllCustomFoodsInIndex() {
+if (!state || !Array.isArray(state.customFoods)) return;
+for (const cf of state.customFoods) registerCustomFoodInIndex(cf);
+}
 let _toastTimer = null;
 let _undoCallback = null;
 function showToast(msg, options = {}) {
@@ -5683,6 +5741,7 @@ return ng;
 startWeightKg: parsedStartW,
 includeExerciseInGoal: parsed.includeExerciseInGoal !== false,
 useNetRunWalkKcal: parsed.useNetRunWalkKcal === true,
+customFoods: Array.isArray(parsed.customFoods) ? parsed.customFoods.filter(f => f && typeof f.name === 'string' && f.name.trim() && typeof f.kcal === 'number' && !isNaN(f.kcal) && f.kcal >= 0 && f.kcal <= 10000).slice(0, 500) : [],
 weightLogs: [],
 history: {}
 };
@@ -5782,6 +5841,7 @@ const rawSource = v6 || v5 || v2;
 if (rawSource) {
 const parsed = JSON.parse(rawSource);
 state = sanitizeLoadedState(parsed);
+syncAllCustomFoodsInIndex();
 if (!v6) saveState();
 }
 } catch (e) { console.warn('[Bleick] Falha ao ler localStorage:', e); }
@@ -5823,7 +5883,7 @@ _lastStatsCacheKey = '';
 applyTheme(next);
 showToast(next === 'light' ? '☀️ Modo claro ativado' : '🌙 Modo escuro ativado');
 }
-const APP_VERSION = '10.28';
+const APP_VERSION = '10.29';
 const DRIVE_CFG_KEY = 'bleick_drive_config_v1';
 const LAST_APP_VER_KEY = 'bleick_last_app_version';
 let driveCfg = {
@@ -8066,11 +8126,193 @@ saveState();
 render();
 showToast(`✓ ${name} (${safeKcal} kcal)${addedDrinkNote}`);
 }
+let _offLastProducts = [];
+let _offPendingQuery = '';
+function extractOffNutriment(n, keys) {
+if (!n || typeof n !== 'object') return 0;
+for (const k of keys) {
+const v = Number(n[k]);
+if (!isNaN(v) && isFinite(v) && v >= 0) return v;
+}
+return 0;
+}
+function mapOffProduct(p) {
+if (!p || !p.nutriments) return null;
+const rawName = String(p.product_name || '').trim();
+if (!rawName) return null;
+const brand = String(p.brands || '').split(',')[0].trim();
+const fullName = brand && !normalizeText(rawName).includes(normalizeText(brand))
+? `${rawName} — ${brand}`
+: rawName;
+const n = p.nutriments;
+let kcal100 = extractOffNutriment(n, ['energy-kcal_100g', 'energy-kcal']);
+if (!kcal100) {
+const kj = extractOffNutriment(n, ['energy-kj_100g', 'energy_100g']);
+if (kj > 0) kcal100 = kj / 4.184;
+}
+const prot100 = extractOffNutriment(n, ['proteins_100g', 'proteins']);
+const carb100 = extractOffNutriment(n, ['carbohydrates_100g', 'carbohydrates']);
+let sug100 = extractOffNutriment(n, ['sugars_100g', 'sugars']);
+if (sug100 > carb100 && carb100 > 0) sug100 = carb100;
+const fat100 = extractOffNutriment(n, ['fat_100g', 'fat']);
+if (kcal100 <= 0 && prot100 <= 0 && carb100 <= 0 && fat100 <= 0) return null;
+const vits = {};
+const addMin = (label, keys, mult = 1) => {
+const v = extractOffNutriment(n, keys);
+if (v > 0) vits[label] = Math.round(v * mult * 10) / 10;
+};
+addMin('Cálcio', ['calcium_100g'], 1000);
+addMin('Magnésio', ['magnesium_100g'], 1000);
+addMin('Ferro', ['iron_100g'], 1000);
+addMin('Zinco', ['zinc_100g'], 1000);
+addMin('Potássio', ['potassium_100g'], 1000);
+const sq = Number(p.serving_quantity);
+const servingG = (!isNaN(sq) && sq > 0 && sq <= 2000) ? Math.round(sq) : null;
+return {
+code: String(p.code || '').trim(),
+name: fullName.slice(0, 90),
+brand: brand.slice(0, 40),
+kcal100: Math.round(kcal100),
+protein100: Math.round(prot100 * 10) / 10,
+carbs100: Math.round(carb100 * 10) / 10,
+sugars100: Math.round(sug100 * 10) / 10,
+fats100: Math.round(fat100 * 10) / 10,
+vitamins100: vits,
+servingG
+};
+}
+function openOffSearchModal(prefill) {
+const fi = document.getElementById('foodInput');
+const q = String(prefill !== undefined ? prefill : (fi ? fi.value : '')).trim();
+_offPendingQuery = q;
+const qEl = document.getElementById('offQueryInput');
+if (qEl) qEl.value = q;
+const modal = document.getElementById('offSearchModal');
+if (modal) modal.classList.add('open');
+const box = document.getElementById('offResultsBox');
+if (q.length >= 2) {
+runOffSearch();
+} else if (box) {
+box.innerHTML = '<div class="hint" style="text-align:center;padding:12px;">Digite o nome do alimento, bebida ou suplemento e toque em <strong>Buscar</strong>.</div>';
+}
+}
+function closeOffSearchModal() {
+const modal = document.getElementById('offSearchModal');
+if (modal) modal.classList.remove('open');
+}
+async function useOffManualFallback() {
+const q = String(_offPendingQuery || (document.getElementById('offQueryInput') && document.getElementById('offQueryInput').value) || '').trim();
+closeOffSearchModal();
+if (!q) return;
+const manual = await showAppPrompt(`Quantas calorias (kcal) tem "${q}"?`, '', 'Ex: 250', 'number', 'Calorias do Item');
+if (manual === null) return;
+const manualClean = manual.trim().replace(',', '.');
+const val = /^\d+(?:\.\d+)?$/.test(manualClean) ? Math.round(parseFloat(manualClean)) : NaN;
+if (isNaN(val) || val < 0 || val > 20000) {
+showAppAlert('Digite um valor de calorias válido entre 0 e 20.000 kcal.');
+return;
+}
+addEntry(q, val, activeCategory);
+const fi = document.getElementById('foodInput');
+if (fi) fi.value = '';
+renderChips('');
+}
+function renderOffResults() {
+const box = document.getElementById('offResultsBox');
+if (!box) return;
+if (!_offLastProducts.length) {
+box.innerHTML = '<div class="hint" style="text-align:center;padding:12px;">Nenhum produto com tabela nutricional encontrado. Tente outro termo ou toque em <strong>Digitar kcal manual</strong>.</div>';
+return;
+}
+box.innerHTML = _offLastProducts.map((p, i) => {
+const unit = activeCategory === 'bebidas' ? 'ml' : 'g';
+const srvBtn = p.servingG ? `<button type="button" class="btn-top" style="padding:6px 10px;font-size:0.74rem;" onclick="addOffProduct(${i}, ${p.servingG})">+ Porção (${p.servingG}${unit})</button>` : '';
+const minKeys = Object.keys(p.vitamins100 || {});
+const minNote = minKeys.length ? `<div style="font-size:0.68rem;color:var(--primary);margin-top:2px;">+ Minerais: ${escapeHtml(minKeys.join(', '))}</div>` : '';
+return `<div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:rgba(15,23,42,0.45);">
+<div style="font-weight:700;font-size:0.86rem;color:var(--text);margin-bottom:2px;">${escapeHtml(p.name)}</div>
+<div style="font-size:0.74rem;color:var(--muted);">100${unit}: <strong>${p.kcal100} kcal</strong> • P ${p.protein100}g • C ${p.carbs100}g • Aç ${p.sugars100}g • G ${p.fats100}g</div>
+${minNote}
+<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+<button type="button" class="btn-act-add" style="padding:6px 10px;font-size:0.74rem;flex:1;" onclick="addOffProduct(${i})">+ Adicionar porção</button>
+${srvBtn}
+</div>
+</div>`;
+}).join('');
+}
+async function runOffSearch() {
+const qEl = document.getElementById('offQueryInput');
+const box = document.getElementById('offResultsBox');
+const q = String(qEl ? qEl.value : '').trim();
+_offPendingQuery = q;
+if (q.length < 2) {
+if (box) box.innerHTML = '<div class="hint" style="text-align:center;padding:12px;">Digite pelo menos 2 letras para buscar.</div>';
+return;
+}
+if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+if (box) box.innerHTML = '<div class="hint" style="text-align:center;padding:12px;">Sem internet no momento. Use <strong>Digitar kcal manual</strong> abaixo.</div>';
+return;
+}
+if (box) box.innerHTML = '<div class="hint" style="text-align:center;padding:16px;">Buscando produtos reais no Open Food Facts...</div>';
+try {
+const url = `https://br.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=12&fields=product_name,brands,nutriments,serving_quantity,code`;
+const res = await fetchWithTimeout(url, { method: 'GET' }, 9000);
+if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
+const data = await res.json();
+const raw = Array.isArray(data && data.products) ? data.products : [];
+_offLastProducts = raw.map(mapOffProduct).filter(Boolean).slice(0, 8);
+renderOffResults();
+} catch (err) {
+if (box) box.innerHTML = '<div class="hint" style="text-align:center;padding:12px;">Não foi possível consultar agora (conexão lenta ou offline). Use <strong>Digitar kcal manual</strong> abaixo.</div>';
+}
+}
+function addOffProduct(idx, overrideGrams) {
+const p = _offLastProducts[idx];
+if (!p) return;
+const gInput = document.getElementById('offGramsInput');
+const rawG = overrideGrams || Number(String(gInput ? gInput.value : 100).replace(',', '.'));
+const g = (!isNaN(rawG) && rawG > 0 && rawG <= 5000) ? Math.round(rawG) : 100;
+const factor = g / 100;
+const unit = activeCategory === 'bebidas' ? 'ml' : 'g';
+const kcal = Math.round(p.kcal100 * factor);
+const customEntry = {
+cat: activeCategory,
+keys: [normalizeText(p.name), normalizeText(p.name.split('—')[0])].filter(Boolean),
+name: `${p.name} (100${unit})`,
+kcal: p.kcal100,
+protein: p.protein100,
+carbs: p.carbs100,
+sugars: p.sugars100,
+fats: p.fats100,
+code: p.code || ''
+};
+if (p.vitamins100 && Object.keys(p.vitamins100).length > 0) {
+customEntry.vitamins = { ...p.vitamins100 };
+}
+if (!Array.isArray(state.customFoods)) state.customFoods = [];
+const normNew = normalizeText(customEntry.name);
+const exists = state.customFoods.some(cf => (customEntry.code && cf.code === customEntry.code) || normalizeText(cf.name) === normNew);
+if (!exists) {
+state.customFoods.unshift(customEntry);
+if (state.customFoods.length > 500) state.customFoods.length = 500;
+}
+registerCustomFoodInIndex(customEntry);
+addEntry(`${p.name} (${g}${unit})`, kcal, activeCategory);
+const fi = document.getElementById('foodInput');
+if (fi) fi.value = '';
+renderChips('');
+closeOffSearchModal();
+showToast(`✓ Salvo offline & lançado: ${p.name} (${g}${unit})`);
+}
 async function handleAdd() {
 const input = document.getElementById('foodInput');
 const parsed = parseInput(input.value);
 if (!parsed) return;
 if (parsed.unknown) {
+if (typeof navigator !== 'undefined' && navigator.onLine !== false) {
+openOffSearchModal(parsed.text);
+return;
+}
 const manual = await showAppPrompt(`Não encontrei "${parsed.text}" na lista. Quantas calorias (kcal) ele tem?`, '', 'Ex: 250', 'number', 'Calorias do Item');
 if (manual === null) return;
 const manualClean = manual.trim().replace(',', '.');
